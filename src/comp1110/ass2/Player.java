@@ -17,5 +17,5 @@ public class Player {
     public void getId(){
     }
     public void setPlayColor(){}
-    public void pay(id 1,id2){}
+//    public void pay(id 1,id2){}
 }
