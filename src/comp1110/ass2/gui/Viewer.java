@@ -24,7 +24,7 @@ public class Viewer extends Application {
     /**
      * Draw a placement in the window, removing any previously drawn placements
      *
-     * @param state an array of two strings, representing the current game state
+     * @param state an array of two strings(which ias wrong,it should be one string), representing the current game state
      */
     void displayState(String state) {
         // FIXME Task 5: implement the simple state viewer
