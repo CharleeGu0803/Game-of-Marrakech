@@ -8,6 +8,9 @@ public class Player {
     private int num_Rug;
     private boolean isInGame;
 
+    public Player() {
+    }
+
     public Player(String name, int id, char playColor, int dirhams, int num_Rug, boolean isInGame) {
         this.name = name;
         this.id = id;
