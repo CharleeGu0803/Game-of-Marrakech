@@ -29,39 +29,25 @@ public class Marrakech {
     public static boolean isRugValid(String gameString, String rug) {
 
         //Create a rug object according to the string of rug
-        char[] rugArr = rug.toCharArray();
-        char color = rugArr[0];
-        int x1 = rugArr[3];
-        int y1 = rugArr[4];
-        int x2 = rugArr[5];
-        int y2 = rugArr[6];
-        Position p1 = new Position(x1, y1);
-        Position p2 = new Position(x2, y2);
-        int rugID = rugArr[1] * 10 + rugArr[2];
-        Rug check = new Rug(color,p1,p2,rugID);
+        Rug check = new Rug(rug);
+        Gamestate gamestate = new Gamestate(gameString);
+        Player player = new Player(gameString);
+        ArrayList<Character>exColor = player.checkColor();//Pick out the colors the players are using
 
-        //Split the gameString into three parts
-        String[] sp1 = gameString.split("A");
-        String strPlayer= sp1[0];//player string
-        String spRight = sp1[1];
-        String[] sp2 = spRight.split("B");
-        String strAssam= sp2[0];//Assam string without the first character 'A'
-        String strBoard = sp2[1];//Board string without the first character 'B'
 
-        String[] spPlayers = strPlayer.split("P");
-        int numP = spPlayers.length - 1;//get the number of players in the game
-
-        if(rug.length() == 7) {
-            if(check.getColor()== 'c' ||check.getColor()=='y' ||check.getColor()=='p' ||check.getColor()=='r'){//还得检查玩家的游戏状态是否为i
-                if (check.getRugID() <= 15 && check.getRugID() >= 0){
-                    if(check.getPosRug1()!=check.getPosRug1()&& check.isOnBoard(p1,p2)){
-                        return true;
-                    }
-                }
-            }
-           
+        if (rug.length() != 7) {
+            return false;}
+        else if (!(exColor.contains(check.getColor()))) {
+            return false;}
+        else if (check.getRugID() < 0) {
+            return false;}
+        else if ( !check.isOnBoard()){
+            return false;}
+        else if ( gamestate.getBoardString().contains(check.getConColID())) {
+            return false;
+        } else {
+            return true;
         }
-        return false;
     }
 
     //FIXME: Task 4
