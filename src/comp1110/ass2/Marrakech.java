@@ -1,8 +1,8 @@
 package comp1110.ass2;
 
-import java.lang.reflect.Array;
 import java.util.ArrayList;
-import java.util.Arrays;
+import java.util.List;
+import java.util.Random;
 
 public class Marrakech {
 
@@ -68,8 +68,20 @@ public class Marrakech {
      * @return The result of the roll of the die meeting the criteria above
      */
     public static int rollDie() {
-        // FIXME: Task 6
-        return -1;
+        int[] numbers = {1, 2, 3, 4};
+        int[] weights = {1, 2, 2,  1};
+
+        List<Integer> weightedList = new ArrayList<>();
+        for (int i = 0; i < numbers.length; i++) {
+            for (int j = 0; j < weights[i]; j++) {
+                weightedList.add(numbers[i]);
+            }
+        }
+
+        Random rand = new Random();
+        int randomIndex = rand.nextInt(weightedList.size());
+        int randomValue = weightedList.get(randomIndex);
+        return randomValue;
     }
 
     /**
