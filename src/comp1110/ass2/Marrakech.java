@@ -30,6 +30,7 @@ public class Marrakech {
 
         //Create a rug object according to the string of rug
         Rug check = new Rug(rug);
+
         Gamestate gamestate = new Gamestate(gameString);
         Player player = new Player(gameString);
         ArrayList<Character>exColor = player.checkColor();//Pick out the colors the players are using
