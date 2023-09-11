@@ -120,5 +120,9 @@ public class Player {
 //            players[i-1].isInGame = (strP.substring(6).equals("i"));}
 //        return players;
 //    }
+    public void move() {
+        //判断是否到边缘
+        //判断得分情况
+    }
 
 }
