@@ -8,31 +8,26 @@ public class Player {
     private String name;//姓名
     private int id;//玩家id——1、2、3、4
     private char playColor;
-    private int dirhams;
-    private int num_Rug;
+    private int dirham;
+    private int leftRug;
     private boolean isInGame;
     private String gameString;
     private String playerString;
     private int playerNum;
     private String[] spPlayers;
 
-    public Player(String name, int id, char playColor, int dirhams, int num_Rug, boolean isInGame) {
+    public Player(String name, int id, char playColor) {
         this.name = name;
         this.id = id;
         this.playColor = playColor;
-        this.dirhams = dirhams;
-        this.num_Rug = num_Rug;
-        this.isInGame = isInGame;
     }
-    public Player(String gameString){
-        this.gameString = gameString;
 
+    public Player(String gameString){
         Gamestate gamestate = new Gamestate(gameString);
         this.playerString = gamestate.getPlayerString();
 
         this.spPlayers = playerString.split("P");//the array of players string
         this.playerNum = spPlayers.length - 1;//length minus 1 because of the first string is""
-
     }
 
 
@@ -52,20 +47,20 @@ public class Player {
         this.playColor = playColor;
     }
 
-    public int getDirhams() {
-        return dirhams;
+    public int getDirham() {
+        return dirham;
     }
 
-    public void setDirhams(int dirhams) {
-        this.dirhams = dirhams;
+    public void setDirhams(int dirham) {
+        this.dirham = dirham;
     }
 
-    public int getNum_Rug() {
-        return num_Rug;
+    public int getLeftRug() {
+        return leftRug;
     }
 
-    public void setNum_Rug(int num_Rug) {
-        this.num_Rug = num_Rug;
+    public void setLeftRug(int leftRug) {
+        this.leftRug = leftRug;
     }
 
     public boolean isInGame() {
@@ -99,26 +94,45 @@ public class Player {
     public void setPlayerString(String playerString) {
         this.playerString = playerString;
     }
-//    Select the colors, the use of which players.
-    public ArrayList<Character> checkColor(){
-        ArrayList <Character> exColor = new ArrayList<Character>();
+
+    public ArrayList<Character> playColors(){//Returns the color chosen by the player
+        ArrayList <Character> playColors = new ArrayList<Character>();
         for (int i = 1; i <spPlayers.length ; i++) {//the first string is"",so i starts from 1
             String strP = spPlayers[i];
-//            if (strP.charAt(6)== 'i'){
-            exColor.add(strP.charAt(0));
+            playColors.add(strP.charAt(0));
         }
-        return exColor;
+        return playColors;
 
     }
-//    public Player[] CrePlayers(){
-//        Player[] players = new Player[playerNum];//create an array of players
-//        for (int i = 1; i <spPlayers.length ; i++) {//the first string is"",so i starts from 1
-//            String strP = spPlayers[i];
-//            players[i-1].playColor = strP.charAt(0);
-//            players[i-1].dirhams= Integer.parseInt(strP.substring(1, 2)) * 100+Integer.parseInt(strP.substring(2, 3))*10 + Integer.parseInt(strP.substring(2, 3));
-//            players[i-1].num_Rug= Integer.parseInt(strP.substring(4, 5))*10 + Integer.parseInt(strP.substring(5, 6));
-//            players[i-1].isInGame = (strP.substring(6).equals("i"));}
-//        return players;
-//    }
 
+    public ArrayList<Integer> playDirhams(){//Returns the number of dirhams owned by the player
+        ArrayList<Integer> playDirhams = new ArrayList<Integer>();
+        for (int i = 1; i <spPlayers.length ; i++) {//the first string is"",so i starts from 1
+            String strP = spPlayers[i];
+            playDirhams.add(Integer.parseInt(strP.substring(1, 2)) * 100+Integer.parseInt(strP.substring(2, 3))*10 + Integer.parseInt(strP.substring(2, 3)));
+        }
+        return playDirhams;
+    }
+    public ArrayList<Integer> playRugs(){//Returns the number of rugs the player has left
+        ArrayList<Integer> playRugs = new ArrayList<Integer>();
+        for (int i = 1; i <spPlayers.length ; i++) {//the first string is"",so i starts from 1
+            String strP = spPlayers[i];
+            playRugs.add(Integer.parseInt(strP.substring(4, 5))*10 + Integer.parseInt(strP.substring(5, 6)));
+        }
+        return playRugs;
+    }
+    public ArrayList<String> playInGames(){//Returns whether the player is in the game
+        ArrayList<String> playInGames = new ArrayList<String>();
+        for (int i = 1; i <spPlayers.length ; i++) {//the first string is"",so i starts from 1
+            String strP = spPlayers[i];
+            if (strP.charAt(6) == 'i'){
+                playInGames.add("In");
+            } else if (strP.charAt(6) == 'o') {
+                playInGames.add("Out");
+            }else {
+                System.out.println("There is an error in the data");
+            }
+        }
+        return playInGames;
+    }
 }
