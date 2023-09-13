@@ -35,7 +35,6 @@ public class Marrakech {
         Player player = new Player(gameString);
         ArrayList<Character>exColor = player.playColors();//Pick out the colors which the players are using
 
-
         if (rug.length() != 7) {
             return false;}
         else if (!(exColor.contains(check.getColor()))) {

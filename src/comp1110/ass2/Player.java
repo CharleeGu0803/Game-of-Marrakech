@@ -126,9 +126,9 @@ public class Player {
         for (int i = 1; i <spPlayers.length ; i++) {//the first string is"",so i starts from 1
             String strP = spPlayers[i];
             if (strP.charAt(6) == 'i'){
-                playInGames.add("In");
+                playInGames.add("in");
             } else if (strP.charAt(6) == 'o') {
-                playInGames.add("Out");
+                playInGames.add("out");
             }else {
                 System.out.println("There is an error in the data");
             }
