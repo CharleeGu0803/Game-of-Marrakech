@@ -109,7 +109,7 @@ public class Player {
         ArrayList<Integer> playDirhams = new ArrayList<Integer>();
         for (int i = 1; i <spPlayers.length ; i++) {//the first string is"",so i starts from 1
             String strP = spPlayers[i];
-            playDirhams.add(Integer.parseInt(strP.substring(1, 2)) * 100+Integer.parseInt(strP.substring(2, 3))*10 + Integer.parseInt(strP.substring(2, 3)));
+            playDirhams.add(Integer.parseInt(strP.substring(1, 2)) * 100+Integer.parseInt(strP.substring(2, 3))*10 + Integer.parseInt(strP.substring(3)));
         }
         return playDirhams;
     }
