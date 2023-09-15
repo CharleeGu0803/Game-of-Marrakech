@@ -1,5 +1,7 @@
 package comp1110.ass2;
 
+import java.util.HashMap;
+
 public class Rug {
     private char color;//毯子的颜色
     private Position posRug1;//两块毯子连在一起，这是部分1的坐标
@@ -26,6 +28,9 @@ public class Rug {
         this.posRug2= new Position(x2, y2);
         this.rugID = Integer.parseInt(rugString.substring(1, 2)) * 10 + Integer.parseInt(rugString.substring(2, 3));
         this.conColID = rugString.substring(0, 3);
+        HashMap<Object, Object> objectObjectHashMap = new HashMap<>();
+
+
     }
 
     public char getColor() {

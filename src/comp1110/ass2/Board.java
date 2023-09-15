@@ -4,7 +4,7 @@ import java.util.ArrayList;
 
 public class Board {
     private String gameString;
-    private String boardString;
+    private static String boardString;
     private boolean empty;
     private char squareColor;
     private Position posRug1;
@@ -28,10 +28,8 @@ public class Board {
             }else{
                 isEmpty.add("no");
             }
-
         }
         return isEmpty;
-
     }
     public String squareColors(String abbRug){
         char[] abbRugChar = abbRug.toCharArray();
@@ -62,11 +60,16 @@ public class Board {
             return "";
         }
     }
-//    public Position[] occupyPos(String abbRug){
+
+    public static String getBoardString() {
+        return boardString;
+    }
+
+
+    //    public Position[] occupyPos(String abbRug){
 //        if(abbRug.equals())
 //
 //        }
 //
-//    }
-
+//
 }

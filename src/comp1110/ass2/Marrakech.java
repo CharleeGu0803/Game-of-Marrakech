@@ -68,7 +68,7 @@ public class Marrakech {
      */
     public static int rollDie() {
         int[] numbers = {1, 2, 3, 4};
-        int[] weights = {1, 2, 2,  1};
+        int[] weights = {1, 2, 2, 1};
 
         List<Integer> weightedList = new ArrayList<>();
         for (int i = 0; i < numbers.length; i++) {
@@ -81,6 +81,7 @@ public class Marrakech {
         int randomIndex = rand.nextInt(weightedList.size());
         int randomValue = weightedList.get(randomIndex);
         return randomValue;
+
     }
 
     /**
