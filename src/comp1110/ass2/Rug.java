@@ -30,9 +30,8 @@ public class Rug {
         this.rugID = Integer.parseInt(rugString.substring(1, 2)) * 10 + Integer.parseInt(rugString.substring(2, 3));
         this.conColID = rugString.substring(0, 3);
         HashMap<Object, Object> objectObjectHashMap = new HashMap<>();
-
-
     }
+
 
     public char getColor() {
         return color;
@@ -89,6 +88,5 @@ public class Rug {
             return false;
         }
     }
-
 
 }

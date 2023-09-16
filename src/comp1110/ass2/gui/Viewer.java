@@ -1,6 +1,8 @@
 package comp1110.ass2.gui;
 
 import comp1110.ass2.Assam;
+import comp1110.ass2.Position;
+import comp1110.ass2.Rug;
 import javafx.application.Application;
 import javafx.event.ActionEvent;
 import javafx.scene.Group;
@@ -10,11 +12,15 @@ import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
+import javafx.scene.layout.GridPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Polygon;
+import javafx.scene.shape.Rectangle;
 import javafx.stage.Stage;
+
+import java.util.List;
 
 public class Viewer extends Application {
 
@@ -28,10 +34,14 @@ public class Viewer extends Application {
     private final Group root = new Group();
     private final Group controls = new Group();
     private TextField boardTextField;
+    private Square[][] squares = new Square[7][7];  //Added this 2D array to store Square objects
+    private Assam self= new Assam();
+    private GridPane gridPane = new GridPane();
     private void handleSquareClick(Square square) {
-        // 示例操作：改变方块的颜色
-        // 你可以在这里放置一个与方块同等大小的不同颜色块或者执行其他动作
-        square.setFill(Color.BLUE);  // 仅作为示例改为蓝色
+        square.setFill(Color.BLUE); //每个方框点击一下方块会变色
+    }
+    public Square getSquareAtPosition(Position position) {
+        return squares[position.getY()][position.getX()];
     }
 
     void displayState(String state) {
@@ -44,6 +54,11 @@ public class Viewer extends Application {
 //        imageBackground.setTranslateY(40);
 //        root.getChildren().add(imageBackground);
 
+//        for (int i = 0; i < 7; i++) {
+//            for (int j = 0; j < 7; j++) {
+//                squares[i][j].setFill(Color.LIGHTGRAY);
+//            }
+//        }
         ImageView imageCharCyan = new ImageView(new Image("comp1110/ass2/Image/cyanCharacter.png"));
         imageCharCyan.setFitWidth(130);  // Set desired width
         imageCharCyan.setFitHeight(130); // Set desired height
@@ -73,17 +88,14 @@ public class Viewer extends Application {
         root.getChildren().add(imageChaYellow); // Adding it to root
 
         ImageView imageAssam = new ImageView(new Image("comp1110/ass2/Image/Assam_S.png"));
-        imageAssam.setFitWidth(60);  // Set desired width
-        imageAssam.setFitHeight(60); // Set desired height
-        imageAssam.setTranslateX(new Assam().getPosition().getX() * 72); // Position it to the right
-        imageAssam.setTranslateY(new Assam().getPosition().getY() * 72);
+        imageAssam.setFitWidth(70);  // Set desired width
+        imageAssam.setFitHeight(70); // Set desired height
+        imageAssam.setTranslateX(new Assam().getPosition().getX() * 95); // Position it to the right
+        imageAssam.setTranslateY(new Assam().getPosition().getY() * 95);
+//        imageAssam.setTranslateX(100 + new Assam().getPosition().getX() * (SIDE_LENGTH + GAP_LENGTH)); // Position it based on grid
+//        imageAssam.setTranslateY(100 + new Assam().getPosition().getY() * (SIDE_LENGTH + GAP_LENGTH));
         root.getChildren().add(imageAssam); // Adding it to root
 
-
-//        //在右侧垂直布局
-//        VBox vb = new VBox();
-//        // Add any other items you want to vb here
-//        root.getChildren().add(vb);
     }
 
     private void makeControls() {
@@ -95,7 +107,7 @@ public class Viewer extends Application {
             displayState(boardTextField.getText());
         });
 //      button里面传入数据
-        boardTextField.setText("001");
+        boardTextField.setText(new Assam().getGameString());
         button.setOnAction(e -> displayState(boardTextField.getText()));
 
         HBox hb = new HBox();
@@ -118,13 +130,47 @@ public class Viewer extends Application {
         for (int i = 0; i < 7; i++) {//列循环
             for (int j = 0; j <7; j++) {//行内循环
                 square = new Square(100+SIDE_LENGTH*i+GAP_LENGTH*i,100+SIDE_LENGTH*j+GAP_LENGTH*j,SIDE_LENGTH);
+                squares[i][j] = square;
                 root.getChildren().add(square);
             }
         }
         //结束
-
         primaryStage.setScene(scene);
         primaryStage.show();
+    }
+    public Color getColorByRugChar(char c) {
+        switch (c) {
+            case 'y':
+                return Color.YELLOW;
+            case 'r':
+                return Color.RED;
+            case 'p':
+                return Color.PURPLE;
+            case 'c':
+                return Color.CYAN;
+            default:
+                return Color.WHITE; // 默认颜色或者可以返回null
+        }
+    }
+    // 用给定的Rug的颜色填充指定的GridPane格子
+//    public void colorGridWithRug(Rug rug) {
+//        // 获取毯子的颜色
+//        Color rugColor = getColorByRugChar(rug.getColor());
+//        // 根据rug的posRug1和posRug2坐标填充格子
+//        fillGridCell(rug.getPosRug1(), rugColor);
+//        fillGridCell(rug.getPosRug2(), rugColor);
+//    }
+
+    // 填充特定位置的格子
+//    public void fillGridCell(Position position, Color color) {
+//        // 创建一个矩形来代表一个格子，可以根据需要设置格子的大小
+//        Rectangle rectangle = new Rectangle(50, 50, color); // 假设每个格子的大小为50x50
+//        gridPane.add(rectangle, position.getX(), position.getY());
+//    }
+
+    // 提供一个外部方法来获取GridPane对象，以便将其添加到场景中
+    public GridPane getGridPane() {
+        return gridPane;
     }
 
     public static void main(String[] args) {
@@ -144,7 +190,6 @@ public class Viewer extends Application {
                     this.half_side_length,this.half_side_length,// 右下
                     -this.half_side_length,this.half_side_length,});//左下
             this.setFill(Color.LIGHTGRAY);
-
             this.setOnMouseClicked(e -> handleSquareClick(this));
         }
     }
