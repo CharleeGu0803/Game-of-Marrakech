@@ -28,6 +28,11 @@ public class Viewer extends Application {
     private final Group root = new Group();
     private final Group controls = new Group();
     private TextField boardTextField;
+    private void handleSquareClick(Square square) {
+        // 示例操作：改变方块的颜色
+        // 你可以在这里放置一个与方块同等大小的不同颜色块或者执行其他动作
+        square.setFill(Color.BLUE);  // 仅作为示例改为蓝色
+    }
 
     void displayState(String state) {
         // FIXME Task 5: implement the simple state viewer
@@ -70,8 +75,8 @@ public class Viewer extends Application {
         ImageView imageAssam = new ImageView(new Image("comp1110/ass2/Image/Assam_S.png"));
         imageAssam.setFitWidth(60);  // Set desired width
         imageAssam.setFitHeight(60); // Set desired height
-        imageAssam.setTranslateX(new Assam().getPosition().getX() * 100); // Position it to the right
-        imageAssam.setTranslateY(new Assam().getPosition().getY() * 100);
+        imageAssam.setTranslateX(new Assam().getPosition().getX() * 72); // Position it to the right
+        imageAssam.setTranslateY(new Assam().getPosition().getY() * 72);
         root.getChildren().add(imageAssam); // Adding it to root
 
 
@@ -89,6 +94,9 @@ public class Viewer extends Application {
         button.setOnAction(e -> {
             displayState(boardTextField.getText());
         });
+//      button里面传入数据
+        boardTextField.setText("001");
+        button.setOnAction(e -> displayState(boardTextField.getText()));
 
         HBox hb = new HBox();
         hb.getChildren().addAll(boardLabel, boardTextField, button);
@@ -136,6 +144,8 @@ public class Viewer extends Application {
                     this.half_side_length,this.half_side_length,// 右下
                     -this.half_side_length,this.half_side_length,});//左下
             this.setFill(Color.LIGHTGRAY);
+
+            this.setOnMouseClicked(e -> handleSquareClick(this));
         }
     }
 }
