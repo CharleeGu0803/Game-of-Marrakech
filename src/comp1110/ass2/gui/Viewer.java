@@ -11,12 +11,18 @@ import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
+import javafx.scene.paint.Color;
+import javafx.scene.shape.Polygon;
 import javafx.stage.Stage;
 
 public class Viewer extends Application {
 
     private static final int VIEWER_WIDTH = 1200;
     private static final int VIEWER_HEIGHT = 700;
+    private static final double SIDE_LENGTH = 70.0;
+    private static final double HALF_SIDE_LENGTH = SIDE_LENGTH/2;
+    private static final double GAP_LENGTH = SIDE_LENGTH/20;
+
 
     private final Group root = new Group();
     private final Group controls = new Group();
@@ -68,14 +74,6 @@ public class Viewer extends Application {
         root.getChildren().add(imageAssam); // Adding it to root
 
 
-
-
-
-
-
-
-
-
         //在右侧垂直布局
         VBox vb = new VBox();
         // Add any other items you want to vb here
@@ -106,6 +104,15 @@ public class Viewer extends Application {
         root.getChildren().add(controls);
 
         makeControls();
+        //绘制棋盘7x7的正方形
+        Square square;
+        for (int i = 0; i < 7; i++) {//列循环
+            for (int j = 0; j <7; j++) {//行内循环
+                square = new Square(100+SIDE_LENGTH*i+GAP_LENGTH*i,100+SIDE_LENGTH*j+GAP_LENGTH*j,SIDE_LENGTH);
+                root.getChildren().add(square);
+            }
+        }
+        //结束
 
         primaryStage.setScene(scene);
         primaryStage.show();
@@ -113,5 +120,22 @@ public class Viewer extends Application {
 
     public static void main(String[] args) {
         launch(args);
+    }
+    class Square extends Polygon{
+        private double side_length;
+        private double half_side_length;
+        public Square(double x,double y,double side){
+            this.side_length = side;
+            this.half_side_length =side/2;
+            this.setLayoutX(x);
+            this.setLayoutY(y);
+            //正方形中心点在原点时的四个顶点的位置
+            this.getPoints().addAll(new Double[]{-this.half_side_length,-this.half_side_length,//左上
+                    this.half_side_length,-this.half_side_length,//右上
+                    this.half_side_length,this.half_side_length,// 右下
+                    -this.half_side_length,this.half_side_length,});//左下
+            this.setFill(Color.LIGHTGRAY);
+
+        }
     }
 }
