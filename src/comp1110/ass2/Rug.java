@@ -10,6 +10,7 @@ public class Rug {
     private String rugString;
     private String conColID;//毯子的颜色和毯子id结合的字符串，用来判断毯子的唯一性
 
+
     public Rug(char color, Position posRug1, Position posRug2, int rugID) {
         this.color = color;
         this.posRug1 = posRug1;
@@ -88,5 +89,6 @@ public class Rug {
             return false;
         }
     }
+
 
 }

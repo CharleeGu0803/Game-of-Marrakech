@@ -1,12 +1,35 @@
 package comp1110.ass2;
 
+import comp1110.ass2.util.Direction;
+
+import java.awt.*;
+import java.util.HashMap;
+import java.util.Map;
 import java.util.Scanner;
 
-public class Assam {
+public class  Assam {
     private String posAssam;
     private char direction;
     private String gameString;
     private String assamString;
+
+    private  Position position;
+
+    public Assam() {
+        this.position = new Position(4,4);
+    }
+    public Position getPosition() {
+        return position;
+    }
+
+    public void setPosition(Position position) {
+        this.position = position;
+    }
+
+    Direction dir;//util包中定义direction，为Assam的四个方向
+    Map<String, Image> imageMap = new HashMap<>();
+
+
 
     public Assam(String posAssam, char direction) {
         this.posAssam = posAssam;

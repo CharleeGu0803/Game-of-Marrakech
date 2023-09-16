@@ -1,5 +1,6 @@
 package comp1110.ass2.gui;
 
+import comp1110.ass2.Assam;
 import javafx.application.Application;
 import javafx.event.ActionEvent;
 import javafx.scene.Group;
@@ -30,13 +31,13 @@ public class Viewer extends Application {
 
     void displayState(String state) {
         // FIXME Task 5: implement the simple state viewer
-        ImageView imageBackground = new ImageView(new Image("comp1110/ass2/Image/Background.png"));
-        // Set the ImageView size
-        imageBackground.setFitWidth(600);  // Set desired width
-        imageBackground.setFitHeight(600); // Set desired height
-        imageBackground.setTranslateX(100);
-        imageBackground.setTranslateY(40);
-        root.getChildren().add(imageBackground);
+//        ImageView imageBackground = new ImageView(new Image("comp1110/ass2/Image/Background.png"));
+//        // Set the ImageView size
+//        imageBackground.setFitWidth(600);  // Set desired width
+//        imageBackground.setFitHeight(600); // Set desired height
+//        imageBackground.setTranslateX(100);
+//        imageBackground.setTranslateY(40);
+//        root.getChildren().add(imageBackground);
 
         ImageView imageCharCyan = new ImageView(new Image("comp1110/ass2/Image/cyanCharacter.png"));
         imageCharCyan.setFitWidth(130);  // Set desired width
@@ -69,15 +70,15 @@ public class Viewer extends Application {
         ImageView imageAssam = new ImageView(new Image("comp1110/ass2/Image/Assam_S.png"));
         imageAssam.setFitWidth(60);  // Set desired width
         imageAssam.setFitHeight(60); // Set desired height
-        imageAssam.setTranslateX(370); // Position it to the right
-        imageAssam.setTranslateY(315);
+        imageAssam.setTranslateX(new Assam().getPosition().getX() * 100); // Position it to the right
+        imageAssam.setTranslateY(new Assam().getPosition().getY() * 100);
         root.getChildren().add(imageAssam); // Adding it to root
 
 
-        //在右侧垂直布局
-        VBox vb = new VBox();
-        // Add any other items you want to vb here
-        root.getChildren().add(vb);
+//        //在右侧垂直布局
+//        VBox vb = new VBox();
+//        // Add any other items you want to vb here
+//        root.getChildren().add(vb);
     }
 
     private void makeControls() {
@@ -135,7 +136,6 @@ public class Viewer extends Application {
                     this.half_side_length,this.half_side_length,// 右下
                     -this.half_side_length,this.half_side_length,});//左下
             this.setFill(Color.LIGHTGRAY);
-
         }
     }
 }
