@@ -37,7 +37,7 @@ public class Marrakech {
         ArrayList<Character>exColor = player.playColors();//Pick out the colors which the players are using
 
         Board board = new Board();
-        board.BoardString(gameString);
+        board.squareString(gameString);
 
         if (rug.length() != 7) {
             return false;}
