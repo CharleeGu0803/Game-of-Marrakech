@@ -1,6 +1,7 @@
 package comp1110.ass2;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 import java.util.Random;
 
@@ -29,21 +30,24 @@ public class Marrakech {
     public static boolean isRugValid(String gameString, String rug) {
 
         //Create a rug object according to the string of rug
-        Rug check = new Rug(rug);
+        Rug checkRug = new Rug(rug);
 
-        Gamestate gamestate = new Gamestate(gameString);
-        Player player = new Player(gameString);
+        Player player = new Player();
+        player.PlayerString(gameString);
         ArrayList<Character>exColor = player.playColors();//Pick out the colors which the players are using
+
+        Board board = new Board();
+        board.BoardString(gameString);
 
         if (rug.length() != 7) {
             return false;}
-        else if (!(exColor.contains(check.getColor()))) {
+        else if (!(exColor.contains(checkRug.getColor()))) {
             return false;}
-        else if (check.getRugID() < 0) {
+        else if (checkRug.getRugID() < 0) {
             return false;}
-        else if ( !check.isOnBoard()){
+        else if ( !checkRug.isOnBoard()){
             return false;}
-        else if ( gamestate.getBoardString().contains(check.getConColID())) {
+        else if (Arrays.asList(board.getSquare()).contains(checkRug.getConColID())) {
             return false;
         } else {
             return true;

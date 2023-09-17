@@ -2,7 +2,7 @@ package comp1110.ass2;
 
 public class Gamestate {
 //    private String gameString;
-    private String gameString ="Pc00700iPy00001oPp07601iPr03701iA06EBy12p29p29r22r20n00c20p21y08p23r23r26p26c20p21p18p23r23r26p26c19c29p01c22c22p19r19r19c29y17c28r24c23p13r13r03r00c28r27r02p13n00r03p27p27r27n00n00n00";
+    private String gameString;//"Pc00700iPy00001oPp07601iPr03701iA06EBy12p29p29r22r20n00c20p21y08p23r23r26p26c20p21p18p23r23r26p26c19c29p01c22c22p19r19r19c29y17c28r24c23p13r13r03r00c28r27r02p13n00r03p27p27r27n00n00n00";
 
     private String playerString;
     private String assamString;

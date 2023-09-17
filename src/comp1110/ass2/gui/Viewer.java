@@ -33,7 +33,7 @@ public class Viewer extends Application {
 
     private final Group root = new Group();
     private final Group controls = new Group();
-    private TextField boardTextField;
+    private TextField boardTextField;//refresh中输入的字符串
     private Square[][] squares = new Square[7][7];  //Added this 2D array to store Square objects
     private Assam self= new Assam();
     private GridPane gridPane = new GridPane();
@@ -125,6 +125,7 @@ public class Viewer extends Application {
         root.getChildren().add(controls);
 
         makeControls();
+
         //绘制棋盘7x7的正方形
         Square square;
         for (int i = 0; i < 7; i++) {//列循环
@@ -135,6 +136,7 @@ public class Viewer extends Application {
             }
         }
         //结束
+
         primaryStage.setScene(scene);
         primaryStage.show();
     }

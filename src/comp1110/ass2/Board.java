@@ -10,23 +10,40 @@ public class Board {
     private Position posRug1;
     private Position posRug2;
     private String abbRug;
-    private final String[] square = new String[49]  ;
+    private  String[][] square = new String[7][7]  ;
 
-    public String[] BoardString(String gameString){//返回每个方块的相关数据的数组集合
+    public String[][] BoardString(String gameString){//返回每个方块的相关数据的数组集合
         Gamestate gamestate = new Gamestate(gameString);
-        this.boardString = gamestate.getPlayerString();
-        for (int i = 0; i < (boardString.length()/3); i++) {
-            square[i] = boardString.substring(i,(i+3));//the array of square string
+        this.boardString = gamestate.getBoardString();
+        int h = 0;//因为i和j都必须小于7，而boardString中有49份数据，所以设置一个没有大小限制的整数h来取出数据
+        for (int i = 0; i < 7; i++) {
+            for (int j = 0; j < 7; j++) {
+                square[i][j] = boardString.substring(h,(h+3));//the array of square string
+                h++;
+            }
         }
-        return this.square;
+        return square;
     }
+
+    public String[][] getSquare() {
+        return square;
+    }
+
+    public void setSquare(String[][] square) {
+        this.square = square;
+    }
+
     public ArrayList<String> isEmpty() {//Check if the box is empty, return Yes if it is, return No if it is not
         ArrayList<String> isEmpty = new ArrayList<String>();
-        for (int i = 0; i < square.length; i++) {
-            if (square[i].charAt(0) == 'n' && square[i].substring(1).equals("00")){
-                isEmpty.add("yes");
-            }else{
-                isEmpty.add("no");
+        for (int i = 0; i < 7; i++) {
+            for (int j = 0; j < 7; j++) {
+                if (square[i][j].charAt(0) == 'n' && square[i][j].substring(1).equals("00")){
+                    //如果方块中存储的数据第1个是‘n’， 2和3的字符串是”00“，则该方块一定为空
+                    isEmpty.add("yes");
+                }else{
+                    isEmpty.add("no");
+                }
+
             }
         }
         return isEmpty;

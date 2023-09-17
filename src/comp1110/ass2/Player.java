@@ -6,7 +6,6 @@ import java.util.ArrayList;
 
 public class Player {
     private String name;//姓名
-    private int id;//玩家id——1、2、3、4
     private char playColor;
     private int dirham;
     private int leftRug;
@@ -16,13 +15,10 @@ public class Player {
     private int playerNum;
     private String[] spPlayers;
 
-    public Player(String name, int id, char playColor) {
-        this.name = name;
-        this.id = id;
-        this.playColor = playColor;
+    public Player() {
     }
 
-    public Player(String gameString){
+    public void PlayerString(String gameString){
         Gamestate gamestate = new Gamestate(gameString);
         this.playerString = gamestate.getPlayerString();
 
