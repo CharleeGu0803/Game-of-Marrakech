@@ -16,6 +16,7 @@ public class Rug {
         this.posRug1 = posRug1;
         this.posRug2 = posRug2;
         this.rugID = rugID;
+
     }
 
     public Rug(String rugString) {//将rugString转换为rug的相关属性，方便直接调用
@@ -24,7 +25,7 @@ public class Rug {
         int x1 = Integer.parseInt(rugString.substring(3, 4));
         int y1 = Integer.parseInt(rugString.substring(4, 5));
         int x2 = Integer.parseInt(rugString.substring(5, 6));
-        int y2 = Integer.parseInt(rugString.substring(6));
+        int y2 = Integer.parseInt(rugString.substring(6, 7));
         this.posRug1 = new Position(x1, y1);
         this.posRug2= new Position(x2, y2);
         this.rugID = Integer.parseInt(rugString.substring(1, 2)) * 10 + Integer.parseInt(rugString.substring(2, 3));
