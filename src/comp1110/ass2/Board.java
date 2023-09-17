@@ -6,18 +6,20 @@ import java.util.HashMap;
 public class Board {
     private String gameString;
     private static String boardString;
-    private boolean empty;
-    private char squareColor;
     private Position posRug1;
     private Position posRug2;
-    private String abbRug;
     private  String[][] square = new String[7][7];
     private String value;//value是取boardstring中方格的颜色
     private String key;//key是取boardstring中方格的坐标
+    public boolean[][] isEmpty = new boolean[7][7];//二维数组存储是否被覆盖
+    char[][] rugColor = new char[7][7];//二维数组存储是否被覆盖颜色
+    int[][] rugID = new int[7][7];//二维数组存储rug的ID
+    int[][][] rugsCoordinates = new int[7][7][4];//三维数组，前两个分别表示x轴和y轴，最后一组存储四个int，代表rug的x1,y1,x2,y2
+    Position[] rugPosition = new Position[2];//储存地毯的位置
 
     private HashMap<String, String> rug_result = new HashMap<>();//“坐标+颜色”的集合
 
-    public String[][] BoardString(String gameString){//返回每个方块的相关数据的数组集合
+    public String[][] squareString(String gameString){//返回每个方块的相关数据的数组集合
         Gamestate gamestate = new Gamestate(gameString);
         this.boardString = gamestate.getBoardString();
         int h = 0;//因为i和j都必须小于7，而boardString中有49份数据，所以设置一个没有大小限制的整数h来取出数据
@@ -41,60 +43,69 @@ public class Board {
         this.square = square;
     }
 
-    public ArrayList<String> isEmpty() {//Check if the box is empty, return Yes if it is, return No if it is not
-        ArrayList<String> isEmpty = new ArrayList<String>();
+    public boolean[][] isEmpty() {//Check if the box is empty, return true if it is, return false if it is not
         for (int i = 0; i < 7; i++) {
             for (int j = 0; j < 7; j++) {
-                if (square[i][j].charAt(0) == 'n' && square[i][j].substring(1).equals("00")){
-                    //如果方块中存储的数据第1个是‘n’， 2和3的字符串是”00“，则该方块一定为空
-                    isEmpty.add("yes");
+                if (square[i][j].equals("n00")){
+                    //如果方块中存储的数据是”n00“，则该方块一定为空
+                    isEmpty[i][j] = true;
                 }else{
-                    isEmpty.add("no");
+                    isEmpty[i][j] = false;
                 }
 
             }
         }
         return isEmpty;
     }
-    public String squareColors(String abbRug){
-        char[] abbRugChar = abbRug.toCharArray();
-        if(abbRugChar.length == 3){//check length at first
-            if(abbRugChar[0] == 'c'){//check color of the rug
-                return "cyan";
-            }else if (abbRugChar[0] == 'y'){
-                return "yellow";
-            }else if (abbRugChar[0] == 'r') {
-                return "red";
-            }else if (abbRugChar[0] =='p') {
-                return "purple";
-            }else {
-                System.out.println("There is an error in the data");
-                return "null";
+    public char[][] squareColors(){
+        for (int i = 0; i < 7; i++) {
+            for (int j = 0; j < 7; j++) {//获取每个坐标的颜色，存入‘c’‘y’‘r’‘p’字符，如果没有颜色，则字符为‘n’
+                rugColor[i][j] = square[i][j].charAt(0);
             }
-        }else {
-            System.out.println("There is an error in the data");
-            return "";
         }
-    }
-    public String squareID(String abbRug){
-        char[] abbRugChar = abbRug.toCharArray();
-        if(abbRugChar.length == 3){
-            return String.valueOf(abbRugChar[1]+abbRugChar[2]);
-        }else {
-            System.out.println("There is an error in the data");
-            return "";
-        }
+        return rugColor;
     }
 
+    public int[][] squareIDs(){
+        for (int i = 0; i < 7; i++) {
+            for (int j = 0; j < 7; j++) {//获取每个坐标的毯子ID，存入‘c’‘y’‘r’‘p’字符，如果没有颜色，则字符为‘n’
+                if(square[i][j].equals("n00")){//当方格为空时，字符串为n00，而rugID存在为00的情况（第一块毯子），所以需要先判断是否为空
+                    rugID[i][j] = -1;//如果为空，传入-1
+                }else {
+                    rugID[i][j] = Integer.parseInt(square[i][j].substring(1, 3));//如果不为空，提取ID字符串并转换为int
+                }
+            }
+        }
+        return rugID;
+    }
+    public int[][][] squareCoordinates(){
+        for (int i = 0; i < 7; i++) {
+            for (int j = 0; j < 7; j++) {
+                if(square[i][j].equals("n00")){//先判断该方块是否为空，如果是，所有坐标均赋值-1
+                    rugsCoordinates [i][j][0] = -1;
+                    rugsCoordinates [i][j][1] = -1;
+                    rugsCoordinates [i][j][2] = -1;
+                    rugsCoordinates [i][j][3] = -1;
+                }else{//如果方块不为空,则该方块的坐标即为毯子的一部分，返回其坐标为x1,y1
+                    rugsCoordinates [i][j][0] = i;
+                    rugsCoordinates [i][j][1] = j;
+                    for (int k = 0; k < 7; k++) {
+                        for (int l = 0; l < 7; l++) {//遍历棋盘，找到坐标不相同，但颜色和rugID均相同的方块，返回该方块的坐标为x2,y2
+                            if((i!=k||j!=l)&&rugColor[k][l]==rugColor[i][j]&&rugID[k][l] == rugID[i][j]){
+                                rugsCoordinates [i][j][2] = k;
+                                rugsCoordinates [i][j][3] = l;
+                            }
+                        }
+
+                        }
+
+                }
+            }
+        }
+        return rugsCoordinates;
+    }
     public static String getBoardString() {
         return boardString;
     }
 
-
-    //    public Position[] occupyPos(String abbRug){
-//        if(abbRug.equals())
-//
-//        }
-//
-//
 }
