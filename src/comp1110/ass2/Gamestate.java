@@ -1,13 +1,19 @@
 package comp1110.ass2;
 
+import javax.xml.crypto.dsig.keyinfo.KeyValue;
+import java.util.HashMap;
+import java.util.Map;
+
 public class Gamestate {
 //    private String gameString;
     private String gameString;//"Pc00700iPy00001oPp07601iPr03701iA06EBy12p29p29r22r20n00c20p21y08p23r23r26p26c20p21p18p23r23r26p26c19c29p01c22c22p19r19r19c29y17c28r24c23p13r13r03r00c28r27r02p13n00r03p27p27r27n00n00n00";
 
     private String playerString;
     private String assamString;
-    private String boardString;
-    private String rugString;
+    private String boardString = new String();
+    private String rugString ;
+
+
 
     public Gamestate(String gameString) {
         this.gameString = gameString;
@@ -20,8 +26,12 @@ public class Gamestate {
         String[] sp2 = spRight.split("B");
         this.assamString = sp2[0];//Assam string without the first character 'A'
         this.boardString = sp2[1];//Board string without the first character 'B'
-    }
 
+    }
+//    public String getRugPosition(){
+//        new Position(Integer.parseInt(key.substring(0,1)),Integer.parseInt(key.substring(1,2)));
+//        return
+//    }
     public String getGameString() {
         return gameString;
     }

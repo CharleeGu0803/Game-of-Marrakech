@@ -1,6 +1,7 @@
 package comp1110.ass2;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 
 public class Board {
     private String gameString;
@@ -10,7 +11,11 @@ public class Board {
     private Position posRug1;
     private Position posRug2;
     private String abbRug;
-    private  String[][] square = new String[7][7]  ;
+    private  String[][] square = new String[7][7];
+    private String value;//value是取boardstring中方格的颜色
+    private String key;//key是取boardstring中方格的坐标
+
+    private HashMap<String, String> rug_result = new HashMap<>();//“坐标+颜色”的集合
 
     public String[][] BoardString(String gameString){//返回每个方块的相关数据的数组集合
         Gamestate gamestate = new Gamestate(gameString);
@@ -19,6 +24,9 @@ public class Board {
         for (int i = 0; i < 7; i++) {
             for (int j = 0; j < 7; j++) {
                 square[i][j] = boardString.substring(h,(h+3));//the array of square string
+                value = square[i][j].substring(0,1);
+                key = square[i][j].substring(1,3);
+                rug_result.put(key,value);
                 h++;
             }
         }

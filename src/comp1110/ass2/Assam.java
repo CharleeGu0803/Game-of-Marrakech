@@ -12,7 +12,7 @@ import javafx.scene.input.KeyCode;
 
 public class  Assam {
     private String posAssam;
-    private String gameString ="Pc00700iPy00001oPp07601iPr03701iA06EBy12p29p29r22r20n00c20p21y08p23r23r26p26c20p21p18p23r23r26p26c19c29p01c22c22p19r19r19c29y17c28r24c23p13r13r03r00c28r27r02p13n00r03p27p27r27n00n00n00";
+    private String gameString ="Pc03014iPy03014iPp03015iPr03015iA46SBy00y01r02r03c04c05n00n00n00n00n00n00n00n00n00n00n00n00n00n00n00n00n00c00c00n00n00n00n00n00n00n00n00n00n00r00r00n00n00n00n00n00n00n00n00n00n00n00n00";
     private String assamString;
 
     private  Position position;
@@ -24,13 +24,13 @@ public class  Assam {
 
     public Assam(Direction dir, Map<String, Image> imageMap) {
         this.dir = dir;
-        imageMap.put("N",new Image("comp1110/ass2/Image/Assam_N.png"));
+        imageMap.put("N",new Image("comp1110/ass2/Image/Assam_N.png"));//*****图片方向没改过来
         imageMap.put("S",new Image("comp1110/ass2/Image/Assam_S.png"));
         imageMap.put("W",new Image("comp1110/ass2/Image/Assam_W.png"));
         imageMap.put("E",new Image("comp1110/ass2/Image/Assam_E.png"));
     }
 
-    public void pressed(KeyCode keyCode){
+    public void pressed(KeyCode keyCode){//人工选择方向“按”
         switch(keyCode) {
             case N :
                 keyup = true;
@@ -47,7 +47,7 @@ public class  Assam {
         }
         redirect();
     }
-    public void relseased(KeyCode keyCode){
+    public void relseased(KeyCode keyCode){//人工选择方向“松”
         switch(keyCode) {
             case N :
                 keyup = false;
@@ -64,7 +64,7 @@ public class  Assam {
         }
         redirect();
     }
-    public void redirect() {
+    public void redirect() {//结合前面方法判断按键是否正确，即只能按一种，不可以同时按两个方向
         if (keyup && !keydown && !keyleft && !keyright) dir = Direction.up;
         else if (!keyup && keydown && !keyleft && !keyright) dir = Direction.down;
         else if (!keyup && !keydown && keyleft && !keyright) dir = Direction.left;
@@ -72,9 +72,9 @@ public class  Assam {
 
 
     }
-    public Assam() {
-        this.position = new Position(assamPos().getX(),assamPos().getY());
-        this.direction = 'W';
+    public Assam() {//构造器
+        this.position = new Position(assamPos().getX(),assamPos().getY());//assam的位置
+        this.direction = 'W';//开始时的默认方向
     }
     public Position getPosition() {
         return position;

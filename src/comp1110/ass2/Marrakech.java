@@ -83,7 +83,7 @@ public class Marrakech {
 
         Random rand = new Random();
         int randomIndex = rand.nextInt(weightedList.size());
-        int randomValue = weightedList.get(randomIndex);
+        int randomValue = weightedList.get(randomIndex);//****佳欣修改
         return randomValue;
 
     }

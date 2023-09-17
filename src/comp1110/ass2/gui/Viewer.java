@@ -36,12 +36,9 @@ public class Viewer extends Application {
     private TextField boardTextField;//refresh中输入的字符串
     private Square[][] squares = new Square[7][7];  //Added this 2D array to store Square objects
     private Assam self= new Assam();
-    private GridPane gridPane = new GridPane();
+    private GridPane gridPane = new GridPane();//
     private void handleSquareClick(Square square) {
         square.setFill(Color.BLUE); //每个方框点击一下方块会变色
-    }
-    public Square getSquareAtPosition(Position position) {
-        return squares[position.getY()][position.getX()];
     }
 
     void displayState(String state) {
@@ -90,8 +87,9 @@ public class Viewer extends Application {
         ImageView imageAssam = new ImageView(new Image("comp1110/ass2/Image/Assam_S.png"));
         imageAssam.setFitWidth(70);  // Set desired width
         imageAssam.setFitHeight(70); // Set desired height
-        imageAssam.setTranslateX(new Assam().getPosition().getX() * 95); // Position it to the right
-        imageAssam.setTranslateY(new Assam().getPosition().getY() * 95);
+        imageAssam.setTranslateX(new Assam().getPosition().getX() * (SIDE_LENGTH+GAP_LENGTH)+65); // Position it to the right
+        imageAssam.setTranslateY(new Assam().getPosition().getY() * (SIDE_LENGTH+GAP_LENGTH)+65);
+        //坐标调节有问题，初始位置是(sidelength-gaplength)后续要修改
 //        imageAssam.setTranslateX(100 + new Assam().getPosition().getX() * (SIDE_LENGTH + GAP_LENGTH)); // Position it based on grid
 //        imageAssam.setTranslateY(100 + new Assam().getPosition().getY() * (SIDE_LENGTH + GAP_LENGTH));
         root.getChildren().add(imageAssam); // Adding it to root
@@ -192,7 +190,7 @@ public class Viewer extends Application {
                     this.half_side_length,this.half_side_length,// 右下
                     -this.half_side_length,this.half_side_length,});//左下
             this.setFill(Color.LIGHTGRAY);
-            this.setOnMouseClicked(e -> handleSquareClick(this));
+            this.setOnMouseClicked(e -> handleSquareClick(this));//每个格子设置点击事件
         }
     }
 }

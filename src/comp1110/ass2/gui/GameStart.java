@@ -5,6 +5,7 @@ import comp1110.ass2.Board;
 
 import java.util.HashMap;
 
+//游戏开始的主开关，后续备用
 public class GameStart {
     public static Assam assam;
     public static HashMap result = new HashMap();
