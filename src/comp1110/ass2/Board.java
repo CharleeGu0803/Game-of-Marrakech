@@ -89,16 +89,19 @@ public class Board {
     public int[][][] squareCoordinates(){
         for (int i = 0; i < 7; i++) {
             for (int j = 0; j < 7; j++) {
-                if(square[i][j].equals("n00")){//先判断该方块是否为空，如果是，所有坐标均赋值-1
+                if(square[i][j].equals("n00")){
+                    //First determine whether the square is empty, if so, all coordinates are assigned -1.
                     rugsCoordinates [i][j][0] = -1;
                     rugsCoordinates [i][j][1] = -1;
                     rugsCoordinates [i][j][2] = -1;
                     rugsCoordinates [i][j][3] = -1;
-                }else{//如果方块不为空,则该方块的坐标即为毯子的一部分，返回其坐标为x1,y1
+                }else{
+                    //If the square is not empty, the coordinates of the square are part of the blanket, return its coordinates as x1,y1.
                     rugsCoordinates [i][j][0] = i;
                     rugsCoordinates [i][j][1] = j;
                     for (int k = 0; k < 7; k++) {
-                        for (int l = 0; l < 7; l++) {//遍历棋盘，找到坐标不相同，但颜色和rugID均相同的方块，返回该方块的坐标为x2,y2
+                        for (int l = 0; l < 7; l++) {
+                            // Traverse the board, find a square with different coordinates but the same color and rugID, and return the coordinates of that square as x2,y2.
                             if((i!=k||j!=l)&&rugColor[k][l]==rugColor[i][j]&&rugID[k][l] == rugID[i][j]){
                                 rugsCoordinates [i][j][2] = k;
                                 rugsCoordinates [i][j][3] = l;
