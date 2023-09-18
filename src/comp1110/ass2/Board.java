@@ -24,15 +24,6 @@ public class Board {
         Gamestate gamestate = new Gamestate(gameString);
         this.boardString = gamestate.getBoardString();
         int h = 0;//因为i和j都必须小于7，而boardString中有49份数据，所以设置一个没有大小限制的整数h来取出数据
-//        for (int i = 0; i < 7; i++) {
-//            for (int j = 0; j < 7; j++) {
-//                square[i][j] = boardString.substring(h,(h+3));//the array of square string
-//                value = square[i][j].substring(0,1);
-//                key = square[i][j].substring(1,3); //毯子的颜色
-//                rug_result.put(key,value);
-//                h++;
-//            }
-//        }
         valuesList.clear();  // 清空valuesList，为新的gameString做
         for (int i = 0; i < 7; i++) {
             for (int j = 0; j < 7; j++) {

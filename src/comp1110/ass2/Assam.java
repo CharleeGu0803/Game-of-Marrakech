@@ -12,7 +12,7 @@ import javafx.scene.input.KeyCode;
 
 public class  Assam {
     private String posAssam;
-    private String gameString ="Pc03014iPy03014iPp03015iPr03015iA46SBy00y01r02r03c04c05n00n00n00n00n00n00n00n00n00n00n00n00n00n00n00n00n00c00c00n00n00n00n00n00n00n00n00n00n00r00r00n00n00n00n00n00n00n00n00n00n00n00n00";
+    private String gameString ="Pc03014iPy03014iPp03015iPr03015iA46SBr00y01r02r03c04c05p00p00n00n00n00n00n00n00n00n00n00n00n00n00n00n00n00c00c00n00n00n00n00n00n00n00n00n00n00r00r00n00n00n00n00n00n00n00n00n00n00n00n00";
     private String assamString;
 
     private  Position position;
