@@ -55,14 +55,14 @@ public class Viewer extends Application {
              //   Color color = getColorByRugChar(valuesList.get(i * 7 + j).charAt(0));
                 Board board = new Board();
                 board.squareString(new Assam().getGameString());
-                if(i ==0&&j==0) {
+                if(i ==0&&j==0) {//防止空值的情况
                     s = board.getValuesList().get(0);
                 } else {
-                    s = board.getValuesList().get(i * 7 + j-1);
+                    s = board.getValuesList().get(i * 7 + j);
                 }
                 char c = s.charAt(0);
                 Color color = getColorByRugChar(c);
-                squares[i][j].setFill(color);
+                squares[j][i].setFill(color);//排好顺序给每个格子上色
             }
         }
 
@@ -147,18 +147,7 @@ public class Viewer extends Application {
         primaryStage.setScene(scene);
         primaryStage.show();
     }
-//    public List<String> generateValuesList(String boardString) {
-//        List<String> valuesList = new ArrayList<>();
-//        int h = 0;
-//        for (int i = 0; i < 7; i++) {
-//            for (int j = 0; j < 7; j++) {
-//                String squareValue = boardString.substring(h, h + 3);
-//                valuesList.add(squareValue.substring(0, 1));
-//                h += 3;
-//            }
-//        }
-//        return valuesList;
-//    }
+
     public Color getColorByRugChar(char c) {
         switch (c) {
             case 'y':
