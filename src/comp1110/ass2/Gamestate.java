@@ -26,7 +26,6 @@ public class Gamestate {
         String[] sp2 = spRight.split("B");
         this.assamString = sp2[0];//Assam string without the first character 'A'
         this.boardString = sp2[1];//Board string without the first character 'B'
-
     }
 //    public String getRugPosition(){
 //        new Position(Integer.parseInt(key.substring(0,1)),Integer.parseInt(key.substring(1,2)));

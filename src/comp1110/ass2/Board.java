@@ -18,26 +18,43 @@ public class Board {
     Position[] rugPosition = new Position[2];//储存地毯的位置
 
     private HashMap<String, String> rug_result = new HashMap<>();//“坐标+颜色”的集合
+    private ArrayList<String> valuesList = new ArrayList<>(); // 创建一个用于存储颜色值的ArrayList
 
     public String[][] squareString(String gameString){//返回每个方块的相关数据的数组集合
         Gamestate gamestate = new Gamestate(gameString);
         this.boardString = gamestate.getBoardString();
         int h = 0;//因为i和j都必须小于7，而boardString中有49份数据，所以设置一个没有大小限制的整数h来取出数据
+//        for (int i = 0; i < 7; i++) {
+//            for (int j = 0; j < 7; j++) {
+//                square[i][j] = boardString.substring(h,(h+3));//the array of square string
+//                value = square[i][j].substring(0,1);
+//                key = square[i][j].substring(1,3); //毯子的颜色
+//                rug_result.put(key,value);
+//                h++;
+//            }
+//        }
+        valuesList.clear();  // 清空valuesList，为新的gameString做
         for (int i = 0; i < 7; i++) {
             for (int j = 0; j < 7; j++) {
-                square[i][j] = boardString.substring(h,(h+3));//the array of square string
-                value = square[i][j].substring(0,1);
-                key = square[i][j].substring(1,3);
-                rug_result.put(key,value);
-                h++;
+                square[i][j] = boardString.substring(h, (h+3)); // 为方块数组赋值
+                value = square[i][j].substring(0,1); // 获取颜色值
+                key = square[i][j].substring(1,3); // 获取坐标/ID
+                valuesList.add(value); // 将所有的颜色值添加到ArrayList中
+                rug_result.put(key, value);
+                h += 3; // 你可能想要将h增加3，因为boardString中的每个信息都是3个字符长
             }
         }
         return square;
     }
 
+
     public String[][] getSquare() {
         return square;
     }
+    public ArrayList<String> getValuesList() {
+        return valuesList;
+    }
+
 
     public void setSquare(String[][] square) {
         this.square = square;
@@ -98,7 +115,6 @@ public class Board {
                         }
 
                         }
-
                 }
             }
         }
@@ -107,6 +123,4 @@ public class Board {
     public static String getBoardString() {
         return boardString;
     }
-
-
 }

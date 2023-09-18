@@ -1,6 +1,7 @@
 package comp1110.ass2.gui;
 
 import comp1110.ass2.Assam;
+import comp1110.ass2.Board;
 import comp1110.ass2.Position;
 import comp1110.ass2.Rug;
 import javafx.application.Application;
@@ -20,6 +21,7 @@ import javafx.scene.shape.Polygon;
 import javafx.scene.shape.Rectangle;
 import javafx.stage.Stage;
 
+import java.util.ArrayList;
 import java.util.List;
 
 public class Viewer extends Application {
@@ -44,18 +46,26 @@ public class Viewer extends Application {
     void displayState(String state) {
         // FIXME Task 5: implement the simple state viewer
 //        ImageView imageBackground = new ImageView(new Image("comp1110/ass2/Image/Background.png"));
-//        // Set the ImageView size
-//        imageBackground.setFitWidth(600);  // Set desired width
-//        imageBackground.setFitHeight(600); // Set desired height
-//        imageBackground.setTranslateX(100);
-//        imageBackground.setTranslateY(40);
-//        root.getChildren().add(imageBackground);
 
-//        for (int i = 0; i < 7; i++) {
-//            for (int j = 0; j < 7; j++) {
-//                squares[i][j].setFill(Color.LIGHTGRAY);
-//            }
-//        }
+//        List<String> valuesList = generateValuesList(state);
+
+        for (int i = 0; i < 7; i++) {//按顺序给每个格子填充颜色
+            for (int j = 0; j < 7; j++) {
+                String s = new String();
+             //   Color color = getColorByRugChar(valuesList.get(i * 7 + j).charAt(0));
+                Board board = new Board();
+                board.squareString(new Assam().getGameString());
+                if(i ==0&&j==0) {
+                    s = board.getValuesList().get(0);
+                } else {
+                    s = board.getValuesList().get(i * 7 + j-1);
+                }
+                char c = s.charAt(0);
+                Color color = getColorByRugChar(c);
+                squares[i][j].setFill(color);
+            }
+        }
+
         ImageView imageCharCyan = new ImageView(new Image("comp1110/ass2/Image/cyanCharacter.png"));
         imageCharCyan.setFitWidth(130);  // Set desired width
         imageCharCyan.setFitHeight(130); // Set desired height
@@ -134,10 +144,21 @@ public class Viewer extends Application {
             }
         }
         //结束
-
         primaryStage.setScene(scene);
         primaryStage.show();
     }
+//    public List<String> generateValuesList(String boardString) {
+//        List<String> valuesList = new ArrayList<>();
+//        int h = 0;
+//        for (int i = 0; i < 7; i++) {
+//            for (int j = 0; j < 7; j++) {
+//                String squareValue = boardString.substring(h, h + 3);
+//                valuesList.add(squareValue.substring(0, 1));
+//                h += 3;
+//            }
+//        }
+//        return valuesList;
+//    }
     public Color getColorByRugChar(char c) {
         switch (c) {
             case 'y':
@@ -149,28 +170,8 @@ public class Viewer extends Application {
             case 'c':
                 return Color.CYAN;
             default:
-                return Color.WHITE; // 默认颜色或者可以返回null
+                return Color.LIGHTGRAY; // 默认颜色或者可以返回null
         }
-    }
-    // 用给定的Rug的颜色填充指定的GridPane格子
-//    public void colorGridWithRug(Rug rug) {
-//        // 获取毯子的颜色
-//        Color rugColor = getColorByRugChar(rug.getColor());
-//        // 根据rug的posRug1和posRug2坐标填充格子
-//        fillGridCell(rug.getPosRug1(), rugColor);
-//        fillGridCell(rug.getPosRug2(), rugColor);
-//    }
-
-    // 填充特定位置的格子
-//    public void fillGridCell(Position position, Color color) {
-//        // 创建一个矩形来代表一个格子，可以根据需要设置格子的大小
-//        Rectangle rectangle = new Rectangle(50, 50, color); // 假设每个格子的大小为50x50
-//        gridPane.add(rectangle, position.getX(), position.getY());
-//    }
-
-    // 提供一个外部方法来获取GridPane对象，以便将其添加到场景中
-    public GridPane getGridPane() {
-        return gridPane;
     }
 
     public static void main(String[] args) {
@@ -192,5 +193,4 @@ public class Viewer extends Application {
             this.setFill(Color.LIGHTGRAY);
             this.setOnMouseClicked(e -> handleSquareClick(this));//每个格子设置点击事件
         }
-    }
-}
+    }}
