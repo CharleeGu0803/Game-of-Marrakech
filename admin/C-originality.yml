@@ -16,13 +16,9 @@ declaration: >-
 
 assets:
   - comment: Searched for images of Teletubbies on the web and used the
-    url: -https://gss0.baidu.com/70cFfyinKgQFm2e88IuM_a/baike/pic/item/64380cd7912397ddbeebefd55382b2b7d1a28754.jpg
-         -https://img1.baidu.com/it/u=80569528,3787120355&fm=253&fmt=auto&app=138&f=JPEG?w=500&h=666
-         -https://img1.baidu.com/it/u=75631196,3169776127&fm=253&fmt=auto&app=138&f=JPEG?w=500&h=500
-         -https://img1.baidu.com/it/u=3865051133,1697225354&fm=253&fmt=auto&app=138&f=JPEG?w=533&h=500
-         -https://img0.baidu.com/it/u=2103134774,3303952576&fm=253&fmt=auto&app=138&f=JPEG?w=380&h=380
-
+    url: https://gss0.baidu.com/70cFfyinKgQFm2e88IuM_a/baike/pic/item/64380cd7912397ddbeebefd55382b2b7d1a28754.jpg
     licence: Teletubbies characters and logo © 2023 and TM DHX Worldwide Limited. Licensed by DHX Worldwide Limited. All rights reserved.
+
 
 
 # Sign *your* name and uids here. (Remove entries if you have fewer
