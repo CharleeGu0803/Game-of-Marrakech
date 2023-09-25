@@ -32,8 +32,7 @@ public class Marrakech {
         //Create a rug object according to the string of rug
         Rug checkRug = new Rug(rug);
 
-        Player player = new Player();
-        player.PlayerString(gameString);
+        Player player = new Player(gameString);
         ArrayList<Character>exColor = player.playColors();//Pick out the colors which the players are using
 
         Board board = new Board();

@@ -2,6 +2,7 @@ package comp1110.ass2.gui;
 
 import comp1110.ass2.Assam;
 import comp1110.ass2.Board;
+import comp1110.ass2.Player;
 import javafx.application.Application;
 import javafx.scene.Group;
 import javafx.scene.Scene;
@@ -14,6 +15,8 @@ import javafx.scene.layout.GridPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Polygon;
+import javafx.scene.text.Font;
+import javafx.scene.text.Text;
 import javafx.stage.Stage;
 
 public class Viewer extends Application {
@@ -21,7 +24,6 @@ public class Viewer extends Application {
     private static final int VIEWER_WIDTH = 1200;
     private static final int VIEWER_HEIGHT = 700;
     private static final double SIDE_LENGTH = 70.0;
-    private static final double HALF_SIDE_LENGTH = SIDE_LENGTH/2;
     private static final double GAP_LENGTH = SIDE_LENGTH/20;
 
 
@@ -60,6 +62,7 @@ public class Viewer extends Application {
         imageCharCyan.setTranslateY(40);
         root.getChildren().add(imageCharCyan); // Adding it to root
 
+
         ImageView imageCharPurple = new ImageView(new Image("purpleCharacter.png"));
         imageCharPurple.setFitWidth(130);  // Set desired width
         imageCharPurple.setFitHeight(130); // Set desired height
@@ -90,6 +93,11 @@ public class Viewer extends Application {
 //        imageAssam.setTranslateX(100 + new Assam().getPosition().getX() * (SIDE_LENGTH + GAP_LENGTH)); // Position it based on grid
 //        imageAssam.setTranslateY(100 + new Assam().getPosition().getY() * (SIDE_LENGTH + GAP_LENGTH));
         root.getChildren().add(imageAssam); // Adding it to root
+
+        for (int i = 1; i <5; i++) {
+            PlayerText playerText = new PlayerText();
+            playerText.playerInfo(i);
+        }
 
     }
 
@@ -141,9 +149,9 @@ public class Viewer extends Application {
             case 'y':
                 return Color.YELLOW;
             case 'r':
-                return Color.RED;
+                return Color.MEDIUMVIOLETRED;
             case 'p':
-                return Color.PURPLE;
+                return Color.MEDIUMPURPLE;
             case 'c':
                 return Color.CYAN;
             default:
@@ -170,4 +178,70 @@ public class Viewer extends Application {
             this.setFill(Color.LIGHTGRAY);
             this.setOnMouseClicked(e -> handleSquareClick(this));//每个格子设置点击事件
         }
-    }}
+    }
+    //获取player在游戏中的信息
+    class PlayerText extends Text{
+        public void playerInfo(int playernumber){
+            String gameString ="Pc03014iPy03014iPp03015iPr03015iA46SBr00y01r02r03c04c05p00p00n00n00n00n00n00n00n00n00n00n00n00n00n00n00n00c00c00n00n00n00n00n00n00n00n00n00n00r00r00n00n00n00n00n00n00n00n00n00n00n00n00";
+            //困扰：如何聪明的拿到gamestring sos TAT
+
+            Player p = new Player(gameString);//需要添加gameString
+            int playerIndex = playernumber-1;//获取arraylist中的index
+
+
+            String uname = null;
+            switch (p.playColors().get(playerIndex)) {//判断player使用的颜色，用颜色作为其用户名
+                case 'y':
+                    uname = "Yellow";
+                case 'r':
+                    uname = "Red";
+                case 'p':
+                    uname = "Purple";
+                case 'c':
+                    uname = "Cyan";
+            }
+
+            Text I1 = new Text();
+            I1.setX(VIEWER_WIDTH - 250);
+            I1.setY(60+150*playerIndex);
+            I1.setText("*Username: "+uname);
+            I1.setFont(Font.font("Verdana",15));
+            I1.setFill(Color.BLACK);
+
+            Text I2 = new Text();
+            I2.setX(VIEWER_WIDTH - 250);
+            I2.setY(80+150*playerIndex);
+            I2.setText("*UserId: "+ playernumber);
+            I2.setFont(Font.font("Verdana",15));
+            I2.setFill(Color.BLACK);
+
+            Text I3 = new Text();
+            I3.setX(VIEWER_WIDTH - 250);
+            I3.setY(100+150*playerIndex);
+            I3.setText("*Residual Rugs: "+p.playRugs().get(playerIndex));
+            I3.setFont(Font.font("Verdana",15));
+            I3.setFill(Color.BLACK);
+
+            Text I4 = new Text();
+            I4.setX(VIEWER_WIDTH - 250);
+            I4.setY(120+150*playerIndex);
+            I4.setText("*Residual Dirhams: "+p.playDirhams().get(playerIndex));
+            I4.setFont(Font.font("Verdana",15));
+            I4.setFill(Color.BLACK);
+
+            Text I5 = new Text();
+            I5.setX(VIEWER_WIDTH - 250);
+            I5.setY(140+150*playerIndex);
+            I5.setText("*State: "+p.playInGames().get(playerIndex));
+            I5.setFont(Font.font("Verdana",15));
+            I5.setFill(Color.BLACK);
+
+            root.getChildren().add(I1);
+            root.getChildren().add(I2);
+            root.getChildren().add(I3);
+            root.getChildren().add(I4);
+            root.getChildren().add(I5);
+        }
+
+    }
+}

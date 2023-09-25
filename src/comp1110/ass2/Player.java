@@ -18,7 +18,7 @@ public class Player {
     public Player() {
     }
 
-    public void PlayerString(String gameString){
+    public Player(String gameString){
         Gamestate gamestate = new Gamestate(gameString);
         this.playerString = gamestate.getPlayerString();
 
