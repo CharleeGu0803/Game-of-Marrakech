@@ -2,10 +2,7 @@ package comp1110.ass2.gui;
 
 import comp1110.ass2.Assam;
 import comp1110.ass2.Board;
-import comp1110.ass2.Position;
-import comp1110.ass2.Rug;
 import javafx.application.Application;
-import javafx.event.ActionEvent;
 import javafx.scene.Group;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
@@ -15,14 +12,9 @@ import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.HBox;
-import javafx.scene.layout.VBox;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Polygon;
-import javafx.scene.shape.Rectangle;
 import javafx.stage.Stage;
-
-import java.util.ArrayList;
-import java.util.List;
 
 public class Viewer extends Application {
 
@@ -61,36 +53,36 @@ public class Viewer extends Application {
             }
         }
 
-        ImageView imageCharCyan = new ImageView(new Image("comp1110/ass2/Image/cyanCharacter.png"));
+        ImageView imageCharCyan = new ImageView(new Image("cyanCharacter.png"));
         imageCharCyan.setFitWidth(130);  // Set desired width
         imageCharCyan.setFitHeight(130); // Set desired height
         imageCharCyan.setTranslateX(VIEWER_WIDTH - 400); // Position it to the right
         imageCharCyan.setTranslateY(40);
         root.getChildren().add(imageCharCyan); // Adding it to root
 
-        ImageView imageCharPurple = new ImageView(new Image("comp1110/ass2/Image/purpleCharacter.png"));
+        ImageView imageCharPurple = new ImageView(new Image("purpleCharacter.png"));
         imageCharPurple.setFitWidth(130);  // Set desired width
         imageCharPurple.setFitHeight(130); // Set desired height
         imageCharPurple.setTranslateX(VIEWER_WIDTH - 400); // Position it to the right
         imageCharPurple.setTranslateY(190);
         root.getChildren().add(imageCharPurple); // Adding it to root
 
-        ImageView imageChaRed = new ImageView(new Image("comp1110/ass2/Image/redCharacter.png"));
+        ImageView imageChaRed = new ImageView(new Image("redCharacter.png"));
         imageChaRed.setFitWidth(130);  // Set desired width
         imageChaRed.setFitHeight(130); // Set desired height
         imageChaRed.setTranslateX(VIEWER_WIDTH - 400); // Position it to the right
         imageChaRed.setTranslateY(340);
         root.getChildren().add(imageChaRed); // Adding it to root
 
-        ImageView imageChaYellow = new ImageView(new Image("comp1110/ass2/Image/yellowCharacter.png"));
+        ImageView imageChaYellow = new ImageView(new Image("yellowCharacter.png"));
         imageChaYellow.setFitWidth(130);  // Set desired width
         imageChaYellow.setFitHeight(130); // Set desired height
         imageChaYellow.setTranslateX(VIEWER_WIDTH - 400); // Position it to the right
         imageChaYellow.setTranslateY(490);
         root.getChildren().add(imageChaYellow); // Adding it to root
 
-        ImageView imageAssam = new ImageView(new Image("comp1110/ass2/Image/Assam_S.png"));
-        imageAssam.setFitWidth(70);  // Set desired width
+        ImageView imageAssam = new ImageView(new Image("Assam_S.png"));
+        imageAssam.setFitWidth(70);  // Set desired width按比例缩小放大
         imageAssam.setFitHeight(70); // Set desired height
         imageAssam.setTranslateX(new Assam().getPosition().getX() * (SIDE_LENGTH+GAP_LENGTH)+65); // Position it to the right
         imageAssam.setTranslateY(new Assam().getPosition().getY() * (SIDE_LENGTH+GAP_LENGTH)+65);
@@ -110,6 +102,7 @@ public class Viewer extends Application {
             displayState(boardTextField.getText());
         });
 //      button里面传入数据
+        
         boardTextField.setText(new Assam().getGameString());
         button.setOnAction(e -> displayState(boardTextField.getText()));
 

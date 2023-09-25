@@ -2,11 +2,9 @@ package comp1110.ass2;
 
 import comp1110.ass2.util.Direction;
 
-import java.awt.*;
 import java.util.HashMap;
 import java.util.Map;
-import java.util.Scanner;
-import comp1110.ass2.util.Group;
+
 import javafx.scene.image.Image;
 import javafx.scene.input.KeyCode;
 
