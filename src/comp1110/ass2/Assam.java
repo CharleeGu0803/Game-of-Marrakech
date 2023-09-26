@@ -1,5 +1,6 @@
 package comp1110.ass2;
 
+import comp1110.ass2.util.Constants;
 import comp1110.ass2.util.Direction;
 
 import java.util.HashMap;
@@ -10,7 +11,6 @@ import javafx.scene.input.KeyCode;
 
 public class  Assam {
     private String posAssam;
-    private String gameString ="Pc03014iPy03014iPp03015iPr03015iA46SBr00y01r02r03c04c05p00p00n00n00n00n00n00n00n00n00n00n00n00n00n00n00n00c00c00n00n00n00n00n00n00n00n00n00n00r00r00n00n00n00n00n00n00n00n00n00n00n00n00";
     private String assamString;
 
     private  Position position;
@@ -67,8 +67,6 @@ public class  Assam {
         else if (!keyup && keydown && !keyleft && !keyright) dir = Direction.down;
         else if (!keyup && !keydown && keyleft && !keyright) dir = Direction.left;
         else if (!keyup && !keydown && !keyleft && keyright) dir = Direction.right;
-
-
     }
     public Assam() {//构造器
         this.position = new Position(assamPos().getX(),assamPos().getY());//assam的位置
@@ -96,7 +94,7 @@ public class  Assam {
     }
 
     public Position assamPos() {//获取Assam当前位置
-        Gamestate gamestate = new Gamestate(gameString);
+        Gamestate gamestate = new Gamestate(Constants.gameString);
         this.assamString = gamestate.getAssamString();
         int x = Integer.parseInt(assamString.substring(0, 1));
         int y = Integer.parseInt(assamString.substring(1, 2));
@@ -104,14 +102,14 @@ public class  Assam {
     }
 
     public char assamDire() {//获取Assam当前方向，用字符串表示的方向不是特别好？需改进
-        Gamestate gamestate = new Gamestate(gameString);
+        Gamestate gamestate = new Gamestate(Constants.gameString);
         this.assamString = gamestate.getAssamString();
         this.direction = assamString.charAt(2);
         return direction;
     }
 
     public String getGameString() {
-        return gameString;
+        return Constants.gameString;
     }
 
 //    public void setDirection() {//Assam需要前进的方向
