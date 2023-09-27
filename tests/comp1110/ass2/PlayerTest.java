@@ -40,9 +40,4 @@ class PlayerTest {
     });
     }}
 
-//    @Test
-//    void forthPlayerInTheGame() {
-//        Player player = new Player(testString);
-//        ArrayList<String> strings = player.playInGames();
-//        assertEquals("x",strings.get(3));
-//    }
+
