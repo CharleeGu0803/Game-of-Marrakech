@@ -202,47 +202,6 @@ public class Viewer extends Application {
             Text I4 = createText("*Residual Dirhams: " + p.playDirhams().get(playerIndex), 120,playerIndex);
             Text I5 = createText("*State: " + p.playInGames().get(playerIndex), 140,playerIndex);
             root.getChildren().addAll(I1, I2, I3, I4, I5);
-//            Text I1 = new Text();
-//            I1.setX(VIEWER_WIDTH - 250);
-//            I1.setY(60+150*playerIndex);
-//            I1.setText("*Username: "+uname);
-//            I1.setFont(Font.font("Verdana",15));
-//            I1.setFill(Color.BLACK);
-//
-//            Text I2 = new Text();
-//            I2.setX(VIEWER_WIDTH - 250);
-//            I2.setY(80+150*playerIndex);
-//            I2.setText("*UserId: "+ playernumber);
-//            I2.setFont(Font.font("Verdana",15));
-//            I2.setFill(Color.BLACK);
-//
-//            Text I3 = new Text();
-//            I3.setX(VIEWER_WIDTH - 250);
-//            I3.setY(100+150*playerIndex);
-//            I3.setText("*Residual Rugs: "+p.playRugs().get(playerIndex));
-//            I3.setFont(Font.font("Verdana",15));
-//            I3.setFill(Color.BLACK);
-//
-//            Text I4 = new Text();
-//            I4.setX(VIEWER_WIDTH - 250);
-//            I4.setY(120+150*playerIndex);
-//            I4.setText("*Residual Dirhams: "+p.playDirhams().get(playerIndex));
-//            I4.setFont(Font.font("Verdana",15));
-//            I4.setFill(Color.BLACK);
-//
-//            Text I5 = new Text();
-//            I5.setX(VIEWER_WIDTH - 250);
-//            I5.setY(140+150*playerIndex);
-//            I5.setText("*State: "+p.playInGames().get(playerIndex));
-//            I5.setFont(Font.font("Verdana",15));
-//            I5.setFill(Color.BLACK);
-
-//
-//            root.getChildren().add(I1);
-//            root.getChildren().add(I2);
-//            root.getChildren().add(I3);
-//            root.getChildren().add(I4);
-//            root.getChildren().add(I5);
         }
     }
 }

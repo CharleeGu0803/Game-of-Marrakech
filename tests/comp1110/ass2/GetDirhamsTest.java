@@ -6,7 +6,7 @@ import java.util.ArrayList;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-class GetDirhamsTest {
+class GetPlayerDirhamsTest {
     @Test
     void getFourZeroDirhams(){
         Player player = new Player("Pc00014iPy000140iPp00015iPr00015iA46SBr00y01r02r03c04c05p00p00n00n00n00n00n00n00n00n00n00n00n00n00n00n00n00c00c00n00n00n00n00n00n00n00n00n00n00r00r00n00n00n00n00n00n00n00n00n00n00n00n00");
