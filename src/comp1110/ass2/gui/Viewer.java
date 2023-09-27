@@ -176,11 +176,7 @@ public class Viewer extends Application {
         return text;  //有写设定是不变的
         }
         public void playerInfo(int playernumber){
-            //String gameString ="Pc03014iPy03014iPp03015iPr03015iA46SBr00y01r02r03c04c05p00p00n00n00n00n00n00n00n00n00n00n00n00n00n00n00n00c00c00n00n00n00n00n00n00n00n00n00n00r00r00n00n00n00n00n00n00n00n00n00n00n00n00";
-
-            //困扰：如何聪明的拿到gamestring sos TAT（解决）
-
-            Player p = new Player(Constants.gameString);//需要添加gameString
+            Player p = new Player(Constants.gameString);//通过接口Constants获取gameString
             int playerIndex = playernumber-1;//获取arraylist中的index
 
 
