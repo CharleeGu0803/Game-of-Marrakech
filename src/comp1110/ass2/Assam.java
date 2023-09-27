@@ -45,23 +45,7 @@ public class  Assam {
         }
         redirect();
     }
-    public void relseased(KeyCode keyCode){//人工选择方向“松”
-        switch(keyCode) {
-            case N :
-                keyup = false;
-                break;
-            case S :
-                keydown = false;
-                break;
-            case W :
-                keyleft = false;
-                break;
-            case E :
-                keyright = false;
-                break;
-        }
-        redirect();
-    }
+
     public void redirect() {//结合前面方法判断按键是否正确，即只能按一种，不可以同时按两个方向
         if (keyup && !keydown && !keyleft && !keyright) dir = Direction.up;
         else if (!keyup && keydown && !keyleft && !keyright) dir = Direction.down;
