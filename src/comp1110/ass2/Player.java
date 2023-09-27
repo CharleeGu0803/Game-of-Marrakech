@@ -119,17 +119,36 @@ public class Player {
         return playRugs;
     }
     public ArrayList<String> playInGames(){//Returns whether the player is in the game
-        ArrayList<String> playInGames = new ArrayList<String>();
-        for (int i = 1; i <spPlayers.length ; i++) {//the first string is"",so i starts from 1
+        ArrayList<String> playInGames = new ArrayList<>();
+        for (int i = 1; i < spPlayers.length; i++) {
             String strP = spPlayers[i];
-            if (strP.charAt(6) == 'i'){
-                playInGames.add("in");
-            } else if (strP.charAt(6) == 'o') {
-                playInGames.add("out");
-            }else {
-                System.out.println("There is an error in the data");
+            try {
+                if (strP.charAt(6) == 'i') {
+                    playInGames.add("in");
+                } else if (strP.charAt(6) == 'o') {
+                    playInGames.add("out");
+                } else {
+                    throw new IllegalArgumentException("There is an error in the data");
+                }
+            } catch (IllegalArgumentException e) {
+                System.err.println(e.getMessage());
+                playInGames.add("error");
             }
         }
         return playInGames;
-    }
-}
+    }}
+//        ArrayList<String> playInGames = new ArrayList<String>();
+//        for (int i = 1; i <spPlayers.length ; i++) {//the first string is"",so i starts from 1
+//            String strP = spPlayers[i];
+//            if (strP.charAt(6) == 'i'){
+//                playInGames.add("in");
+//            } else if (strP.charAt(6) == 'o') {
+//                playInGames.add("out");
+//            }else {
+////                System.out.println("There is an error in the data");
+//                throw new IllegalArgumentException("There is an error in the data");
+////                playInGames.add("x");
+//            }
+//        }
+//        return playInGames;
+//    }
