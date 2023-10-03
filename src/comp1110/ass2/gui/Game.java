@@ -1,9 +1,12 @@
 package comp1110.ass2.gui;
 
+import comp1110.ass2.Player;
 import javafx.application.Application;
 import javafx.scene.Group;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
+
+import java.util.List;
 
 public class Game extends Application {
 
@@ -18,4 +21,5 @@ public class Game extends Application {
         stage.setScene(scene);
         stage.show();
     }
+
 }

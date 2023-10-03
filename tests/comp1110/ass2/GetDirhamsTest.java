@@ -52,7 +52,6 @@ class GetPlayerDirhamsTest {
             testDirhams[i] = Dirhams.get(i);
         }
         assertArrayEquals(new int[]{17,111,6},testDirhams);
-
     }
 
     @Test
@@ -64,7 +63,6 @@ class GetPlayerDirhamsTest {
             testDirhams[i] = Dirhams.get(i);
         }
         assertArrayEquals(new int[]{0,0},testDirhams);
-
     }
 
     @Test
@@ -76,7 +74,6 @@ class GetPlayerDirhamsTest {
             testDirhams[i] = Dirhams.get(i);
         }
         assertArrayEquals(new int[]{13,122},testDirhams);
-
     }
 
 
