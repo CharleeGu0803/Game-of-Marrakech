@@ -1,11 +1,12 @@
 package comp1110.ass2;
 
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.List;
-import java.util.Random;
+import comp1110.ass2.util.Constants;
+
+import java.util.*;
+
 
 public class Marrakech {
+
 
     /**
      * Determine whether a rug String is valid.
@@ -96,7 +97,25 @@ public class Marrakech {
      * @return true if the game is over, or false otherwise.
      */
     public static boolean isGameOver(String currentGame) {
-        // FIXME: Task 8
+
+      // FIXME: Task 8
+        Player player = new Player(currentGame);
+        List<String> gameStatuses_exit = player.playInGames();
+        List<Integer> gameStatuses_rug = player.playRugs();
+        int count = 0;
+        int count2 = 0;
+        //if there's less than one people remaining in the game , the game is over
+        for (int i = 0; i < gameStatuses_exit.size(); i++) {
+            if ("in".equals(gameStatuses_exit.get(i))) {
+                count++;
+                if (gameStatuses_rug.get(i) == 0) {
+                    count2++;
+                }
+            }
+        }
+        if (count == 0||count2 == count) {
+            return true;
+        }
         return false;
     }
 
@@ -156,16 +175,20 @@ public class Marrakech {
      * player is the winner return 'r', etc...
      * If the game is not yet over, then you should return 'n'.
      * If the game is over, but is a tie, then you should return 't'.
-     * Recall that a player's total score is the sum of their number of dirhams and the number of squares showing on the
-     * board that are of their colour, and that a player who is out of the game cannot win. If multiple players have the
-     * same total score, the player with the largest number of dirhams wins. If multiple players have the same total
-     * score and number of dirhams, then the game is a tie.
+     * Recall that
+     * 1. a player's total score is the sum of their number of dirhams and the number of squares showing on the
+     * board that are of their colour
+     * (a player who is out of the game cannot win)
+     * 2. If multiple players have the same total score, the player with the largest number of dirhams wins.
+     * 3. If multiple players have the same total
+     * 4. score and number of dirhams, then the game is a tie.
      * @param gameState A String representation of the current state of the game
      * @return A char representing the winner of the game as described above.
      */
     public static char getWinner(String gameState) {
-        // FIXME: Task 12
-        return '\0';
+        Player player = new Player(gameState);
+        return 0;
+
     }
 
     /**

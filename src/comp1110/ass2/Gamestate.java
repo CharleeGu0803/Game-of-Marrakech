@@ -1,8 +1,12 @@
 package comp1110.ass2;
 
 import javax.xml.crypto.dsig.keyinfo.KeyValue;
+import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 public class Gamestate {
 //    private String gameString;
@@ -27,6 +31,10 @@ public class Gamestate {
         this.assamString = sp2[0];//Assam string without the first character 'A'
         this.boardString = sp2[1];//Board string without the first character 'B'
     }
+
+
+
+
 //    public String getRugPosition(){
 //        new Position(Integer.parseInt(key.substring(0,1)),Integer.parseInt(key.substring(1,2)));
 //        return

@@ -1,8 +1,10 @@
 package comp1110.ass2;
 
 import comp1110.ass2.gittest.C;
+import comp1110.ass2.util.Constants;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 
 public class Player {
     private String name;//姓名
@@ -14,6 +16,8 @@ public class Player {
     private String playerString;
     private int playerNum;
     private String[] spPlayers;
+    private  boolean isOver ;//是否已经结束游戏
+
 
     public Player() {
     }
@@ -118,25 +122,7 @@ public class Player {
         }
         return playRugs;
     }
-//    public ArrayList<String> playInGames(){//Returns whether the player is in the game
-//        ArrayList<String> playInGames = new ArrayList<>();
-//        for (int i = 1; i < spPlayers.length; i++) {
-//            String strP = spPlayers[i];
-//            try {
-//                if (strP.charAt(6) == 'i') {
-//                    playInGames.add("in");
-//                } else if (strP.charAt(6) == 'o') {
-//                    playInGames.add("out");
-//                } else {
-//                    throw new IllegalArgumentException("There is an error in the data");
-//                }
-//            } catch (IllegalArgumentException e) {
-//                System.err.println(e.getMessage());
-//                playInGames.add("error");
-//            }
-//        }
-//        return playInGames;
-//    }
+
 
     public ArrayList<String> playInGames(){//Returns whether the player is in the game
         ArrayList<String> playInGames = new ArrayList<String>();
@@ -151,6 +137,24 @@ public class Player {
             }
         }
         return playInGames;
+    }
+    public HashMap<String,Integer> getWinnerCouple() {
+        HashMap<String, Integer> map = new HashMap<>();
+        for (int i = 1; i < spPlayers.length; i++) {
+            if (spPlayers[i].charAt(spPlayers[i].length() - 1)=='i') {
+                String key = String.valueOf(spPlayers[i].charAt(1));   // 提取第二个字符作为 key
+                int value = Integer.parseInt(spPlayers[i].substring(2, 5));
+                map.put(key, value);
+            }
+        }
+        return map;
+    }
+
+    public void setOver(boolean over) {
+        isOver = over;
+    }
+    public boolean isOver() {
+        return isOver;
     }
 }
 
