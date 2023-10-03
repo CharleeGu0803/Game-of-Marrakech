@@ -1,5 +1,7 @@
 package comp1110.ass2;
 
+import comp1110.ass2.util.StringUtil;
+
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
@@ -28,27 +30,38 @@ public class Marrakech {
      * @return true if the rug is valid, and false otherwise.
      */
     public static boolean isRugValid(String gameString, String rug) {
+        List<String> boardStrList = StringUtil.splitBoardStrings(gameString);
+        List<String> playerStrList = StringUtil.splitPlayerStrings(gameString);
+        Object[] rugInfo = StringUtil.splitRugStrings(rug);
 
-        //Create a rug object according to the string of rug
-        Rug checkRug = new Rug(rug);
 
-        Player player = new Player(gameString);
-        ArrayList<Character>exColor = player.playColors();//Pick out the colors which the players are using
+        ArrayList <Character> playColors = new ArrayList<>();
+        for (int i = 0; i <playerStrList.size(); i++) {
+            String player = playerStrList.get(i);
+            playColors.add(player.charAt(1));
+        }//get the color which is using
 
-        Board board = new Board();
-        board.squareString(gameString);
+        boolean rugOnBoard = false;
+        if ((int)rugInfo[1] < 7 && (int)rugInfo[1] >= 0
+                && (int)rugInfo[2] < 7 && (int)rugInfo[2] >= 0
+                && (int)rugInfo[3] < 7 && (int)rugInfo[3] >= 0
+                && (int)rugInfo[4] < 7 && (int)rugInfo[4] >= 0) {
+            rugOnBoard = true;
+        } //check if rug on the board or not
 
         if (rug.length() != 7) {
             return false;}
-        else if (!(exColor.contains(checkRug.getColor()))) {
+        //the rugColor corresponds to the colour character of a player present in the game
+        else if (!playColors.contains(rugInfo[0])) {
             return false;}
-        else if (checkRug.getRugID() < 0) {
+        //the rugID must be a positive number
+        else if ((int)rugInfo[5]< 0) {
             return false;}
-        else if ( !checkRug.isOnBoard()){
+        else if ( !rugOnBoard){
             return false;}
-        else if (Arrays.asList(board.getSquare()).contains(checkRug.getConColID())) {
+        else if (boardStrList.contains(rugInfo[6])) {
             return false;
-        } else {
+        }else {
             return true;
         }
     }
