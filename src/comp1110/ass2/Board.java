@@ -18,7 +18,7 @@ public class Board {
     Position[] rugPosition = new Position[2];//储存地毯的位置
 
     private HashMap<String, String> rug_result = new HashMap<>();//“坐标+颜色”的集合
-    private ArrayList<String> valuesList = new ArrayList<>(); // 创建一个用于存储颜色值的ArrayList
+    static  ArrayList<String> valuesList = new ArrayList<>(); // 创建一个用于存储颜色值的ArrayList
 
     public String[][] squareString(String gameString){//返回每个方块的相关数据的数组集合
         Gamestate gamestate = new Gamestate(gameString);
@@ -37,6 +37,15 @@ public class Board {
         }
         return square;
     }
+    public ArrayList<String> colorString(String gameString) {
+        for (int i = 0; i < 7; i++) {
+            for (int j = 0; j < 7; j++) {
+                valuesList.add(value); // 将所有的颜色值添加到ArrayList中
+            }
+        }
+        return valuesList;
+    }
+
 
 
     public String[][] getSquare() {
@@ -60,7 +69,6 @@ public class Board {
                 }else{
                     isEmpty[i][j] = false;
                 }
-
             }
         }
         return isEmpty;

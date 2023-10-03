@@ -1,9 +1,7 @@
 package comp1110.ass2;
 import comp1110.ass2.util.StringUtil;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.List;
-import java.util.Random;
+
+import java.util.*;
 
 public class Marrakech {
 
@@ -104,7 +102,8 @@ public class Marrakech {
      * turn, but no longer has any rugs. Note that we do not encode in the game state String whose turn it is, so you
      * will have to think about how to use the information we do encode to determine whether a game is over or not.
      * @param currentGame A String representation of the current state of the game.
-     * @return true if the game is over, or false otherwise.
+     * @return true if the game is over, or false othe
+     * rwise.
      */
     public static boolean isGameOver(String currentGame) {
         // FIXME: Task 8
@@ -179,21 +178,79 @@ public class Marrakech {
 
     /**
      * Determine the winner of a game of Marrakech.
-     * For this task, you will be provided with a game state string and have to return a char representing the colour
-     * of the winner of the game. So for example if the cyan player is the winner, then you return 'c', if the red
-     * player is the winner return 'r', etc...
-     * If the game is not yet over, then you should return 'n'.
-     * If the game is over, but is a tie, then you should return 't'.
-     * Recall that a player's total score is the sum of their number of dirhams and the number of squares showing on the
-     * board that are of their colour, and that a player who is out of the game cannot win. If multiple players have the
-     * same total score, the player with the largest number of dirhams wins. If multiple players have the same total
-     * score and number of dirhams, then the game is a tie.
+     * For this task, you will be provided with a game state string and have to
+     * 1. return a char representing the colour of the winner of the game.
+     *      （So for example if the cyan player is the winner, then you return 'c', if the red player is the winner return 'r', etc...
+     * 2. If the game is not yet over, then you should return 'n'.
+     * 3. If the game is over, but is a tie, then you should return 't'.
+     * 4. a player's total score = their number of dirhams + the number of squares showing on the board that are of their colour,
+     * 5.  a player who is out of the game cannot win.
+     * 6.  If multiple players have the same total score, the player with the largest number of dirhams wins.
+     *     If multiple players have the same total score and number of dirhams, then the game is a tie.
+     *
+     *     先比较总分，如果总分一样，比较 dirhams ,如果 dirhams一样 "t"
      * @param gameState A String representation of the current state of the game
      * @return A char representing the winner of the game as described above.
      */
     public static char getWinner(String gameState) {
+        Board board = new Board();
+        board.squareString(gameState);
+        board.getValuesList();
+        Player player = new Player(gameState);
+//        ArrayList<String> list = board.colorString(gameState);
+        HashMap<String, String> existMap = player.getWhetherExist();
+        HashMap<String, Integer> winnerCouple = player.getWinnerCouple();
+
+        ArrayList<String> list = board.getValuesList();
+        Map<String, Integer> charCount = new HashMap<>();
+        System.out.println(existMap);
+        System.out.println(winnerCouple);
+        System.out.println(list);
+        int countC = 0;
+        int countY = 0;
+        int countR = 0;
+        int countP = 0;
         // FIXME: Task 12
-        return '\0';
+        if (isGameOver(gameState) == false) {
+            return 'n';
+        }
+        if (isGameOver(gameState) == true) {
+
+            charCount.put("c", 0);
+            charCount.put("y", 0);
+            charCount.put("p", 0);
+            charCount.put("r", 0);
+            for (int i = 0; i < board.getValuesList().size(); i++) {//计算board中最上层每个颜色的毯子数量
+                String  ch = list.get(i);
+                if (charCount.containsKey(ch)) {
+                    int currentCount = charCount.get(ch);
+                    charCount.put(ch, currentCount + 1);
+                }
+            }
+            if (player.getWhetherExist().containsKey("i")){
+
+            }
+        }
+        String maxKey = null;
+        int maxValue = -1;
+
+        for (Map.Entry<String, String> entry : existMap.entrySet()) {
+            if ("i".equals(entry.getValue())) {
+                String key = entry.getKey();
+                int valueFromWinnerCouple = winnerCouple.getOrDefault(key, 0);
+                int valueFromCharCount = charCount.getOrDefault(key, 0);
+
+                int combinedValue = valueFromWinnerCouple + valueFromCharCount;
+                System.out.println("dir值"+ valueFromWinnerCouple);
+                System.out.println("rug值"+ valueFromCharCount);
+                System.out.println("相加的值"+ combinedValue);
+                if (combinedValue > maxValue) {
+                    maxValue = combinedValue;
+                    maxKey = key;
+                }
+            }
+        }
+        return maxKey.charAt(0);
     }
 
     /**

@@ -30,7 +30,6 @@ public class StringUtil {
                 boardStrList.add(letter);
             }
         }
-
         return boardStrList;
     }
 

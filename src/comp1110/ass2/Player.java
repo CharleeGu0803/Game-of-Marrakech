@@ -139,15 +139,24 @@ public class Player {
         return playInGames;
     }
     public HashMap<String,Integer> getWinnerCouple() {
-        HashMap<String, Integer> map = new HashMap<>();
+        HashMap<String, Integer> color_map = new HashMap<>();
         for (int i = 1; i < spPlayers.length; i++) {
-            if (spPlayers[i].charAt(spPlayers[i].length() - 1)=='i') {
-                String key = String.valueOf(spPlayers[i].charAt(1));   // 提取第二个字符作为 key
+            if (spPlayers[i].charAt(spPlayers[i].length() - 1)=='i') {//最后一个字符串是i
+                String key = String.valueOf(spPlayers[i].charAt(0));   // 提取第二个字符作为 key
                 int value = Integer.parseInt(spPlayers[i].substring(2, 5));
-                map.put(key, value);
+                color_map.put(key, value);
             }
         }
-        return map;
+        return color_map;
+    }
+    public HashMap<String,String> getWhetherExist() {
+        HashMap<String, String> exist_map = new HashMap<>();
+        for (int i = 1; i < spPlayers.length; i++) {
+            String key = String.valueOf(spPlayers[i].charAt(0));   // 提取第二个字符作为 key
+            String value = String.valueOf(spPlayers[i].charAt(spPlayers[i].length() - 1));
+            exist_map.put(key, value);
+        }
+        return exist_map;
     }
 
     public void setOver(boolean over) {
