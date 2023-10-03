@@ -108,6 +108,23 @@ public class Marrakech {
      */
     public static boolean isGameOver(String currentGame) {
         // FIXME: Task 8
+        Player player = new Player(currentGame);
+        List<String> gameStatuses_exit = player.playInGames();
+        List<Integer> gameStatuses_rug = player.playRugs();
+        int count = 0;
+        int count2 = 0;
+        //if there's less than one people remaining in the game , the game is over
+        for (int i = 0; i < gameStatuses_exit.size(); i++) {
+            if ("in".equals(gameStatuses_exit.get(i))) {
+                count++;
+                if (gameStatuses_rug.get(i) == 0) {
+                    count2++;
+                }
+            }
+        }
+        if (count == 0||count2 == count) {
+            return true;
+        }
         return false;
     }
 
