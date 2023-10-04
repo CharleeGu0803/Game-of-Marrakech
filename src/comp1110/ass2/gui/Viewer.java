@@ -69,7 +69,7 @@ public class Viewer extends Application {
         root.getChildren().add(createCharacterImage("redCharacter.png",340));
         root.getChildren().add(createCharacterImage("yellowCharacter.png",490));
 
-        ImageView imageAssam = new ImageView(new Image("Assam_S.png"));
+        ImageView imageAssam = new ImageView(new Image("Assam/Assam_S.png"));
         imageAssam.setFitWidth(70);  // Set desired width按比例缩小放大
         imageAssam.setFitHeight(70); // Set desired height
         imageAssam.setTranslateX(new Assam().getPosition().getX() * (SIDE_LENGTH+GAP_LENGTH)+65); // Position it to the right

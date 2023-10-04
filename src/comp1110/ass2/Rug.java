@@ -1,93 +1,92 @@
 package comp1110.ass2;
 
+import javafx.scene.image.Image;
+
 import java.util.HashMap;
+import java.util.Map;
 
 public class Rug {
-    private char color;//毯子的颜色
-    private Position posRug1;//两块毯子连在一起，这是部分1的坐标
-    private Position posRug2;//这是部分2的坐标
-    private int rugID;//毯子的id，放置的第一块毯子id为1，第二块为2，以此类推
-    private String rugString;
-    private String conColID;//毯子的颜色和毯子id结合的字符串，用来判断毯子的唯一性
+    private String rugID;
+    private char colorID;
 
+    private int begAryRow, begAryCol;
+    private int endAryRow, endAryCol;
+    private double layoutX, layoutY;
 
-    public Rug(char color, Position posRug1, Position posRug2, int rugID) {
-        this.color = color;
-        this.posRug1 = posRug1;
-        this.posRug2 = posRug2;
-        this.rugID = rugID;
+    private Image rugImg;
+    private String rugImgHV;//获取地毯方向，vertical or horizontal？
+    private String rugStr;
 
+    private static final Map<String, Image> rugImgMap;
+
+    //将地毯的不同种类与其对应的图像关联起来，以便在程序中调用来获取相应的图像
+    //后续代码可以通过使用"ch"作为键来从"rugImgMap"中获取对应的Image对象，而不必再次读取图像文件。
+    static {
+        rugImgMap = new HashMap<>();
+        rugImgMap.put("ch", new Image("Rug/cyanH.png"));//color:cyan,direction:horizontal
+        rugImgMap.put("cv", new Image("Rug/cyanV.png"));
+        rugImgMap.put("ph", new Image("Rug/purpleH.png"));
+        rugImgMap.put("pv", new Image("Rug/purpleV.jpeg"));
+        rugImgMap.put("rh", new Image("Rug/redH.png"));
+        rugImgMap.put("rv", new Image("Rug/redV.jpeg"));
+        rugImgMap.put("yf", new Image("Rug/yellowH.png"));
+        rugImgMap.put("yv", new Image("Rug/yellowV.jpeg"));
     }
 
-    public Rug(String rugString) {//将rugString转换为rug的相关属性，方便直接调用
-        this.rugString = rugString;
-        this.color = rugString.charAt(0);
-        int x1 = Integer.parseInt(rugString.substring(3, 4));
-        int y1 = Integer.parseInt(rugString.substring(4, 5));
-        int x2 = Integer.parseInt(rugString.substring(5, 6));
-        int y2 = Integer.parseInt(rugString.substring(6, 7));
-        this.posRug1 = new Position(x1, y1);
-        this.posRug2= new Position(x2, y2);
-        this.rugID = Integer.parseInt(rugString.substring(1, 2)) * 10 + Integer.parseInt(rugString.substring(2, 3));
-        this.conColID = rugString.substring(0, 3);
-        HashMap<Object, Object> objectObjectHashMap = new HashMap<>();
+    public Rug() {
     }
+    public Rug(String rugID, char colorID, String position) {
 
+        this.colorID = colorID;
 
-    public char getColor() {
-        return color;
-    }
-
-    public void setColor(char color) {
-        this.color = color;
-    }
-
-    public Position getPosRug1() {
-        return posRug1;
-    }
-
-    public void setPosRug1(Position posRug1) {
-        this.posRug1 = posRug1;
-    }
-
-    public Position getPosRug2() {
-        return posRug2;
-    }
-
-    public void setPosRug2(Position posRug2) {
-        this.posRug2 = posRug2;
-    }
-
-    public int getRugID() {
-        return rugID;
-    }
-
-    public void setRugID(int rugID) {
-        this.rugID = rugID;
-    }
-
-    public String getRugString() {
-        return rugString;
-    }
-
-    public void setRugString(String rugString) {
-        this.rugString = rugString;
-    }
-
-    public String getConColID() {
-        return conColID;
-    }
-
-    public void setConColID(String conColID) {
-        this.conColID = conColID;
-    }
-
-    public boolean isOnBoard() {//判断毯子是否在棋盘上
-        if (posRug1.getX() < 7 && posRug1.getX() >= 0 && posRug1.getY() < 7 && posRug1.getY() >= 0 && posRug2.getX() < 7 && posRug2.getX() >= 0 && posRug2.getY() < 7 && posRug2.getY() >= 0) {
-            return true;
+        if (position.length() == 4) {
+            begAryRow = Integer.parseInt(position.substring(0, 1));//第一块地毯横坐标
+            begAryCol = Integer.parseInt(position.substring(1, 2));//第一块地毯纵坐标
+            endAryRow = Integer.parseInt(position.substring(2, 3));//第二块地毯横坐标
+            endAryCol = Integer.parseInt(position.substring(3, 4));//第二块地毯纵坐标
         } else {
-            return false;
+            throw new RuntimeException("传入位置参数地毯坐标position异常");
         }
-    }
 
+
+        //判断地毯方向，并判断坐标是否首尾倒置，如是则将顺序调回
+        if (begAryRow == endAryRow && (begAryCol - endAryCol == 1 || endAryCol - begAryCol == 1)) {
+            //行相同，则地毯为水平放置
+            this.rugImg = rugImgMap.get(colorID + "h");
+            this.rugImgHV = "h";
+            //判断地毯首位是否需要调换位置（如果点击顺序调转的话，则需要调整位置）
+            if (begAryCol > endAryCol) {
+                int num;
+                num = begAryCol;
+                begAryCol = endAryCol;
+                endAryCol = num;
+            }
+        } else if (begAryCol == endAryCol && (begAryRow - endAryRow == 1 || endAryRow - begAryRow == 1)) {
+            //列相同，则地毯为垂直放置
+            this.rugImg = rugImgMap.get(colorID + "v");
+            this.rugImgHV = "v";
+
+            //判断地毯首位是否需要调换位置（如果点击顺序调转的话，则需要调整位置）
+            if (begAryRow > endAryRow) {
+                int num;
+                num = begAryRow;
+                begAryRow = endAryRow;
+                endAryRow = num;
+            }
+
+        }
+
+//        //地毯坐标
+//        layoutX = begAryCol * (BOARD_WIDTH + BOARD_GAP) + BOARD_GAP + RUG_GAP;
+//        layoutY = begAryRow * (BOARD_WIDTH + BOARD_GAP) + BOARD_GAP + RUG_GAP;
+
+        //如果地毯ID为个位数则前方加0
+        if (rugID.length() == 1) {
+            this.rugID = "0" + rugID;
+        } else {
+            this.rugID = rugID;
+        }
+        //返回地毯的字符串，例如“c031213”,防止int相加用value of固定字符串格式
+        this.rugStr = this.colorID + this.rugID + String.valueOf(begAryRow) + String.valueOf(begAryCol) + String.valueOf(endAryRow) + String.valueOf(endAryCol);
+    }
 }

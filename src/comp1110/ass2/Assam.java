@@ -22,10 +22,10 @@ public class  Assam {
 
     public Assam(Direction dir, Map<String, Image> imageMap) {
         this.dir = dir;
-        imageMap.put("N",new Image("Assam_N.png"));//*****图片方向没改过来
-        imageMap.put("S",new Image("Assam_S.png"));
-        imageMap.put("W",new Image("Assam_W.png"));
-        imageMap.put("E",new Image("Assam_E.png"));
+        imageMap.put("N",new Image("Assam/Assam_N.png"));//*****图片方向没改过来
+        imageMap.put("S",new Image("Assam/Assam_S.png"));
+        imageMap.put("W",new Image("Assam/Assam_W.png"));
+        imageMap.put("E",new Image("Assam/Assam_E.png"));
     }
 
     public void pressed(KeyCode keyCode){//人工选择方向“按”
