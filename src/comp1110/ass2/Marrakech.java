@@ -206,10 +206,6 @@ public class Marrakech {
         System.out.println(existMap);
         System.out.println(winnerCouple);
         System.out.println(list);
-        int countC = 0;
-        int countY = 0;
-        int countR = 0;
-        int countP = 0;
         // FIXME: Task 12
         if (isGameOver(gameState) == false) {
             return 'n';

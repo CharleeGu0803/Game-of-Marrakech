@@ -37,14 +37,7 @@ public class Board {
         }
         return square;
     }
-    public ArrayList<String> colorString(String gameString) {
-        for (int i = 0; i < 7; i++) {
-            for (int j = 0; j < 7; j++) {
-                valuesList.add(value); // 将所有的颜色值添加到ArrayList中
-            }
-        }
-        return valuesList;
-    }
+
 
 
 
