@@ -149,48 +149,19 @@ public class Marrakech {
      */
     public static String rotateAssam(String currentAssam, int rotation) {
 
-        Integer direction = null;//方向
         StringBuilder sb = new StringBuilder(currentAssam);
 
         char c = sb.charAt(3);//原方向获取
 
-
-        if (rotation >= 0) {
-            if (rotation % 90 != 0) {
-                direction = null;
-            } else {
-                direction = rotation / 90;
-            }
-        }
-        if (rotation < 0) {
-            rotation = rotation * -1;
-            if (rotation % 90 != 0) {
-                direction = null;
-            } else {
-                direction = rotation / 90 * -1;
-            }
+        if (rotation % 90 != 0) {
+            return currentAssam;
         }
 
-        /*
-         * 如果需要适应270度以上，则需要将方向direction除以4，除至个位数即可
-         * */
-        if (direction != null) {
-
-            if (direction == -1) {
-                direction = 3;
-            }
-            if (direction == -2) {
-                direction = 2;
-            }
-            if (direction == -3) {
-                direction = 1;
-            }
-
-            switch (direction.intValue()) {
+            switch (rotation/90 ) {
                 case 0:
                     sb.setCharAt(3, c);
                     break;
-                case 1:
+                case 3://270度是逆时针旋转
                     switch (c) {
                         case 'E':
                             sb.setCharAt(3, 'N');
@@ -206,44 +177,24 @@ public class Marrakech {
                             break;
                     }
                     break;
-                case 2:
-                    switch (c) {
-                        case 'E':
-                            sb.setCharAt(3, 'W');
-                            break;
-                        case 'S':
-                            sb.setCharAt(3, 'N');
-                            break;
-                        case 'W':
-                            sb.setCharAt(3, 'E');
-                            break;
-                        case 'N':
-                            sb.setCharAt(3, 'S');
-                            break;
-                    }
-                    break;
-                case 3:
-                    switch (c) {
-                        case 'E':
-                            sb.setCharAt(3, 'S');
-                            break;
-                        case 'S':
-                            sb.setCharAt(3, 'W');
-                            break;
-                        case 'W':
-                            sb.setCharAt(3, 'N');
-                            break;
-                        case 'N':
-                            sb.setCharAt(3, 'E');
-                            break;
-                    }
-                    break;
-            }
 
-            return sb.toString();
-        }
+                case 1://90度是顺时针旋转
+                    switch (c) {
+                        case 'E':
+                            sb.setCharAt(3, 'S');
+                            break;
+                        case 'S':
+                            sb.setCharAt(3, 'W');
+                            break;
+                        case 'W':
+                            sb.setCharAt(3, 'N');
+                            break;
+                        case 'N':
+                            sb.setCharAt(3, 'E');
+                            break;
+                    }}
 
-        return currentAssam;
+        return sb.toString();
     }
 
     /**
