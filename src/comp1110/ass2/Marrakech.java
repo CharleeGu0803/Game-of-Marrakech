@@ -456,57 +456,54 @@ public class Marrakech {
     public static char getWinner(String gameState) {
         Board board = new Board();
         board.squareString(gameState);
-        board.getValuesList();
-        Player player = new Player(gameState);
-        HashMap<String, String> existMap = player.getWhetherExist();
-        HashMap<String, Integer> winnerCouple = player.getWinnerCouple();
+        ArrayList<String> list = board.getValuesList(); //B后面的那一大段
 
-        ArrayList<String> list = board.getValuesList();
-        Map<String, Integer> charCount = new HashMap<>();
-//        System.out.println(existMap);
-//        System.out.println(winnerCouple);
-//        System.out.println(list);
-        // FIXME: Task 12
-        if (isGameOver(gameState) == false) {
+        Player player = new Player(gameState);
+        HashMap<String, String> existMap = player.getWhetherExist(); //玩家是否还在场内
+        HashMap<String, Integer> dirhamsMap = player.getWinnerCouple(); //每个玩家的dim数量
+
+        Map<String, Integer> carpetCount = new HashMap<>();
+        carpetCount.put("c", 0);
+        carpetCount.put("y", 0);
+        carpetCount.put("p", 0);
+        carpetCount.put("r", 0);
+        for (String ch : list) {
+            if (carpetCount.containsKey(ch)) {
+                carpetCount.put(ch, carpetCount.get(ch) + 1);
+            }
+        }//场上剩下的毯子数量和玩家颜色
+
+        if (!isGameOver(gameState)) {
             return 'n';
         }
-        if (isGameOver(gameState) == true) {
 
-            charCount.put("c", 0);
-            charCount.put("y", 0);
-            charCount.put("p", 0);
-            charCount.put("r", 0);
-            for (int i = 0; i < board.getValuesList().size(); i++) {//计算board中最上层每个颜色的毯子数量
-                String ch = list.get(i);
-                if (charCount.containsKey(ch)) {
-                    int currentCount = charCount.get(ch);
-                    charCount.put(ch, currentCount + 1);
-                }
-            }
-            if (player.getWhetherExist().containsKey("i")) {
-
-            }
-        }
         String maxKey = null;
-        int maxValue = -1;
+        int maxScore = -1;
+        int maxDirhams = -1;
+        boolean isTie = false;
 
-        for (Map.Entry<String, String> entry : existMap.entrySet()) {
-            if ("i".equals(entry.getValue())) {
-                String key = entry.getKey();
-                int valueFromWinnerCouple = winnerCouple.getOrDefault(key, 0);
-                int valueFromCharCount = charCount.getOrDefault(key, 0);
+        for (String key : existMap.keySet()) {
+            if ("i".equals(existMap.get(key))) {
+                int playerDirhams = dirhamsMap.getOrDefault(key, 0);
+                int playerCarpetCount = carpetCount.getOrDefault(key, 0);
+                int totalScore = playerDirhams + playerCarpetCount;
 
-                int combinedValue = valueFromWinnerCouple + valueFromCharCount;
-
-                if (combinedValue > maxValue) {
-                    maxValue = combinedValue;
+                if (totalScore > maxScore || (totalScore == maxScore && playerDirhams > maxDirhams)) {
+                    maxScore = totalScore;
+                    maxDirhams = playerDirhams;
                     maxKey = key;
+                    isTie = false;
+                } else if (totalScore == maxScore && playerDirhams == maxDirhams) {
+                    isTie = true;
                 }
             }
         }
-        System.out.println(maxKey.charAt(0));
+        if (isTie) {
+            return 't';
+        }
         return maxKey.charAt(0);
     }
+
 
     /**
      * Implement Assam's movement.
@@ -521,54 +518,97 @@ public class Marrakech {
      * @return A String representing Assam's state after the movement.
      */
     public static String moveAssam(String currentAssam, int dieResult) {
-        int aryRow = Integer.parseInt(currentAssam.substring(1, 2));
-        int aryCol = Integer.parseInt(currentAssam.substring(2, 3));
+        int aryRow = Integer.parseInt(currentAssam.substring(1, 2));//横坐标
+        int aryCol = Integer.parseInt(currentAssam.substring(2, 3));//纵坐标
         String direction = currentAssam.substring(3, 4);
 
         int spillNum; // amount of movement after spilling over the board edge
 
         switch (direction) {
             case "N":
-                if (aryRow - dieResult < 0) {//需要转向
+                if (aryCol - dieResult < 0) {//需要转向
                     spillNum = dieResult - aryRow;
-                    direction = (aryCol % 2 == 0) ? (aryCol == 6 ? "E" : "S") : "S";
-                    aryCol += (aryCol % 2 == 0) ? (aryCol == 6 ? -spillNum : 1) : -1;
-                    aryRow = (aryCol % 2 == 0 && aryCol != 6) ? spillNum : 0;
+                    direction = (aryRow % 2 == 0) ? (aryRow == 6 ? "W" : "S") : "S";//这里是判断方向--已经修改
+//                    aryCol += (aryCol % 2 == 0 ||aryCol != 6) ? ( -(spillNum+1) ) :  -(spillNum+1) ;
+                    if (aryRow % 2 == 0 && aryRow != 6) {
+                        aryCol = dieResult-aryCol-1;
+                        aryRow += 1;    //如果是偶数且不等于6 row+1 纵变成-spillNUm
+                    } else if (aryRow % 2 != 0) {
+                        aryCol = dieResult-aryCol-1;
+                        aryRow -=1;   //如果是基数 row-1 纵变成 -spillNum
+                    } else if (aryRow == 6){
+                        aryCol = 0;
+                        aryRow = 9+spillNum;
+                    }
+                   //纵坐标
+                    //如果是偶数且不等于6 row+1 纵变成-spillNUm
+                    //如果是基数 row-1 纵变成 -spillNum
+
+
+                } else {
+                    aryCol -= dieResult;//小于的话没有越界问题
+                }
+                break;
+            case "W":
+                if (aryRow - dieResult < 0) {
+                    spillNum = dieResult - aryRow;
+                    direction = (aryCol % 2 == 0) ? (aryCol == 6 ? "N" : "E") : "E";
+                    if (aryCol % 2 == 0 && aryCol != 6) {
+                        aryRow = spillNum-1;
+                        aryCol += 1;    //如果是偶数且不等于6 row+1 纵变成-spillNUm
+                    } else if (aryCol % 2 != 0) {
+                        aryRow = spillNum-1;
+                        aryCol -= 1;   //如果是基数 row-1 纵变成 -spillNum
+                    } else {
+                        aryRow = 0;
+                        aryCol = 7-spillNum;
+                    }
                 } else {
                     aryRow -= dieResult;
                 }
                 break;
+            //如果是基数 row+1 纵变成（）
+            //如果是偶数且不等于0 row-1 纵变成
+            //如果是偶数等于0 另外算
             case "S":
-                if (aryRow + dieResult > 6) {
-                    spillNum = dieResult - (6 - aryRow);
-                    direction = (aryCol % 2 == 0) ? (aryCol == 0 ? "W" : "N") : "N";
-                    aryCol += (aryCol % 2 == 0) ? (aryCol == 0 ? spillNum : -1) : 1;
-                    aryRow = 6 - ((aryCol % 2 == 0 && aryCol != 0) ? spillNum : 0);
-                } else {
-                    aryRow += dieResult;
-                }
-                break;
-            case "W":
-                if (aryCol - dieResult < 0) {
-                    spillNum = dieResult - aryCol;
-                    direction = (aryRow % 2 == 0) ? (aryRow == 6 ? "S" : "E") : "E";
-                    aryRow += (aryRow % 2 == 0) ? (aryRow == 6 ? -spillNum : 1) : -1;
-                    aryCol = (aryRow % 2 == 0 && aryRow != 6) ? 0 : spillNum;
-                } else {
-                    aryCol -= dieResult;
-                }
-                break;
-            case "E":
                 if (aryCol + dieResult > 6) {
-                    spillNum = dieResult - (6 - aryCol);
-                    direction = (aryRow % 2 == 0) ? (aryRow == 0 ? "N" : "W") : "W";
-                    aryRow += (aryRow % 2 == 0) ? (aryRow == 0 ? spillNum : -1) : 1;
-                    aryCol = 6 - ((aryRow % 2 == 0 && aryRow != 0) ? 0 : spillNum);
+//                    spillNum = dieResult - (6 - aryRow);
+                    direction = (aryRow % 2 == 0) ? (aryRow == 0 ? "E" : "N") : "N";//方向判断
+                    if (aryRow % 2 == 0 && aryRow != 0) {
+                        aryRow -=1 ;
+                        aryCol =13-aryCol-dieResult;
+                    } else if (aryRow % 2 != 0) {
+                        aryRow += 1 ;
+                        aryCol =13-aryCol-dieResult;     //如果是基数 row-1 纵变成 -spillNum
+                    } else {
+
+                    }
                 } else {
                     aryCol += dieResult;
                 }
                 break;
+            //如果是偶数且不等于6 row+1 纵变成-spillNUm
+
+            case "E":
+                if (aryRow + dieResult > 6) {
+//                    spillNum = dieResult - (6 - aryCol);
+                    direction = (aryCol % 2 == 0) ? (aryCol == 0 ? "S" : "W") : "W";
+                    if (aryCol % 2 == 0 && aryCol != 0) {
+                        aryCol -=1 ;
+                        aryRow =13-aryRow-dieResult;
+                    } else if (aryCol % 2 != 0) {
+                        aryCol += 1 ;
+                        aryRow =13-aryRow-dieResult;     //如果是基数 col+1 横变成 -spillNum
+                    } else if(aryCol == 0){
+                        aryRow =6;
+                        aryCol = dieResult + aryRow - 7;
+                    }
+                } else {
+                    aryRow += dieResult;
+                }
+                break;
         }
+        System.out.println("A" + aryRow + aryCol + direction);
         return "A" + aryRow + aryCol + direction;
 
     }
