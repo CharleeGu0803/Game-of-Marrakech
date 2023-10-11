@@ -89,4 +89,5 @@ public class Rug {
         //返回地毯的字符串，例如“c031213”,防止int相加用value of固定字符串格式
         this.rugStr = this.colorID + this.rugID + String.valueOf(begAryRow) + String.valueOf(begAryCol) + String.valueOf(endAryRow) + String.valueOf(endAryCol);
     }
+
 }

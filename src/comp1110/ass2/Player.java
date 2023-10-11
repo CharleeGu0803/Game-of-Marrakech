@@ -143,7 +143,7 @@ public class Player {
         for (int i = 1; i < spPlayers.length; i++) {
             if (spPlayers[i].charAt(spPlayers[i].length() - 1)=='i') {//最后一个字符串是i
                 String key = String.valueOf(spPlayers[i].charAt(0));   // 提取第二个字符作为 key
-                int value = Integer.parseInt(spPlayers[i].substring(2, 5));
+                int value = Integer.parseInt(spPlayers[i].substring(1, 4));
                 color_map.put(key, value);
             }
         }
