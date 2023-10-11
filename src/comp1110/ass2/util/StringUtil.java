@@ -35,7 +35,7 @@ public class StringUtil {
 
 
     //分隔地毯字符串,获取相关信息
-    public static Object[] splitRugStrings(String rugString){
+    public static Object[] splitRugStrings(String rugString){//**修改
         Object[] rugInfo = new Object[7];
         rugInfo[0] = rugString.charAt(0);//rugColor
         rugInfo[1] = Integer.parseInt(rugString.substring(3, 4));//int x1 of posRug1

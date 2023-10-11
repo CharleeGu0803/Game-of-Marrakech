@@ -6,7 +6,7 @@ import java.util.HashMap;
 import java.util.Map;
 
 public class Rug {
-    private String rugID;
+    private String rugID;//int
     private char colorID;
 
     private int begAryRow, begAryCol;
