@@ -1,6 +1,5 @@
 package comp1110.ass2;
 
-import comp1110.ass2.gittest.C;
 import comp1110.ass2.util.Constants;
 
 import java.util.ArrayList;
@@ -96,7 +95,7 @@ public class Player {
         this.playerString = playerString;
     }
 
-    public ArrayList<Character> playColors(){//Returns the color chosen by the player
+    public ArrayList<Character> playColors(){//Returns the color chosen by the Player
         ArrayList <Character> playColors = new ArrayList<Character>();
         for (int i = 1; i <spPlayers.length ; i++) {//the first string is"",so i starts from 1
             String strP = spPlayers[i];
@@ -105,7 +104,7 @@ public class Player {
         return playColors;
     }
 
-    public ArrayList<Integer> playDirhams(){//Returns the number of dirhams owned by the player
+    public ArrayList<Integer> playDirhams(){//Returns the number of dirhams owned by the Player
         ArrayList<Integer> playDirhams = new ArrayList<Integer>();
         for (int i = 1; i <spPlayers.length ; i++) {//the first string is"",so i starts from 1
             String strP = spPlayers[i];
@@ -114,7 +113,7 @@ public class Player {
         //循环好像有点疑问
         return playDirhams;
     }
-    public ArrayList<Integer> playRugs(){//Returns the number of rugs the player has left
+    public ArrayList<Integer> playRugs(){//Returns the number of rugs the Player has left
         ArrayList<Integer> playRugs = new ArrayList<Integer>();
         for (int i = 1; i <spPlayers.length ; i++) {//the first string is"",so i starts from 1
             String strP = spPlayers[i];
@@ -124,7 +123,7 @@ public class Player {
     }
 
 
-    public ArrayList<String> playInGames(){//Returns whether the player is in the game
+    public ArrayList<String> playInGames(){//Returns whether the Player is in the game
         ArrayList<String> playInGames = new ArrayList<String>();
         for (int i = 1; i <spPlayers.length ; i++) {//the first string is"",so i starts from 1
             String strP = spPlayers[i];
@@ -143,7 +142,7 @@ public class Player {
         for (int i = 1; i < spPlayers.length; i++) {
             if (spPlayers[i].charAt(spPlayers[i].length() - 1)=='i') {//最后一个字符串是i
                 String key = String.valueOf(spPlayers[i].charAt(0));   // 提取第二个字符作为 key
-                int value = Integer.parseInt(spPlayers[i].substring(2, 5));
+                int value = Integer.parseInt(spPlayers[i].substring(1, 4));
                 color_map.put(key, value);
             }
         }

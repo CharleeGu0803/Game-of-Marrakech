@@ -24,7 +24,7 @@ public class Gamestate {
 
         //Split the gameString into three parts
         String[] sp1 = getGameString().split("A");
-        this.playerString = sp1[0];//player string
+        this.playerString = sp1[0];//Player string
         String spRight = sp1[1];
 
         String[] sp2 = spRight.split("B");

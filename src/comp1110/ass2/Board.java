@@ -115,6 +115,11 @@ public class Board {
         }
         return rugsCoordinates;
     }
+
+    /***
+     * @author : jiaxin xiao
+     * @return
+     */
     public static String getBoardString() {
         return boardString;
     }
