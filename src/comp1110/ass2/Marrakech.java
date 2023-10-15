@@ -210,19 +210,14 @@ public class Marrakech {
      * @return true if the placement is valid, and false otherwise.
      */
     public static boolean isPlacementValid(String gameState, String rug) {
-
 //板字符截取
         List<String> boardStrings = StringUtil.splitBoardStrings(gameState);
-
         //用于存放非空的板字符串,用作之后判断地毯放置是否合法
         List<String> borderStr = new ArrayList<>();
-
         //地毯位置坐标截取
-        String rugPosition = rug.substring(3, 7);
-
+        String rugPosition = rug.substring(3, 7);    //y085455
         //判断板是否不存在颜色,如存在则将颜色和该板所在坐标存入集合
-        for (int i = 0; i < boardStrings.size(); i++) {
-
+        for (int i = 0; i < boardStrings.size(); i++) { //在boardsize中遍历
             if (boardStrings.get(i).charAt(0) != 'n') {
                 int x;
                 int y;
@@ -232,40 +227,29 @@ public class Marrakech {
                 } else {
                     y = i - (x * 7);
                 }
-
                 borderStr.add(boardStrings.get(i) + x + "" + y + "");
-
             }
         }
-
-
         //通过获取表面完整（即显示了两个宫格）的地毯集合。
         List<String> surfaceRug = BoardUtil.getSurfaceRug(borderStr);
-
         //1、判断地毯是否完全覆盖其他地毯
         for (String s : surfaceRug) {
             if (rugPosition.equals(s.substring(3, 7)) || rugPosition.equals(s.substring(5))) {
                 return false;
             }
         }
-
         //地毯头部行列坐标
         int beginRow = Integer.parseInt(rugPosition.substring(0, 1));
         int beginCol = Integer.parseInt(rugPosition.substring(1, 2));
-
         //地毯尾部行列坐标
         int endRow = Integer.parseInt(rugPosition.substring(2, 3));
         int endCol = Integer.parseInt(rugPosition.substring(3, 4));
-
-
         //获取当前阿萨姆坐标
         int asmIndex = gameState.indexOf("A");
         int row = Integer.parseInt(gameState.substring(asmIndex + 1, asmIndex + 2));
         int col = Integer.parseInt(gameState.substring(asmIndex + 2, asmIndex + 3));
-
         //地毯头部贴靠判断
         if ((beginRow != row || beginCol != col) && (endRow != row || endCol != col)) {
-
             if (beginRow + 1 == row && beginCol == col) {
                 return true;
             }
@@ -278,8 +262,6 @@ public class Marrakech {
             if (beginRow == row && beginCol - 1 == col) {
                 return true;
             }
-
-
             //地毯尾部贴靠判断
             if (endRow + 1 == row && endCol == col) {
                 return true;
@@ -293,55 +275,9 @@ public class Marrakech {
             if (endRow == row && endCol - 1 == col) {
                 return true;
             }
-
         }
         return false;
     }
-//    public static boolean isPlacementValid(String gameState, String rug) {
-//        List<String> boardStrings = StringUtil.splitBoardStrings(gameState);
-//        List<String> borderStr = new ArrayList<>();
-//
-//        String rugPosition = rug.substring(3, 7);
-//
-//        // 减少重复的boardStrings.get(i)调用
-//        String currentString;
-//        for (int i = 0; i < boardStrings.size(); i++) {
-//            currentString = boardStrings.get(i);
-//
-//            if (currentString.charAt(0) != 'n') {
-//                int x = i / 7;
-//                int y = (x == 0) ? i : i - (x * 7);
-//                borderStr.add(currentString + x + y);
-//            }
-//        }
-//
-//        List<String> surfaceRug = BoardUtil.getSurfaceRug(borderStr);
-//
-//        for (String s : surfaceRug) {
-//            if (rugPosition.equals(s.substring(3, 7))) {
-//                return false;
-//            }
-//        }
-//
-//        int beginRow = rugPosition.charAt(0) - '0';
-//        int beginCol = rugPosition.charAt(1) - '0';
-//        int endRow = rugPosition.charAt(2) - '0';
-//        int endCol = rugPosition.charAt(3) - '0';
-//
-//        int asmIndex = gameState.indexOf("A");
-//        int row = gameState.charAt(asmIndex + 1) - '0';
-//        int col = gameState.charAt(asmIndex + 2) - '0';
-//
-//        if ((beginRow != row || beginCol != col) && (endRow != row || endCol != col)) {
-//            return isAdjacent(beginRow, beginCol, row, col) || isAdjacent(endRow, endCol, row, col);
-//        }
-//        return false;
-//    }
-
-    // 将贴靠判断提取到单独的方法中，以减少重复代码
-//    private static boolean isAdjacent(int r1, int c1, int r2, int c2) {
-//        return Math.abs(r1 - r2) <= 1 && Math.abs(c1 - c2) <= 1 && !(r1 == r2 && c1 == c2);
-//    }
 
     /**
      * Determine the amount of payment required should another Player land on a square.
@@ -355,35 +291,23 @@ public class Marrakech {
      * @return The amount of payment due, as an integer.
      */
     public static int getPaymentAmount(String gameString) {
-
         //获取当前阿萨姆坐标
         int asmIndex = gameString.indexOf("A");
-
         int row = Integer.parseInt(gameString.substring(asmIndex + 1, asmIndex + 2));
         int col = Integer.parseInt(gameString.substring(asmIndex + 2, asmIndex + 3));
-
         //获取板字符集合
         List<String> boardStrings = StringUtil.splitBoardStrings(gameString);
-
         String[][] boarAry = new String[7][7];
-
         for (int i = 0; i < 7; i++) {
-
             for (int j = 0; j < 7; j++) {
                 int num = i * 7 + j;
-
                 boarAry[i][j] = boardStrings.get(i * 7 + j).substring(0,1);;
-
             }
-
         }
-
         String colorID = boarAry[row][col];
         if (!colorID.equals("n")) {
             return BoardUtil.countConnectedElements(boarAry, row, col, colorID);
         }
-
-
         return -1;
     }
 
@@ -454,7 +378,6 @@ public class Marrakech {
         }
         return maxKey.charAt(0);
     }
-
 
     /**
      * Implement Assam's movement.
@@ -622,7 +545,6 @@ public class Marrakech {
 
 
         }
-
         //将最终的版字符替换原字符
         int bIndex = currentGame.indexOf("B");
 

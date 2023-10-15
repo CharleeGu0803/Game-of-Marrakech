@@ -158,11 +158,5 @@ public class Player {
         return exist_map;
     }
 
-    public void setOver(boolean over) {
-        isOver = over;
-    }
-    public boolean isOver() {
-        return isOver;
-    }
 }
 

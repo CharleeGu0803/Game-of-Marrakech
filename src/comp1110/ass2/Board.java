@@ -108,7 +108,6 @@ public class Board {
                                 rugsCoordinates [i][j][3] = l;
                             }
                         }
-
                         }
                 }
             }

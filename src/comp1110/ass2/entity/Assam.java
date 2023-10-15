@@ -281,4 +281,9 @@ public class Assam implements Element {
         return assamStr;
     }
 
+
+    public void setAsmAryXY(double layoutX, double layoutY) {
+        this.layoutX = layoutX;
+        this.layoutY = layoutY;
+    }
 }

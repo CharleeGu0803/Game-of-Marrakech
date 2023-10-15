@@ -1,0 +1,517 @@
+package comp1110.ass2.manager;
+
+import comp1110.ass2.Controller.GameController;
+import comp1110.ass2.Marrakech;
+import comp1110.ass2.constant.Element;
+import comp1110.ass2.constant.InitPlayer;
+import comp1110.ass2.constant.LoadStaticRes;
+import comp1110.ass2.entity.Assam;
+import comp1110.ass2.entity.Board;
+import comp1110.ass2.entity.Player;
+import comp1110.ass2.entity.Rug;
+
+
+import javafx.animation.AnimationTimer;
+import javafx.scene.control.Alert;
+
+import javafx.scene.control.ButtonType;
+
+import javax.naming.InitialContext;
+import java.util.ArrayList;
+import java.util.Iterator;
+import java.util.List;
+
+//游戏管理
+public class GameManager {
+
+    private GameController controller;
+
+
+    //对象实例化
+    private static Assam assam;
+    private static List<Player> playerList = new ArrayList<>();
+    private static List<Rug> rugList = new ArrayList<>();
+    private static Board[][] boardArray = new Board[7][7];
+
+
+    //板字符串，地毯字符串
+    private StringBuilder assamStrings = new StringBuilder();
+    private StringBuilder playerStrings = new StringBuilder();
+    private StringBuilder boardStrings = new StringBuilder();
+    private StringBuilder rugStrings = new StringBuilder();
+
+    //游戏字符串
+    private static StringBuilder gameState = new StringBuilder();
+
+
+    private AnimationTimer diceTimer; //骰子计时器
+    private AnimationTimer assamTimer; //阿萨姆计时器
+
+
+    private static int diceNum;//骰子点数
+    private char[] turnRoundChars;//掉头方向数组
+    private int veerNum = 0;//掉头数组下标
+    private boolean isTurnBtnClick;//判断转向按钮是否被点击
+
+
+    private List<Player> rotatePlayerList = new ArrayList<>();//轮换玩家对象集合
+    private static int currPlayerNum = 0;//当前游戏玩家下标
+    private Player currPlayer;//当前玩家
+
+
+    private final List<Board> cacheBoardList = new ArrayList<>(2);//鼠标点击：缓存板,用于决定是否放置地毯
+
+    public GameManager(GameController controller) {
+        this.controller = controller;
+        init();
+    }
+
+    //游戏初始化
+    private void init() {
+
+        //板字符串与板数组初始化
+        boardStrings.append("B");
+        for (int i = 0; i < boardArray.length; i++) {
+            for (int j = 0; j < boardArray[i].length; j++) {
+                boardArray[i][j] = new Board(i + "" + j + "");
+            }
+        }
+
+        //阿萨姆信息初始化
+        assam = new Assam("A", "56", "S");
+        //阿萨姆图片赋值
+        assam.setAsmImg(LoadStaticRes.getAsmImgMap().get(assam.getDirection()));
+
+        //玩家信息初始化
+        playerList = InitPlayer.getInitPlayerList();
+
+        //由于图片只能再场景初始化完成后加载，所以放在这里修改玩家图片
+        for (Player player : playerList) {
+            String colorID = player.getColorID();
+            if (player.isRobot()) {
+                //
+            } else {
+                player.setPlayerImg(LoadStaticRes.getPlayerImgMap().get(colorID));
+            }
+
+        }
+
+        rotatePlayerList.addAll(playerList);
+
+        controller.drawBoard(boardArray);//绘制板
+        controller.drawAssam(assam);//绘制阿萨姆
+        controller.drawPlayer(playerList, null);//绘制玩家
+
+
+        DiceTimer();
+        AssamTimer();
+
+        //原神启动
+        gameStart();
+    }
+
+
+    /*
+     * 游戏启动
+     * */
+    private void gameStart() {
+
+        //刷新字符串
+        refreshGameState();
+
+        //将未移动前的阿萨姆初始坐标缓存
+        assam.setCacheX(assam.getLayoutX());
+        assam.setCacheY(assam.getLayoutY());
+
+        //应对同时出局两个玩家的报错
+        if (currPlayerNum >= rotatePlayerList.size()) {
+            currPlayerNum = rotatePlayerList.size() - 1;
+        }
+
+        //玩家回合开始
+        currPlayer = rotatePlayerList.get(currPlayerNum);
+        currPlayer.addRugID();//地毯ID自增1
+        controller.drawPlayer(playerList, currPlayer);
+
+        isTurnBtnClick = false;//方向按钮置换为未点击
+
+        //如果玩家是人机-----Robot judgement need to be supplemented
+
+
+
+        //下标置换，如果下标是最后一位玩家则置为0
+        currPlayerNum += 1;
+        if (currPlayerNum >= rotatePlayerList.size()) {
+            currPlayerNum = 0;
+        }
+
+
+    }
+
+
+    //骰子定时器
+    private void DiceTimer() {
+
+        diceTimer = new AnimationTimer() {
+            int spinCount = 32;//骰子旋转次数
+            int initCount = 0;
+            long lastTime;
+
+            @Override
+            public void handle(long nowTime) {
+
+                long time = nowTime - lastTime;
+
+                if (time >= 1_000_000_000 / 16) {
+                    lastTime = nowTime;
+
+                    int diceNum = Marrakech.rollDie();
+                    controller.drawDice(diceNum);
+
+                    controller.setHint("等待骰子旋转结束...");
+                    initCount += 1;
+
+                    //判断骰子旋转次数是否满足
+                    if (initCount >= spinCount) {
+                        initCount = 0;
+                        System.out.println(Marrakech.moveAssam(assam.getAssamStr(), diceNum));
+                        GameManager.diceNum = diceNum;
+                        if (assam.isAsmCrossBorder(diceNum)) {
+                            turnRoundChars = assam.turnRound();
+                        }
+
+                        stop();//计时器结束
+                        controller.switchDiceBtn(true);//关闭投掷骰子按钮点击
+                        assamTimer.start();//阿萨姆计时器启动
+                    }
+
+                }
+
+            }
+        };
+    }
+
+    //阿萨姆移动定时器
+    private void AssamTimer() {
+
+        assamTimer = new AnimationTimer() {
+
+            @Override
+            public void handle(long nowTime) {
+                assam.asmMove();
+                if (assam.isMoveDis(1)) {
+
+                    //阿萨姆坐标缓存即阿萨姆数组坐标更新
+                    assam.setCacheX(assam.getLayoutX());
+                    assam.setCacheY(assam.getLayoutY());
+                    assam.setAsmAryXY(assam.getLayoutX(), assam.getLayoutY());
+
+                    controller.setHint("等待阿萨姆移动结束...");
+
+                    if (assam.isAsmOverflow()) {
+
+                        if (turnRoundChars != null) {
+                            assam.setDirection(String.valueOf(turnRoundChars[veerNum]));
+                            veerNum++;
+                            if (veerNum == turnRoundChars.length) {
+                                turnRoundChars = null;
+                                veerNum = 0;
+                            }
+                        } else {
+                            diceNum -= 1;
+                        }
+
+                    } else {
+                        diceNum -= 1;
+                    }
+
+                    if (diceNum == 0) {
+
+                        stop();
+                        refreshGameState();
+                        //付款动作
+                        isAsmCoverRug();
+                        //刷新字符串
+                        refreshGameState();
+
+                        //付款后判断游戏是否结束
+                        if (!isGameOver()) {
+                            //判断地毯剩余量是否满足放置
+                            if (currPlayer.getRugCount() <= 0) {
+                                gameStart();
+                            }
+                        }
+
+                    }
+
+                }
+
+                controller.drawAssam(assam);
+            }
+        };
+    }
+
+
+    //转向按钮点击
+    public void turnTo(int angle) {
+        String asmStr = Marrakech.rotateAssam(assam.getAssamStr(), angle);
+        String direction = asmStr.substring(3, 4);
+
+        assam.setDirection(direction);
+        controller.drawAssam(assam);
+
+        //关闭转向按钮点击
+        controller.switchTurnBtn(false);
+
+        isTurnBtnClick = true;
+    }
+
+    //骰子启动
+    public void diceTimerStart() {
+
+        if (!isTurnBtnClick) {
+
+            // 创建一个确认提示框
+            Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
+            alert.setTitle("提示");
+            alert.setHeaderText(null);
+            alert.setContentText("是否确认不转向？");
+
+            // 显示确认提示框，并等待用户操作
+            alert.showAndWait().ifPresent(response -> {
+                if (response == ButtonType.OK) {
+                    controller.switchTurnBtn(true);
+                    // 用户点击了确认按钮
+                    diceTimer.start();
+                }
+            });
+
+        } else {
+            diceTimer.start();
+        }
+
+    }
+
+    //绘制地毯逻辑判断
+    public void addCacheBoardList(Board cacheBoard) {
+
+        cacheBoardList.add(cacheBoard);
+
+        //鼠标点击两次后进入
+        if (cacheBoardList.size() >= 2) {
+
+            //清除板边缘矩形
+            controller.clearClickArea();
+
+            //获取两次点击所获得的板坐标
+            StringBuilder rugPosition = new StringBuilder();
+            for (Board board : cacheBoardList) {
+                String aryRow = String.valueOf(board.getAryRow());
+                String aryCol = String.valueOf(board.getAryCol());
+                rugPosition.append(aryRow).append(aryCol);
+            }
+
+            //新建rug对象，根据两个板坐标初步判断地毯是否可以放置
+            Rug rug = new Rug(currPlayer.getRugID() + "", currPlayer.getColorID().charAt(0), rugPosition.toString());
+
+            //如果img为空则说明两次点击坐标不连续
+            if (rug.getRugImg() != null) {
+
+                //通过工具类判断是否可以放置地毯
+                if (Marrakech.isPlacementValid(gameState.toString(), rug.getRugStr())) {
+
+                    //获取地毯首尾的数组坐标
+                    int begAryRow = rug.getBegAryRow();
+                    int begAryCol = rug.getBegAryCol();
+                    int endAryRow = rug.getEndAryRow();
+                    int endAryCol = rug.getEndAryCol();
+
+                    //判断地毯ID是否重复
+                    while (!Marrakech.isRugValid(String.valueOf(gameState), rug.getRugStr())) {
+                        int i = Integer.parseInt(rug.getRugID());
+                        rug.setRugID((i + 1) + "");
+
+                    }
+
+                    //将地毯对象存入集合
+                    rugList.add(rug);
+
+                    //修改数组板字符串
+                    boardArray[begAryRow][begAryCol].setRug(rug);
+                    boardArray[endAryRow][endAryCol].setRug(rug);
+
+                    //绘制地毯
+                    controller.drawRug(rug);
+                    //当前玩家地毯数量减一
+                    currPlayer.setRugCount(currPlayer.getRugCount() - 1);
+
+                    //关闭地毯点击与开启骰子按钮点击
+                    controller.switchClickArea(true);
+
+                    //游戏回合轮换
+                    gameStart();
+                } else {
+                    controller.showAlert(Alert.AlertType.ERROR, "错误", "请正确放置地毯，放置规则为：\n1、不完全覆盖其他地毯\n2、不覆盖阿萨姆\n3、地毯首部或尾部贴靠阿萨姆，对角除外");
+                }
+            } else {
+                controller.showAlert(Alert.AlertType.ERROR, "错误", "请确保地毯首尾坐标符合逻辑");
+            }
+
+            //清空缓存板对象集合
+            cacheBoardList.clear();
+        }
+
+
+    }
+
+    //判断阿萨姆是否覆盖地毯并且根据对应地毯付钱
+    public void isAsmCoverRug() {
+
+        //获取当前阿萨姆坐标
+        int aryRow = assam.getAryRow();
+        int aryCol = assam.getAryCol();
+
+        //获取当前阿萨姆身下板的颜色ID
+        String boarID = String.valueOf(boardArray[aryRow][aryCol].getBoarID());
+
+        //存储胜利玩家和失败玩家信息显示的字符串
+        StringBuilder winPlayer = new StringBuilder();
+        StringBuilder losePlayer = new StringBuilder();
+
+
+
+        int payCont = 0;//玩家付钱总数
+
+        //1、判断板是否存在颜色，如果不存在，则跳过支付动作
+        if (!boarID.equals("n")) {
+
+            //2、判断是否当前玩家移动至其他玩家的地毯上
+            if (!currPlayer.getColorID().equals(boarID)) {
+
+                //当前玩家回合内移动至其他玩家地毯的情况
+                for (Player player : rotatePlayerList) {
+
+                    //当前玩家付钱
+                    if (player.getName().equals(currPlayer.getName())) {
+                        //玩家当前剩余迪拉姆
+                        Integer dirham = player.getDirham();
+                        //玩家需要支付的金额
+                        int paymentAmount = Marrakech.getPaymentAmount(String.valueOf(gameState)) * Element.PAYMENT_COUNT;
+
+                        if (dirham < paymentAmount) {
+                            player.setDirham(0);
+                            payCont = dirham;
+                        } else {
+                            player.setDirham(player.getDirham() - paymentAmount);
+                            payCont = paymentAmount;
+                        }
+                        losePlayer.append(player.getName());
+                    }
+
+
+                }
+
+                for (Player player : rotatePlayerList) {
+                    //获胜玩家收钱
+                    if (player.getColorID().equals(boarID)) {
+                        player.setDirham(player.getDirham() +payCont);
+                        winPlayer.append(player.getName());
+                    }
+
+                }
+
+
+            }
+
+
+        }
+
+        //存在支付动作后信息的显示
+        if (winPlayer.length() > 0) {
+            controller.showAlert(Alert.AlertType.INFORMATION, "提示", winPlayer.toString() + "回合胜利！获得" + payCont + "迪拉姆" + "\n"
+                    + losePlayer + "回合失败！失去" + payCont + "迪拉姆！");
+        }
+
+    }
+
+
+    //判断游戏是否结束
+    public boolean isGameOver() {
+
+        //剔除已出局玩家
+        Iterator<Player> iterator = rotatePlayerList.iterator();
+
+
+        while (iterator.hasNext()) {
+
+            Player player = iterator.next();
+
+            if (player.getDirham() <= 0) {
+                player.setOver(true);
+            }
+
+            if (player.isOver()) {
+                iterator.remove();
+            }
+
+        }
+
+
+        refreshGameState();
+        controller.drawPlayer(playerList, currPlayer);
+
+        //如果存活玩家仅剩一位则游戏结束
+        if (rotatePlayerList.size() <= 1) {
+            controller.showAlert(Alert.AlertType.INFORMATION, "提示", "游戏结束" + rotatePlayerList.get(0).getName() + "胜利!");
+            controller.switchDiceBtn(true);
+            controller.switchClickArea(true);
+            controller.switchTurnBtn(true);
+            return true;
+        } else {
+            return false;
+        }
+
+    }
+
+
+    //更新板字符串
+    private void refreshGameState() {
+
+        assamStrings.setLength(0);
+        assamStrings.append(assam.getAssamStr());
+
+        playerStrings.setLength(0);
+        for (Player player : playerList) {
+            playerStrings.append(player.getPlayerStr());
+        }
+
+        boardStrings.setLength(0);
+        boardStrings.append("B");
+        for (Board[] boards : boardArray) {
+            for (Board board : boards) {
+                boardStrings.append(board.getBoardStr());
+            }
+        }
+
+        rugStrings.setLength(0);
+        for (Rug rug : rugList) {
+            rugStrings.append(rug.getRugStr());
+        }
+
+        gameState.setLength(0);
+        gameState.append(playerStrings).append(assamStrings).append(boardStrings);
+    }
+
+
+    /*
+     * 属性返回
+     * */
+    public static Board[][] getBoardArray() {
+        return boardArray;
+    }
+
+    public static StringBuilder getGameState() {
+        return gameState;
+    }
+
+}

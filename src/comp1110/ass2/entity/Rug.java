@@ -134,4 +134,8 @@ public class Rug implements Element {
     public String getRugStr() {
         return rugStr;
     }
+
+    public void setRugID(String rugID) {
+        this.rugID = rugID;
+    }
 }
