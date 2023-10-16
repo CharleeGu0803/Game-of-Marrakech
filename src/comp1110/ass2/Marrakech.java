@@ -111,6 +111,7 @@ public class Marrakech {
      * @return true if the game is over, or false othe
      * rwise.
      */
+
     public static boolean isGameOver(String currentGame) {
         // FIXME: Task 8
         Player player = new Player(currentGame);
