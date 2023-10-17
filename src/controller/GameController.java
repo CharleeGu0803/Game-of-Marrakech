@@ -1,4 +1,4 @@
-package comp1110.ass2.Controller;
+package controller;
 
 import comp1110.ass2.entity.Board;
 import comp1110.ass2.constant.Element;
@@ -118,10 +118,8 @@ public class GameController implements Element {
 
     //开关转向按钮显示
     public void switchTurnBtn(boolean off){
-
         leftBtn.setDisable(off);
         rightBtn.setDisable(off);
-
     }
 
     /*
@@ -198,7 +196,6 @@ public class GameController implements Element {
     private List<Label> labelList;
 
     public void drawPlayer(List<Player> playerList,Player player) {
-
         GraphicsContext gc2D;
 
         //标签绘制参数

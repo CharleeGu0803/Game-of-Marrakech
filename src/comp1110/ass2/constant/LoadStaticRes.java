@@ -18,10 +18,10 @@ public class LoadStaticRes {
         asmImgMap = new HashMap<>();
         //四个方向的图片
         asmImgMap = new HashMap<>();
-        asmImgMap.put("N", new Image("Assam/N.png"));//上
-        asmImgMap.put("S", new Image("Assam/S.png"));//下
-        asmImgMap.put("W", new Image("Assam/W.png"));//左
-        asmImgMap.put("E", new Image("Assam/E.png"));//右
+        asmImgMap.put("N", new Image("image/Assam/N.png"));//上
+        asmImgMap.put("S", new Image("image/Assam/S.png"));//下
+        asmImgMap.put("W", new Image("image/Assam/W.png"));//左
+        asmImgMap.put("E", new Image("image/Assam/E.png"));//右
 
 
         playerImgMap = new HashMap<>();
@@ -42,7 +42,7 @@ public class LoadStaticRes {
         rugImgMap.put("yv", new Image("Rug/yellowV.jpeg"));
 
 
-        boardImg = new Image("Board/board.png");
+        boardImg = new Image("image/Board/board.png");
     }
 
 

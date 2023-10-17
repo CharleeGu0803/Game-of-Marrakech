@@ -3,6 +3,7 @@ package comp1110.ass2.gui;
 import comp1110.ass2.Assam;
 import comp1110.ass2.Board;
 import comp1110.ass2.Player;
+import comp1110.ass2.manager.SceneManager;
 import comp1110.ass2.util.Constants;
 import javafx.application.Application;
 import javafx.scene.Group;
@@ -125,8 +126,9 @@ public class Viewer extends Application {
             }
         }
         //结束
-        primaryStage.setScene(scene);
-        primaryStage.show();
+//        primaryStage.setScene(scene);
+//        primaryStage.show();
+        SceneManager.getInstance().init(primaryStage);
     }
 
     public Color getColorByRugChar(char c) {

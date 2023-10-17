@@ -25,7 +25,7 @@ public class Board implements Element {
         this.boarID = 'n';
 
         //图片赋值
-        boardImg = new Image("Board/board.png");
+        boardImg = new Image("image/Board/board.png");
 
         //地板绝对坐标初始化-方块左上角的顶点
         this.layoutX = aryCol * (BOARD_WIDTH + BOARD_GAP) + BOARD_GAP;

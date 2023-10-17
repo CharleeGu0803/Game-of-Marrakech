@@ -1,6 +1,6 @@
 package comp1110.ass2.manager;
 
-import comp1110.ass2.Controller.GameController;
+import controller.GameController;
 import comp1110.ass2.Marrakech;
 import comp1110.ass2.constant.Element;
 import comp1110.ass2.constant.InitPlayer;
@@ -16,7 +16,6 @@ import javafx.scene.control.Alert;
 
 import javafx.scene.control.ButtonType;
 
-import javax.naming.InitialContext;
 import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
@@ -106,7 +105,7 @@ public class GameManager {
         DiceTimer();
         AssamTimer();
 
-        //原神启动
+        //gameStart
         gameStart();
     }
 
@@ -414,16 +413,12 @@ public class GameManager {
                 for (Player player : rotatePlayerList) {
                     //获胜玩家收钱
                     if (player.getColorID().equals(boarID)) {
-                        player.setDirham(player.getDirham() +payCont);
+                        player.setDirham(player.getDirham() + payCont);
                         winPlayer.append(player.getName());
                     }
 
                 }
-
-
             }
-
-
         }
 
         //存在支付动作后信息的显示
@@ -440,8 +435,7 @@ public class GameManager {
 
         //剔除已出局玩家
         Iterator<Player> iterator = rotatePlayerList.iterator();
-
-
+        
         while (iterator.hasNext()) {
 
             Player player = iterator.next();
