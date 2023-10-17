@@ -36,8 +36,8 @@ public class SceneManager {
 
         this.stage.setResizable(false);
 
-        //首次进入
-//        loadIndexView();
+//        首次进入
+        loadIndexView();
     }
 
 
