@@ -474,8 +474,8 @@ public class Marrakech {
                         aryCol += 1 ;
                         aryRow =13-aryRow-dieResult;     //如果是基数 col+1 横变成 -spillNum
                     } else if(aryCol == 0){
-                        aryRow =6;
                         aryCol = dieResult + aryRow - 7;
+                        aryRow =6;
                     }
                 } else {
                     aryRow += dieResult;
