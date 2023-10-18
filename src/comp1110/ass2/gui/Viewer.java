@@ -1,8 +1,8 @@
 package comp1110.ass2.gui;
 
-import comp1110.ass2.Assam;
-import comp1110.ass2.Board;
-import comp1110.ass2.Player;
+import comp1110.ass2.discard.Assam;
+import comp1110.ass2.discard.Board;
+import comp1110.ass2.discard.Player;
 import comp1110.ass2.manager.SceneManager;
 import comp1110.ass2.util.Constants;
 import javafx.application.Application;

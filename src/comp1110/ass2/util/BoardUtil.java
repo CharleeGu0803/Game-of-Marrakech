@@ -1,4 +1,4 @@
-package comp1110.ass2.fortest;
+package comp1110.ass2.util;
 
 import comp1110.ass2.constant.Element;
 import comp1110.ass2.entity.Board;
@@ -13,7 +13,7 @@ import java.util.Map;
 
 import static comp1110.ass2.constant.Element.BOARD_WIDTH;
 
-public class BoardUtil {
+public class BoardUtil implements Element {
 
     /*
      * 获取表面的地毯对象（地毯首尾均未被覆盖的情况）

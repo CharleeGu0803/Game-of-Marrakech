@@ -1,5 +1,6 @@
 package comp1110.ass2.manager;
 
+import comp1110.ass2.scene.GameScene;
 import comp1110.ass2.scene.IndexScene;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
@@ -49,7 +50,7 @@ public class SceneManager {
 
     //加载游戏界面
     public void loadGameView(){
-//        GameScene.load(stage);
+        GameScene.load(stage);
     }
 
 

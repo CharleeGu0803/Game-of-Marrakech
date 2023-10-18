@@ -1,5 +1,7 @@
 package comp1110.ass2;
-import comp1110.ass2.fortest.BoardUtil;
+import comp1110.ass2.discard.Board;
+import comp1110.ass2.discard.Player;
+import comp1110.ass2.util.BoardUtil;
 import comp1110.ass2.util.StringUtil;
 
 import java.util.*;

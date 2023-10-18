@@ -5,7 +5,7 @@ import comp1110.ass2.constant.Element;
 import comp1110.ass2.entity.Assam;
 import comp1110.ass2.entity.Player;
 import comp1110.ass2.entity.Rug;
-import comp1110.ass2.fortest.BoardUtil;
+import comp1110.ass2.util.BoardUtil;
 
 import comp1110.ass2.manager.GameManager;
 import javafx.fxml.FXML;

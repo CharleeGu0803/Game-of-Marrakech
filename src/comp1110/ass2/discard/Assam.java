@@ -1,7 +1,6 @@
-package comp1110.ass2;
+package comp1110.ass2.discard;
 
 import comp1110.ass2.util.Constants;
-import comp1110.ass2.util.Direction;
 
 import java.util.HashMap;
 import java.util.Map;
