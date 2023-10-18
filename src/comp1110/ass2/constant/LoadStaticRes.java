@@ -11,6 +11,7 @@ public class LoadStaticRes {
     private static Map<String, Image> rugImgMap;
 
     private static Image boardImg;
+    private static Image robotImg;
 
 
     static {
@@ -60,6 +61,10 @@ public class LoadStaticRes {
 
     public static Image getBoardImg() {
         return boardImg;
+    }
+
+    public static Image getRobotImg() {
+        return robotImg;
     }
 
 }

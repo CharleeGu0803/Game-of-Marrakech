@@ -48,10 +48,10 @@ public class Assam implements Element {
     public void asmMove() {
 
         switch (direction) {
-            case "N" -> layoutY -= 1;
-            case "S" -> layoutY += 1;
-            case "W" -> layoutX -= 1;
-            case "E" -> layoutX += 1;
+            case "N" -> layoutY -= 3;
+            case "S" -> layoutY += 3;
+            case "W" -> layoutX -= 3;
+            case "E" -> layoutX += 3;
         }
 
     }

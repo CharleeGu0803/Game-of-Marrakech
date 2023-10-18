@@ -1,5 +1,6 @@
 package comp1110.ass2.manager;
 
+import comp1110.ass2.util.AutoRobot;
 import controller.GameController;
 import comp1110.ass2.Marrakech;
 import comp1110.ass2.constant.Element;
@@ -22,6 +23,7 @@ import java.util.List;
 
 //游戏管理
 public class GameManager {
+
 
     private GameController controller;
 
@@ -88,11 +90,10 @@ public class GameManager {
         for (Player player : playerList) {
             String colorID = player.getColorID();
             if (player.isRobot()) {
-                //
+                player.setPlayerImg(LoadStaticRes.getRobotImg());
             } else {
                 player.setPlayerImg(LoadStaticRes.getPlayerImgMap().get(colorID));
             }
-
         }
 
         rotatePlayerList.addAll(playerList);
@@ -100,7 +101,6 @@ public class GameManager {
         controller.drawBoard(boardArray);//绘制板
         controller.drawAssam(assam);//绘制阿萨姆
         controller.drawPlayer(playerList, null);//绘制玩家
-
 
         DiceTimer();
         AssamTimer();
@@ -135,16 +135,30 @@ public class GameManager {
         isTurnBtnClick = false;//方向按钮置换为未点击
 
         //如果玩家是人机-----Robot judgement need to be supplemented
+        if (currPlayer.isRobot()) {
 
+            controller.switchTurnBtn(true);
 
+            //机器人转向
+            String veer = AutoRobot.autoVeer(assam, String.valueOf(gameState));
+            assam.setDirection(veer);
+            controller.drawAssam(assam);
 
+            //骰子启动
+            controller.setHint("请" + currPlayer.getName() + "开始投掷骰子...");
+
+            diceTimer.start();
+
+        } else {
+            controller.setHint("请" + currPlayer.getName() + "开始投掷骰子或选择转向...");
+            controller.switchTurnBtn(false);//转向按钮置换为可点击
+            controller.switchDiceBtn(false);//骰子按钮置换为可点击
+        }
         //下标置换，如果下标是最后一位玩家则置为0
         currPlayerNum += 1;
         if (currPlayerNum >= rotatePlayerList.size()) {
             currPlayerNum = 0;
         }
-
-
     }
 
 
@@ -183,9 +197,7 @@ public class GameManager {
                         controller.switchDiceBtn(true);//关闭投掷骰子按钮点击
                         assamTimer.start();//阿萨姆计时器启动
                     }
-
                 }
-
             }
         };
     }
@@ -284,11 +296,9 @@ public class GameManager {
                     diceTimer.start();
                 }
             });
-
         } else {
             diceTimer.start();
         }
-
     }
 
     //绘制地毯逻辑判断
@@ -376,8 +386,6 @@ public class GameManager {
         //存储胜利玩家和失败玩家信息显示的字符串
         StringBuilder winPlayer = new StringBuilder();
         StringBuilder losePlayer = new StringBuilder();
-
-
 
         int payCont = 0;//玩家付钱总数
 
@@ -495,7 +503,6 @@ public class GameManager {
         gameState.setLength(0);
         gameState.append(playerStrings).append(assamStrings).append(boardStrings);
     }
-
 
     /*
      * 属性返回
