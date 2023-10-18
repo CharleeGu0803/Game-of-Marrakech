@@ -5,6 +5,7 @@ import comp1110.ass2.constant.Element;
 import comp1110.ass2.entity.Assam;
 import comp1110.ass2.entity.Player;
 import comp1110.ass2.entity.Rug;
+import comp1110.ass2.manager.SceneManager;
 import comp1110.ass2.util.BoardUtil;
 
 import comp1110.ass2.manager.GameManager;
@@ -28,13 +29,9 @@ import java.util.List;
 
 
 public class GameController implements Element {
-
-
-
     @FXML
     public Canvas board_area;//板块区域画板
     private GraphicsContext gcBoard;
-
     @FXML
     public Canvas assam_area;//阿萨姆区域画板
     private GraphicsContext gcAssam;
@@ -46,10 +43,8 @@ public class GameController implements Element {
     @FXML
     Canvas dice_area;
     private GraphicsContext gcDice;//骰子画板
-
     @FXML
     TextField hint;
-
     @FXML
     Canvas player1, player2, player3, player4;
     @FXML
@@ -78,8 +73,6 @@ public class GameController implements Element {
 
         Board board = BoardUtil.getBoardByClick(x, y);
 
-
-
         if (board != null) {
 
             //绘制棋盘边缘矩形
@@ -95,14 +88,15 @@ public class GameController implements Element {
         }
 
     }
-
     @FXML
     void diceClick() {
         manager.diceTimerStart();
     }
 
-
-
+    @FXML
+    void showGameState(){
+        SceneManager.getInstance().openGameStateView();
+    }
 
     /*
      * 转向按钮单机事件
@@ -244,7 +238,6 @@ public class GameController implements Element {
         hint.setText(text);
     }
 
-
     /*
      * 弹出提示框
      * */
@@ -256,7 +249,6 @@ public class GameController implements Element {
         alert.show();
     }
 
-
     /*
      * 开关画板点击
      * */
@@ -264,14 +256,12 @@ public class GameController implements Element {
         click_area.setDisable(b);
     }
 
-
     /*
      * 开关骰子按钮点击
      * */
     public void switchDiceBtn(boolean b) {
         diceBtn.setDisable(b);
     }
-
 
     public void initialize() {
 
