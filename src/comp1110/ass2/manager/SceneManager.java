@@ -1,5 +1,8 @@
 package comp1110.ass2.manager;
-
+/*
+*@author1: Jiaxin Xiao
+*@author2: Jing Gu
+*/
 import comp1110.ass2.scene.GameScene;
 import comp1110.ass2.scene.IndexScene;
 import javafx.fxml.FXMLLoader;
@@ -22,6 +25,7 @@ public class SceneManager {
     public SceneManager() {
     }
 
+    //The singleton returns the scene management class object
     //单例返回场景管理类对象
     public static SceneManager getInstance() {
         if (instance == null) {
@@ -37,24 +41,24 @@ public class SceneManager {
 
         this.stage.setResizable(false);
 
-//        首次进入
+//        first entry首次进入
         loadIndexView();
     }
 
 
-    //加载首页
+    //Load Home Page加载首页
     public void loadIndexView(){
         IndexScene.load(stage);
     }
 
 
-    //加载游戏界面
+    //Load Game Interface加载游戏界面
     public void loadGameView(){
         GameScene.load(stage);
     }
 
 
-    //创建游戏玩家弹窗
+    //Create a player popup 创建游戏玩家弹窗
     public void openCreatePlayerView(){
 
         Parent root;
@@ -78,7 +82,8 @@ public class SceneManager {
 
     }
 
-    //关闭创建游戏玩家弹窗
+    //Disable the creating a palyer popup
+    // 关闭创建游戏玩家弹窗
     public void closeCreatePlayerView(){
         stageCreate.close();
     }

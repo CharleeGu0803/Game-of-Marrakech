@@ -1,5 +1,7 @@
 package comp1110.ass2.scene;
-
+/*
+*@author: Jiaxin Xiao
+*/
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
@@ -11,7 +13,7 @@ import java.util.Objects;
 public class GameScene {
     public static void load(Stage stage){
 
-        //加载样式文件
+        //Loading Style Files加载样式文件
         Parent root;
         try {
             root = FXMLLoader.load(Objects.requireNonNull(IndexScene.class.getResource("/style/game.fxml")));

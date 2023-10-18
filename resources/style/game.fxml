@@ -32,23 +32,23 @@
 
                 <MenuBar prefHeight="32.0" prefWidth="500.0" style="-fx-background-color: rgb(50,155,240);">
                     <menus>
-                        <Menu mnemonicParsing="false" text="开始">
+                        <Menu mnemonicParsing="false" text="Start">
                             <items>
-                                <MenuItem mnemonicParsing="false" text="暂停游戏"/>
-                                <MenuItem mnemonicParsing="false" text="退出游戏"/>
+                                <MenuItem mnemonicParsing="false" text="Pause the game"/>
+                                <MenuItem mnemonicParsing="false" text="Exit the game"/>
                             </items>
                         </Menu>
-                        <Menu mnemonicParsing="false" text="编辑">
+                        <Menu mnemonicParsing="false" text="Compiler">
                             <items>
-                                <MenuItem mnemonicParsing="false" text="保存游戏"/>
-                                <MenuItem mnemonicParsing="false" text="读取游戏"/>
-                                <MenuItem mnemonicParsing="false" text="暂停音乐"/>
+                                <MenuItem mnemonicParsing="false" text="Save game"/>
+                                <MenuItem mnemonicParsing="false" text="Read the game"/>
+<!--                                <MenuItem mnemonicParsing="false" text="暂停音乐"/>-->
                             </items>
                         </Menu>
-                        <Menu mnemonicParsing="false" text="帮助">
+                        <Menu mnemonicParsing="false" text="Help">
                             <items>
-                                <MenuItem mnemonicParsing="false" onAction="#showGameState" text="游戏状态"/>
-                                <MenuItem mnemonicParsing="false" text="游戏规则"/>
+                                <MenuItem mnemonicParsing="false" onAction="#showGameState" text="Game state"/>
+                                <MenuItem mnemonicParsing="false" text="Rules of the game"/>
                             </items>
                         </Menu>
                     </menus>
@@ -110,11 +110,11 @@
 
                 <!--投掷骰子按钮-->
                 <Button fx:id="diceBtn" layoutX="14.0" layoutY="652.0" mnemonicParsing="false"
-                        onMouseClicked="#diceClick" prefHeight="32.0" prefWidth="468.0" text="投 掷 骰 子"/>
+                        onMouseClicked="#diceClick" prefHeight="32.0" prefWidth="468.0" text="Throwing  Dice"/>
                 <Button fx:id="leftBtn" onAction="#turnLeft" layoutX="16.0" layoutY="595.0" mnemonicParsing="false" prefHeight="30.0" prefWidth="210.0"
-                        text="向左转向"/>
+                        text="Turn  Left"/>
                 <Button fx:id="rightBtn" onAction="#turnRight" layoutX="272.0" layoutY="595.0" mnemonicParsing="false" prefHeight="30.0" prefWidth="210.0"
-                        text="向右转向"/>
+                        text="Turn  Right"/>
             </children>
             <effect>
                 <InnerShadow color="WHITE" height="30.0" radius="14.5" width="30.0"/>

@@ -1,15 +1,19 @@
 package comp1110.ass2.entity;
-
+/*
+*@author: Jing Gu
+*/
 import javafx.scene.image.Image;
 
 public class Player {
-    private String name;//姓名
-    private String playerID = "P";//每个player的string都是以”P“开始的
-    private String colorID;//颜色ID
-    private int rugID;//地毯ID——给每一块放的地毯一个ID
-    private Image playerImg;//头像
-    private Integer dirham;//迪拉姆数量
-    private Integer rugCount;//玩家剩余地毯数量
+    private String name;//Name姓名
+    private String playerID = "P";//Every player's string starts with a "P".
+    // 每个player的string都是以”P“开始的
+    private String colorID;//Color ID颜色ID
+    private int rugID;//Carpet ID - give each carpet placed an ID
+    // 地毯ID——给每一块放的地毯一个ID
+    private Image playerImg;//avatar头像
+    private Integer dirham;//Number of dirhams迪拉姆数量
+    private Integer rugCount;//Number of carpets remaining for players玩家剩余地毯数量
     private boolean isRobot;//是否为机器人
     private  boolean isOver ;//是否已经结束游戏
     private  String playerStr;//玩家字符串
@@ -56,7 +60,7 @@ public class Player {
     }
 
     private void setPlayerStr(){
-        if (dirham%10==0){//两位数且大于等于10
+        if (dirham%10==0){//Two digits and greater than or equal to 10两位数且大于等于10
             playerStr=playerID+colorID+"0"+dirham+""+rugCount+"i";
         }else if (rugCount%10==0){
             playerStr=playerID+colorID+dirham+"0"+rugCount+"i";
@@ -69,10 +73,10 @@ public class Player {
     }
 
     public void addRugID() {
-        rugID+=1;//放一块地毯就ID加1
+        rugID+=1;//放一块地毯就ID加1放一块地毯就ID加1
     }
 
-    //获取相关属性
+    //Getting Relevant Properties获取相关属性
     public String getName() {
         return name;
     }

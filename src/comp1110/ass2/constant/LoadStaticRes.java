@@ -1,12 +1,15 @@
 package comp1110.ass2.constant;
-
+/*
+*@author1: Jiaxin Xiao
+*@author2: Jing Gu
+*/
 import javafx.scene.image.Image;
 
 import java.util.HashMap;
 import java.util.Map;
 
 public class LoadStaticRes {
-    private static Map<String, Image> asmImgMap;//阿萨姆图片集合
+    private static Map<String, Image> asmImgMap;//Assam Pictures Collection阿萨姆图片集合
     private static Map<String, Image> playerImgMap;
     private static Map<String, Image> rugImgMap;
 
@@ -17,12 +20,12 @@ public class LoadStaticRes {
     static {
 
         asmImgMap = new HashMap<>();
-        //四个方向的图片
+        //Pictures in four directions四个方向的图片
         asmImgMap = new HashMap<>();
-        asmImgMap.put("N", new Image("image/Assam/N.png"));//上
-        asmImgMap.put("S", new Image("image/Assam/S.png"));//下
-        asmImgMap.put("W", new Image("image/Assam/W.png"));//左
-        asmImgMap.put("E", new Image("image/Assam/E.png"));//右
+        asmImgMap.put("N", new Image("image/Assam/N.png"));//up上
+        asmImgMap.put("S", new Image("image/Assam/S.png"));//down下
+        asmImgMap.put("W", new Image("image/Assam/W.png"));//left左
+        asmImgMap.put("E", new Image("image/Assam/E.png"));//right右
 
 
         playerImgMap = new HashMap<>();

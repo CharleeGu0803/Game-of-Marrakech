@@ -1,5 +1,8 @@
 package comp1110.ass2.gui;
-
+/*
+*@author1: Jiaxin Xiao
+*@author2: Jing Gu
+*/
 import comp1110.ass2.discard.Assam;
 import comp1110.ass2.manager.SceneManager;
 import javafx.application.Application;
@@ -23,7 +26,8 @@ public class Viewer extends Application {
 
     private final Group root = new Group();
     private final Group controls = new Group();
-    private TextField boardTextField;//refresh中输入的字符串
+    private TextField boardTextField;//The string entered in refresh
+    // refresh中输入的字符串
 
     private ImageView createCharacterImage(String imagePng,int imageYPosition){
         ImageView imageView = new ImageView(new Image(imagePng));
@@ -82,7 +86,8 @@ public class Viewer extends Application {
         text.setText(contents);
         text.setFont(Font.font("Verdana", 15));
         text.setFill(Color.BLACK);
-        return text;  //有写设定是不变的
+        return text;  //There is a write setting that is unchanged
+            // 有写设定是不变的
         }
     }
 }

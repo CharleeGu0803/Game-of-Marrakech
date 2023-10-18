@@ -1,4 +1,8 @@
 package comp1110.ass2;
+/*
+*@author1: Jiaxin Xiao
+*@author2: Jing Gu
+*/
 import comp1110.ass2.discard.Board;
 import comp1110.ass2.discard.Player;
 import comp1110.ass2.util.BoardUtil;
@@ -154,7 +158,7 @@ public class Marrakech {
 
         StringBuilder sb = new StringBuilder(currentAssam);
 
-        char c = sb.charAt(3);//原方向获取
+        char c = sb.charAt(3);//Original Direction Acquisition原方向获取
 
         if (rotation % 90 != 0) {
             return currentAssam;
@@ -164,7 +168,7 @@ public class Marrakech {
                 case 0:
                     sb.setCharAt(3, c);
                     break;
-                case 3://270度是逆时针旋转
+                case 3://270 degrees is a counterclockwise rotation 270度是逆时针旋转
                     switch (c) {
                         case 'E':
                             sb.setCharAt(3, 'N');
@@ -181,7 +185,7 @@ public class Marrakech {
                     }
                     break;
 
-                case 1://90度是顺时针旋转
+                case 1://90 degrees is a clockwise rotation 90度是顺时针旋转
                     switch (c) {
                         case 'E':
                             sb.setCharAt(3, 'S');
@@ -213,13 +217,16 @@ public class Marrakech {
      * @return true if the placement is valid, and false otherwise.
      */
     public static boolean isPlacementValid(String gameState, String rug) {
-//板字符截取
+        //Board Character Intercept板字符截取
         List<String> boardStrings = StringUtil.splitBoardStrings(gameState);
-        //用于存放非空的板字符串,用作之后判断地毯放置是否合法
+        //Used to store non-empty board strings, used later to determine whether the carpet is placed legally
+        // 用于存放非空的板字符串,用作之后判断地毯放置是否合法
         List<String> borderStr = new ArrayList<>();
+        //Carpet Location Coordinate Intercept
         //地毯位置坐标截取
         String rugPosition = rug.substring(3, 7);    //y085455
-        //判断板是否不存在颜色,如存在则将颜色和该板所在坐标存入集合
+        //Determine if the board does not have a color, if it does, store the color and the coordinates of the board in the set.
+        // 判断板是否不存在颜色,如存在则将颜色和该板所在坐标存入集合
         for (int i = 0; i < boardStrings.size(); i++) { //在boardsize中遍历
             if (boardStrings.get(i).charAt(0) != 'n') {
                 int x;
@@ -233,25 +240,31 @@ public class Marrakech {
                 borderStr.add(boardStrings.get(i) + x + "" + y + "");
             }
         }
+        //By obtaining a collection of rugs with complete surfaces (i.e., two palaces are shown).
         //通过获取表面完整（即显示了两个宫格）的地毯集合。
         List<String> surfaceRug = BoardUtil.getSurfaceRug(borderStr);
+        //1, determine whether the carpet is completely covered with other carpet
         //1、判断地毯是否完全覆盖其他地毯
         for (String s : surfaceRug) {
             if (rugPosition.equals(s.substring(3, 7)) || rugPosition.equals(s.substring(5))) {
                 return false;
             }
         }
-        //地毯头部行列坐标
+        //Carpet header row and column coordinates
+        // 地毯头部行列坐标
         int beginRow = Integer.parseInt(rugPosition.substring(0, 1));
         int beginCol = Integer.parseInt(rugPosition.substring(1, 2));
-        //地毯尾部行列坐标
+        //Carpet Tail Row Coordinates
+        // 地毯尾部行列坐标
         int endRow = Integer.parseInt(rugPosition.substring(2, 3));
         int endCol = Integer.parseInt(rugPosition.substring(3, 4));
-        //获取当前阿萨姆坐标
+        //Get current Assam coordinates
+        // 获取当前阿萨姆坐标
         int asmIndex = gameState.indexOf("A");
         int row = Integer.parseInt(gameState.substring(asmIndex + 1, asmIndex + 2));
         int col = Integer.parseInt(gameState.substring(asmIndex + 2, asmIndex + 3));
-        //地毯头部贴靠判断
+        //Carpet headrest judgement
+        // 地毯头部贴靠判断
         if ((beginRow != row || beginCol != col) && (endRow != row || endCol != col)) {
             if (beginRow + 1 == row && beginCol == col) {
                 return true;
@@ -265,7 +278,8 @@ public class Marrakech {
             if (beginRow == row && beginCol - 1 == col) {
                 return true;
             }
-            //地毯尾部贴靠判断
+            //Carpet Tailgate Judgement
+            // 地毯尾部贴靠判断
             if (endRow + 1 == row && endCol == col) {
                 return true;
             }
@@ -294,10 +308,12 @@ public class Marrakech {
      * @return The amount of payment due, as an integer.
      */
     public static int getPaymentAmount(String gameString) {
-        //获取当前阿萨姆坐标
+        //Get current Assam coordinates
+        // 获取当前阿萨姆坐标
         int asmIndex = gameString.indexOf("A");
         int row = Integer.parseInt(gameString.substring(asmIndex + 1, asmIndex + 2));
         int col = Integer.parseInt(gameString.substring(asmIndex + 2, asmIndex + 3));
+        //Get the set of board characters
         //获取板字符集合
         List<String> boardStrings = StringUtil.splitBoardStrings(gameString);
         String[][] boarAry = new String[7][7];
@@ -334,11 +350,11 @@ public class Marrakech {
     public static char getWinner(String gameState) {
         Board board = new Board();
         board.squareString(gameState);
-        ArrayList<String> list = board.getValuesList(); //B后面的那一大段
+        ArrayList<String> list = board.getValuesList(); //The big paragraph after BB后面的那一大段
 
         Player player = new Player(gameState);
-        HashMap<String, String> existMap = player.getWhetherExist(); //玩家是否还在场内
-        HashMap<String, Integer> dirhamsMap = player.getWinnerCouple(); //每个玩家的dim数量
+        HashMap<String, String> existMap = player.getWhetherExist(); //Is the player still on the field玩家是否还在场内
+        HashMap<String, Integer> dirhamsMap = player.getWinnerCouple(); //Number of dims per player每个玩家的dim数量
 
         Map<String, Integer> carpetCount = new HashMap<>();
         carpetCount.put("c", 0);
@@ -349,7 +365,8 @@ public class Marrakech {
             if (carpetCount.containsKey(ch)) {
                 carpetCount.put(ch, carpetCount.get(ch) + 1);
             }
-        }//场上剩下的毯子数量和玩家颜色
+        }//Number of blankets left on the field and player color
+        // 场上剩下的毯子数量和玩家颜色
 
         if (!isGameOver(gameState)) {
             return 'n';
@@ -403,16 +420,20 @@ public class Marrakech {
 
         switch (direction) {
             case "N":
-                if (aryCol - dieResult < 0) {//需要转向
+                if (aryCol - dieResult < 0) {//Need to turn需要转向
                     spillNum = dieResult - aryRow;
                     direction = (aryRow % 2 == 0) ? (aryRow == 6 ? "W" : "S") : "S";//这里是判断方向--已经修改
 //                    aryCol += (aryCol % 2 == 0 ||aryCol != 6) ? ( -(spillNum+1) ) :  -(spillNum+1) ;
                     if (aryRow % 2 == 0 && aryRow != 6) {
                         aryCol = dieResult-aryCol-1;
-                        aryRow += 1;    //如果是偶数且不等于6 row+1 纵变成-spillNUm
+                        aryRow += 1;
+                        //// if even and not equal to 6 row+1 longitudinal becomes -spillNUm
+                        //如果是偶数且不等于6 row+1 纵变成-spillNUm
                     } else if (aryRow % 2 != 0) {
                         aryCol = dieResult-aryCol-1;
-                        aryRow -=1;   //如果是基数 row-1 纵变成 -spillNum
+                        aryRow -=1;
+                        //If odd, row-1 becomes -spillNum.
+                        //如果是奇数 row-1 纵变成 -spillNum
                     } else if (aryRow == 6){
                         aryRow = 7-dieResult+aryCol;
                         aryCol = 0;
@@ -423,7 +444,9 @@ public class Marrakech {
 
 
                 } else {
-                    aryCol -= dieResult;//小于的话没有越界问题
+                    aryCol -= dieResult;
+                    //There is no transgression if it is less than
+                    //小于的话没有越界问题
                 }
                 break;
             case "W":
@@ -432,10 +455,12 @@ public class Marrakech {
                     direction = (aryCol % 2 == 0) ? (aryCol == 6 ? "N" : "E") : "E";
                     if (aryCol % 2 == 0 && aryCol != 6) {
                         aryRow = spillNum-1;
-                        aryCol += 1;    //如果是偶数且不等于6 row+1 纵变成-spillNUm
+                        aryCol += 1;    //If even and not equal to 6 row+1 longitudinal becomes -spillNUm
+                        // 如果是偶数且不等于6 row+1 纵变成-spillNUm
                     } else if (aryCol % 2 != 0) {
                         aryRow = spillNum-1;
-                        aryCol -= 1;   //如果是基数 row-1 纵变成 -spillNum
+                        aryCol -= 1;   //If odd, row-1 becomes -spillNum.
+                        // 如果是奇数 row-1 纵变成 -spillNum
                     } else {
                         aryRow = 0;
                         aryCol = 7-spillNum;
@@ -444,19 +469,22 @@ public class Marrakech {
                     aryRow -= dieResult;
                 }
                 break;
+            //if base row+1 row+1 column becomes ()
+            //If the number is even and not equal to 0, row-1 becomes
+            //If the number is even and equal to 0, count separately.
             //如果是基数 row+1 纵变成（）
             //如果是偶数且不等于0 row-1 纵变成
             //如果是偶数等于0 另外算
             case "S":
                 if (aryCol + dieResult > 6) {
 //                    spillNum = dieResult - (6 - aryRow);
-                    direction = (aryRow % 2 == 0) ? (aryRow == 0 ? "E" : "N") : "N";//方向判断
+                    direction = (aryRow % 2 == 0) ? (aryRow == 0 ? "E" : "N") : "N";//Direction of Judgment方向判断
                     if (aryRow % 2 == 0 && aryRow != 0) {
                         aryRow -=1 ;
                         aryCol =13-aryCol-dieResult;
                     } else if (aryRow % 2 != 0) {
                         aryRow += 1 ;
-                        aryCol =13-aryCol-dieResult;     //如果是基数 row-1 纵变成 -spillNum
+                        aryCol =13-aryCol-dieResult;
                     } else {
                         aryRow =  aryCol + dieResult -7;
                         aryCol = 6;
@@ -466,7 +494,7 @@ public class Marrakech {
                     aryCol += dieResult;
                 }
                 break;
-            //如果是偶数且不等于6 row+1 纵变成-spillNUm
+
 
             case "E":
                 if (aryRow + dieResult > 6) {
@@ -477,7 +505,7 @@ public class Marrakech {
                         aryRow =13-aryRow-dieResult; //x
                     } else if (aryCol ==1 || aryCol==3 || aryCol==5) { //1,3,5
                         aryCol += 1 ;
-                        aryRow =13-aryRow-dieResult;     //如果是基数 col+1 横变成 -spillNum
+                        aryRow =13-aryRow-dieResult;
                     } else if(aryCol == 0){ //0
                         aryCol =aryRow + dieResult -7;
                         aryRow =6;
@@ -506,19 +534,24 @@ public class Marrakech {
      */
     public static String makePlacement(String currentGame, String rug) {
 
-        //得到缩写版的地毯字符  r000302
+        //Get an abbreviated version of the carpet character
+        // 得到缩写版的地毯字符  r000302
         String rugSplit = rug.substring(0, 3); //->r00
-        //得到地毯首尾位置字符
+        //Get the first and last characters of the carpet
+        // 得到地毯首尾位置字符
         String rugPlace = rug.substring(3, 7); //->0302
 
-        //获取地毯首尾坐标
+        //Get the coordinates of the head and tail of the carpet
+        // 获取地毯首尾坐标
         String beginRug = rugPlace.substring(0, 2); //->03
         String endRug = rugPlace.substring(2, 4);  //->02
 
-        //得到截取后的板字符
+        //Get the intercepted board characters
+        // 得到截取后的板字符
         List<String> boardStrings = StringUtil.splitBoardStrings(currentGame);
 
-        //为板字符赋予位置标记
+        //Assigning Position Markers to Board Characters
+        // 为板字符赋予位置标记
         List<String> boardPlaceString = new ArrayList<>();
 
         for (int i = 0; i < boardStrings.size(); i++) {
@@ -533,23 +566,27 @@ public class Marrakech {
             boardPlaceString.add(boardStrings.get(i) + x + "" + y + "");
         }
 
-        //最终版的板字符串集合
+        //Final version of the board string collection
+        // 最终版的板字符串集合
         StringBuilder endBoardStrings = new StringBuilder();
 
         for (String boardPlaceStr : boardPlaceString) {
 
-            //截取到板坐标
+            //Intercept to board coordinates
+            // 截取到板坐标
             String boardPlace = boardPlaceStr.substring(3, 5);
 
             if (boardPlace.equals(beginRug) || boardPlace.equals(endRug)) {
-                endBoardStrings.append(rugSplit);  // 用rugSplit代替rug
+                endBoardStrings.append(rugSplit);  // Replace rug with rugSplit
+                // 用rugSplit代替rug
             } else {
                 endBoardStrings.append(boardPlaceStr,0,3);
             }
 
 
         }
-        //将最终的版字符替换原字符
+        //Replace the original character with the final version of the character
+        // 将最终的版字符替换原字符
         int bIndex = currentGame.indexOf("B");
 
         String gameString = currentGame.substring(0, bIndex + 1);

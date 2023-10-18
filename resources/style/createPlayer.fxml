@@ -10,52 +10,52 @@
             fx:controller="controller.Dialog.CPlayerController">
     <children>
 
-        <Label layoutX="14.0" layoutY="14.0" prefHeight="20.0" text="一号玩家"/>
-        <RadioButton fx:id="p1isStart" layoutX="117.0" layoutY="14.0" mnemonicParsing="false" text="是否启用"/>
-        <RadioButton fx:id="p1isRobot" layoutX="235.0" layoutY="14.0" mnemonicParsing="false" text="是否人机"/>
-        <Label layoutX="14.0" layoutY="59.0" prefHeight="20.0" text="姓名"/>
+        <Label layoutX="14.0" layoutY="14.0" prefHeight="20.0" text="Player One"/>
+        <RadioButton fx:id="p1isStart" layoutX="117.0" layoutY="14.0" mnemonicParsing="false" text="Enable or not"/>
+        <RadioButton fx:id="p1isRobot" layoutX="235.0" layoutY="14.0" mnemonicParsing="false" text="Human-computer or not"/>
+        <Label layoutX="14.0" layoutY="59.0" prefHeight="20.0" text="Name"/>
         <TextField fx:id="p1Name" layoutX="53.0" layoutY="54.0" prefHeight="30.0" prefWidth="129.0"/>
-        <Label layoutX="204.0" layoutY="59.0" prefHeight="20.0" text="迪拉姆"/>
+        <Label layoutX="204.0" layoutY="59.0" prefHeight="20.0" text="Dirham"/>
         <TextField fx:id="p1Dirham" layoutX="257.0" layoutY="54.0" prefHeight="30.0" prefWidth="129.0"/>
-        <Label layoutX="404.0" layoutY="59.0" prefHeight="20.0" text="地毯数量"/>
+        <Label layoutX="404.0" layoutY="59.0" prefHeight="20.0" text="Number of carpets"/>
         <TextField fx:id="p1Rug" layoutX="473.0" layoutY="54.0" prefHeight="30.0" prefWidth="113.0"/>
 
 
-        <Label  layoutX="14.0" layoutY="97.0" prefHeight="20.0" text="二号玩家"/>
-        <RadioButton fx:id="p2isStart"  layoutX="117.0" layoutY="97.0" mnemonicParsing="false" text="是否启用"/>
-        <RadioButton fx:id="p2isRobot" layoutX="235.0" layoutY="97.0" mnemonicParsing="false" text="是否人机"/>
-        <Label layoutX="14.0" layoutY="142.0" prefHeight="20.0" text="姓名"/>
+        <Label  layoutX="14.0" layoutY="97.0" prefHeight="20.0" text="Player Two"/>
+        <RadioButton fx:id="p2isStart"  layoutX="117.0" layoutY="97.0" mnemonicParsing="false" text="Enable or not"/>
+        <RadioButton fx:id="p2isRobot" layoutX="235.0" layoutY="97.0" mnemonicParsing="false" text="Human-computer or not"/>
+        <Label layoutX="14.0" layoutY="142.0" prefHeight="20.0" text="Name"/>
         <TextField fx:id="p2Name" layoutX="53.0" layoutY="137.0" prefHeight="30.0" prefWidth="129.0"/>
-        <Label layoutX="204.0" layoutY="142.0" prefHeight="20.0" text="迪拉姆"/>
+        <Label layoutX="204.0" layoutY="142.0" prefHeight="20.0" text="Dirham"/>
         <TextField fx:id="p2Dirham" layoutX="257.0" layoutY="137.0" prefHeight="30.0" prefWidth="129.0"/>
-        <Label layoutX="404.0" layoutY="142.0" prefHeight="20.0" text="地毯数量"/>
+        <Label layoutX="404.0" layoutY="142.0" prefHeight="20.0" text="Number of carpets"/>
         <TextField fx:id="p2Rug" layoutX="473.0" layoutY="137.0" prefHeight="30.0" prefWidth="113.0"/>
 
 
-        <Label layoutX="14.0" layoutY="186.0" prefHeight="20.0" text="三号玩家"/>
-        <RadioButton fx:id="p3isStart" layoutX="117.0" layoutY="186.0" mnemonicParsing="false" text="是否启用"/>
-        <RadioButton fx:id="p3isRobot" layoutX="235.0" layoutY="186.0" mnemonicParsing="false" text="是否人机"/>
-        <Label layoutX="14.0" layoutY="231.0" prefHeight="20.0" text="姓名"/>
+        <Label layoutX="14.0" layoutY="186.0" prefHeight="20.0" text="Player Three"/>
+        <RadioButton fx:id="p3isStart" layoutX="117.0" layoutY="186.0" mnemonicParsing="false" text="Enable or not"/>
+        <RadioButton fx:id="p3isRobot" layoutX="235.0" layoutY="186.0" mnemonicParsing="false" text="Human-computer or not"/>
+        <Label layoutX="14.0" layoutY="231.0" prefHeight="20.0" text="Name"/>
         <TextField fx:id="p3Name" layoutX="53.0" layoutY="226.0" prefHeight="30.0" prefWidth="129.0"/>
-        <Label layoutX="204.0" layoutY="231.0" prefHeight="20.0" text="迪拉姆"/>
+        <Label layoutX="204.0" layoutY="231.0" prefHeight="20.0" text="Dirham"/>
         <TextField fx:id="p3Dirham" layoutX="257.0" layoutY="226.0" prefHeight="30.0" prefWidth="129.0"/>
-        <Label layoutX="404.0" layoutY="231.0" prefHeight="20.0" text="地毯数量"/>
+        <Label layoutX="404.0" layoutY="231.0" prefHeight="20.0" text="Number of carpets"/>
         <TextField fx:id="p3Rug" layoutX="473.0" layoutY="226.0" prefHeight="30.0" prefWidth="113.0"/>
 
 
-        <Label layoutX="14.0" layoutY="270.0" prefHeight="20.0" text="四号玩家"/>
-        <RadioButton fx:id="p4isStart" layoutX="117.0" layoutY="270.0" mnemonicParsing="false" text="是否启用"/>
-        <RadioButton fx:id="p4isRobot" layoutX="235.0" layoutY="270.0" mnemonicParsing="false" text="是否人机"/>
-        <Label layoutX="14.0" layoutY="315.0" prefHeight="20.0" text="姓名"/>
+        <Label layoutX="14.0" layoutY="270.0" prefHeight="20.0" text="Player Four"/>
+        <RadioButton fx:id="p4isStart" layoutX="117.0" layoutY="270.0" mnemonicParsing="false" text="Enable or not"/>
+        <RadioButton fx:id="p4isRobot" layoutX="235.0" layoutY="270.0" mnemonicParsing="false" text="Human-computer or not"/>
+        <Label layoutX="14.0" layoutY="315.0" prefHeight="20.0" text="Name"/>
         <TextField fx:id="p4Name" layoutX="53.0" layoutY="310.0" prefHeight="30.0" prefWidth="129.0"/>
-        <Label layoutX="204.0" layoutY="315.0" prefHeight="20.0" text="迪拉姆"/>
+        <Label layoutX="204.0" layoutY="315.0" prefHeight="20.0" text="Dirham"/>
         <TextField fx:id="p4Dirham" layoutX="257.0" layoutY="310.0" prefHeight="30.0" prefWidth="129.0"/>
-        <Label layoutX="404.0" layoutY="315.0" prefHeight="20.0" text="地毯数量"/>
+        <Label layoutX="404.0" layoutY="315.0" prefHeight="20.0" text="Number of carpets"/>
         <TextField fx:id="p4Rug"  layoutX="473.0" layoutY="310.0" prefHeight="30.0" prefWidth="113.0"/>
 
 
         <Button onAction="#startGame" layoutX="11.0" layoutY="356.0" mnemonicParsing="false" prefHeight="30.0" prefWidth="579.0"
-                text="进入游戏"/>
+                text="Enter the game"/>
     </children>
 
 </AnchorPane>

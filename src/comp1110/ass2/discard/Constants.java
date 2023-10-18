@@ -1,4 +1,4 @@
-package comp1110.ass2.util;
+package comp1110.ass2.discard;
 
 public interface Constants {
     //专门用来调用

@@ -1,5 +1,8 @@
 package controller;
-
+/*
+*@author1: Jiaxin Xiao
+*@author2: Jing Gu
+*/
 import comp1110.ass2.entity.Board;
 import comp1110.ass2.constant.Element;
 import comp1110.ass2.entity.Assam;
@@ -30,19 +33,19 @@ import java.util.List;
 
 public class GameController implements Element {
     @FXML
-    public Canvas board_area;//板块区域画板
+    public Canvas board_area;//Plate Area Drawing Board板块区域画板
     private GraphicsContext gcBoard;
     @FXML
-    public Canvas assam_area;//阿萨姆区域画板
+    public Canvas assam_area;//Assam Region Drawing Board阿萨姆区域画板
     private GraphicsContext gcAssam;
 
     @FXML
-    public Canvas click_area;//可点击区域画板
+    public Canvas click_area;//Clickable Area Drawing Board可点击区域画板
     private GraphicsContext gcClick;
 
     @FXML
     Canvas dice_area;
-    private GraphicsContext gcDice;//骰子画板
+    private GraphicsContext gcDice;//Dice Drawing Board骰子画板
     @FXML
     TextField hint;
     @FXML
@@ -75,16 +78,18 @@ public class GameController implements Element {
 
         if (board != null) {
 
-            //绘制棋盘边缘矩形
+            //Draw a rectangle around the edge of the board
+            // 绘制棋盘边缘矩形
             gcClick.setStroke(Color.BURLYWOOD);
             gcClick.setLineWidth(2);
             gcClick.strokeRect(board.getLayoutX(), board.getLayoutY(), BOARD_WIDTH, BOARD_WIDTH);
 
-            //将点击后获得的板加入缓存
+            //Add the boards obtained after clicking to the cache
+            // 将点击后获得的板加入缓存
             manager.addCacheBoardList(board);
 
         } else {
-            showAlert(Alert.AlertType.ERROR, "错误", "请正确选中板");
+            showAlert(Alert.AlertType.ERROR, "False", "Please check the board correctly");//请正确选中板
         }
 
     }
@@ -100,23 +105,28 @@ public class GameController implements Element {
 
     /*
      * 转向按钮单机事件
+     * Steering button standalone event
      * */
     @FXML
     void turnLeft(){
-        manager.turnTo(-90);
+        manager.turnTo(270);
+        System.out.println(123);
     }
     @FXML
     void turnRight(){
         manager.turnTo(90);
+        System.out.println(123);
     }
 
-    //开关转向按钮显示
+    //Switch steering button display
+    // 开关转向按钮显示
     public void switchTurnBtn(boolean off){
         leftBtn.setDisable(off);
         rightBtn.setDisable(off);
     }
 
     /*
+     * Draws the plate, globally only once
      * 绘制板块，全局只绘制一次
      * */
     public void drawBoard(Board[][] boardArray) {
@@ -131,6 +141,7 @@ public class GameController implements Element {
 
 
     /*
+     * Methods of Drawing Carpets
      * 绘制地毯方法
      * */
     public void drawRug(Rug rug) {
@@ -145,6 +156,7 @@ public class GameController implements Element {
 
 
     /*
+     * Clear the post-click edge display
      * 清空点击后边缘显示
      * */
     public void clearClickArea() {
@@ -153,6 +165,7 @@ public class GameController implements Element {
 
 
     /*
+     * Drawing Assam
      * 绘制阿萨姆
      * */
     public void drawAssam(Assam assam) {
@@ -162,6 +175,7 @@ public class GameController implements Element {
 
 
     /*
+     * Drawing Dice
      * 绘制骰子
      * */
     public void drawDice(int diceCount) {
@@ -170,12 +184,15 @@ public class GameController implements Element {
         gcDice.setFont(font);
         Text text = new Text(String.valueOf(diceCount));
         text.setFont(font);
+        // Get the width and height of the number
         // 获取数字的宽度和高度
         double numberWidth = text.getLayoutBounds().getWidth();
         double numberHeight = text.getLayoutBounds().getHeight();
+        // Calculates the drawing position of the number on the Canvas, centering it horizontally and vertically.
         // 计算数字在 Canvas 上的绘制位置，使其水平垂直居中
         double x = (dice_area.getWidth() - numberWidth) / 2;
         double y = (dice_area.getHeight() - numberHeight) / 2;
+        // Plotting the numbers
         // 绘制数字
         gcDice.setFill(Color.rgb(50, 155, 240));
         gcDice.setTextBaseline(VPos.TOP);
@@ -184,6 +201,7 @@ public class GameController implements Element {
 
 
     /*
+     * Drawing Players
      * 绘制玩家
      * */
     private List<Canvas> canvasList;
@@ -192,9 +210,11 @@ public class GameController implements Element {
     public void drawPlayer(List<Player> playerList,Player player) {
         GraphicsContext gc2D;
 
+        //Label Drawing Parameters
         //标签绘制参数
         int num = 0;
         for (int i = 0; i < playerList.size(); i++) {
+            //Avatar Drawing
             //头像绘制
             gc2D = canvasList.get(i).getGraphicsContext2D();
             gc2D.clearRect(0,0,114,114);
@@ -218,7 +238,8 @@ public class GameController implements Element {
 
             }
 
-            //玩家标签内容填充
+            //Populate player label content
+            // 玩家标签内容填充
             for (int j = num; j < labelList.size(); ) {
                 labelList.get(j).setText(playerList.get(i).getName());
                 labelList.get(j + 1).setText(playerList.get(i).getDirham().toString());
@@ -232,6 +253,7 @@ public class GameController implements Element {
 
 
     /*
+     * Tip message editing
      * 提示信息编辑
      * */
     public void setHint(String text) {
@@ -239,6 +261,7 @@ public class GameController implements Element {
     }
 
     /*
+     * pop-up box
      * 弹出提示框
      * */
     public void showAlert(Alert.AlertType errorType, String title, String text) {
@@ -250,6 +273,7 @@ public class GameController implements Element {
     }
 
     /*
+     * Switchboard click
      * 开关画板点击
      * */
     public void switchClickArea(boolean b) {
@@ -257,6 +281,7 @@ public class GameController implements Element {
     }
 
     /*
+     * Switch Dice Button Click
      * 开关骰子按钮点击
      * */
     public void switchDiceBtn(boolean b) {
@@ -265,18 +290,21 @@ public class GameController implements Element {
 
     public void initialize() {
 
-        //画笔实例化
+        //Brush Instantiation
+        // 画笔实例化
         gcBoard = board_area.getGraphicsContext2D();
         gcAssam = assam_area.getGraphicsContext2D();
         gcClick = click_area.getGraphicsContext2D();
         gcDice = dice_area.getGraphicsContext2D();
 
-        //不可选元素
+        //non-optional element
+        // 不可选元素
         hint.setEditable(false);
         diceBtn.setDisable(true);
         click_area.setDisable(true);
 
-        //对象加入集合
+        //Objects are added to the collection
+        // 对象加入集合
         canvasList = new ArrayList<>();
         labelList = new ArrayList<>();
 
@@ -302,7 +330,8 @@ public class GameController implements Element {
         labelList.add(player4Name);
         labelList.add(player4Dirham);
         labelList.add(player4RugCount);
-        //游戏管理对象实例化
+        //Game Management Object Instantiation
+        // 游戏管理对象实例化
         manager = new GameManager(this);
     }
 

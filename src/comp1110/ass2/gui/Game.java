@@ -1,5 +1,8 @@
 package comp1110.ass2.gui;
-
+/*
+*@author1: Jiaxin Xiao
+*@author2: Jing Gu
+*/
 import javafx.application.Application;
 import javafx.scene.Group;
 import javafx.scene.Scene;

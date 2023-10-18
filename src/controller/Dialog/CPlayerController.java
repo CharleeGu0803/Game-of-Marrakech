@@ -1,5 +1,7 @@
 package controller.Dialog;
-
+/*
+*@author: Jiaxin Xiao
+*/
 import comp1110.ass2.constant.InitPlayer;
 import comp1110.ass2.entity.Player;
 import comp1110.ass2.manager.SceneManager;
@@ -55,9 +57,9 @@ public class CPlayerController {
         if (initPlayerList.size()<2){
 
             Alert alert = new Alert(Alert.AlertType.ERROR);
-            alert.setTitle("错误");
+            alert.setTitle("False");
             alert.setHeaderText(null);
-            alert.setContentText("玩家数量至少为2");
+            alert.setContentText("There are at least two players");//至少有两位玩家
             alert.show();
         }else {
             SceneManager.getInstance().closeCreatePlayerView();

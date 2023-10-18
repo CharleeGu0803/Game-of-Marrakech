@@ -1,5 +1,7 @@
 package controller.Dialog;
-
+/*
+*@author: Jiaxin Xiao
+*/
 import comp1110.ass2.manager.GameManager;
 import javafx.fxml.FXML;
 import javafx.scene.control.TextArea;

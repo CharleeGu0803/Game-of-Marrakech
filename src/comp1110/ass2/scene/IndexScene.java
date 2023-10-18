@@ -7,11 +7,13 @@ import javafx.stage.Stage;
 
 import java.io.IOException;
 import java.util.Objects;
-
+/*
+*@author: Jiaxin Xiao
+*/
 public class IndexScene {
     public static void load(Stage stage){
 
-        //加载样式文件
+        //Loading Style Files加载样式文件
         Parent root;
         try {
             root = FXMLLoader.load(Objects.requireNonNull(IndexScene.class.getResource("/style/index.fxml")));
