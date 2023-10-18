@@ -166,23 +166,23 @@ public class Assam implements Element {
     }
 
     //根据绝对坐标修该阿萨姆数组坐标
-//    public void setAsmAryXY(double layoutX, double layoutY) {
-//
-//        Board[][] boardArray = GameManager.getBoardArray();
-//
-//        for (Board[] boards : boardArray) {//遍历每一行
-//            for (Board board : boards) {//遍历每一行中的每个数组
-//                if (layoutX == board.getLayoutX() + ASSAM_GAP && layoutY == board.getLayoutY() + ASSAM_GAP) {
-//                    aryRow = board.getAryRow();
-//                    aryCol = board.getAryCol();//将Assam坐标和棋盘坐标对应
-//                    isAsmBorder();
-//                    setAssamStr();
-//                    return;
-//                }
-//            }
-//        }
-//
-//    }
+    public void setAsmAryXY(double layoutX, double layoutY) {
+
+        Board[][] boardArray = GameManager.getBoardArray();
+
+        for (Board[] boards : boardArray) {//遍历每一行
+            for (Board board : boards) {//遍历每一行中的每个数组
+                if (layoutX == board.getLayoutX() + ASSAM_GAP && layoutY == board.getLayoutY() + ASSAM_GAP) {
+                    aryRow = board.getAryRow();
+                    aryCol = board.getAryCol();//将Assam坐标和棋盘坐标对应
+                    isAsmBorder();
+                    setAssamStr();
+                    return;
+                }
+            }
+        }
+
+    }
 
     //判断阿萨姆是否处于边界线
     private void isAsmBorder() {
@@ -299,11 +299,5 @@ public class Assam implements Element {
 
     public String getAssamStr() {
         return assamStr;
-    }
-
-
-    public void setAsmAryXY(double layoutX, double layoutY) {
-        this.layoutX = layoutX;
-        this.layoutY = layoutY;
     }
 }

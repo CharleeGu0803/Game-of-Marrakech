@@ -203,7 +203,7 @@ public class GameManager {
                     //阿萨姆坐标缓存即阿萨姆数组坐标更新
                     assam.setCacheX(assam.getLayoutX());
                     assam.setCacheY(assam.getLayoutY());
-                    assam.setAsmAryXY(assam.getLayoutX(), assam.getLayoutY());
+                    assam.setAsmAryXY(assam.getLayoutX(),assam.getLayoutY());
 
                     controller.setHint("等待阿萨姆移动结束...");
 
