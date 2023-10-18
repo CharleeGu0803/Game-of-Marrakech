@@ -103,11 +103,13 @@ public class GameController implements Element {
      * */
     @FXML
     void turnLeft(){
-        manager.turnTo(-90);
+        manager.turnTo(270);
+        System.out.println(123);
     }
     @FXML
     void turnRight(){
         manager.turnTo(90);
+        System.out.println(123);
     }
 
     //开关转向按钮显示

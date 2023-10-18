@@ -479,14 +479,21 @@ public class GameManager {
 
         //如果存活玩家仅剩一位则游戏结束
         if (rotatePlayerList.size() <= 1) {
-            controller.showAlert(Alert.AlertType.INFORMATION, "提示", "游戏结束" + rotatePlayerList.get(0).getName() + "胜利!");
-            controller.switchDiceBtn(true);
-            controller.switchClickArea(true);
-            controller.switchTurnBtn(true);
-            return true;
-        } else {
-            return false;
+            Player player = rotatePlayerList.get(0);
+            if (player.getRugCount()<=0) {
+                char winner = Marrakech.getWinner(gameState.toString());
+
+                controller.showAlert(Alert.AlertType.INFORMATION, "提示", "游戏结"+winner+ "胜利!");
+                controller.switchDiceBtn(true);
+                controller.switchClickArea(true);
+                controller.switchTurnBtn(true);
+                return true;
+            }
+
         }
+
+        return false;
+
 
     }
 
