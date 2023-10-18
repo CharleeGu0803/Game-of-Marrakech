@@ -111,6 +111,7 @@ public class Marrakech {
      * @return true if the game is over, or false othe
      * rwise.
      */
+
     public static boolean isGameOver(String currentGame) {
         // FIXME: Task 8
         Player player = new Player(currentGame);
@@ -411,8 +412,8 @@ public class Marrakech {
                         aryCol = dieResult-aryCol-1;
                         aryRow -=1;   //如果是基数 row-1 纵变成 -spillNum
                     } else if (aryRow == 6){
+                        aryRow = 7-dieResult+aryCol;
                         aryCol = 0;
-                        aryRow = 9+spillNum;
                     }
                    //纵坐标
                     //如果是偶数且不等于6 row+1 纵变成-spillNUm
@@ -455,6 +456,8 @@ public class Marrakech {
                         aryRow += 1 ;
                         aryCol =13-aryCol-dieResult;     //如果是基数 row-1 纵变成 -spillNum
                     } else {
+                        aryRow =  aryCol + dieResult -7;
+                        aryCol = 6;
 
                     }
                 } else {
@@ -467,14 +470,14 @@ public class Marrakech {
                 if (aryRow + dieResult > 6) {
 //                    spillNum = dieResult - (6 - aryCol);
                     direction = (aryCol % 2 == 0) ? (aryCol == 0 ? "S" : "W") : "W";
-                    if (aryCol % 2 == 0 && aryCol != 0) {
-                        aryCol -=1 ;
-                        aryRow =13-aryRow-dieResult;
-                    } else if (aryCol % 2 != 0) {
+                    if (aryCol ==2 || aryCol==4 ||aryCol==6) {//2,4,6
+                        aryCol -=1 ; //y + 1
+                        aryRow =13-aryRow-dieResult; //x
+                    } else if (aryCol ==1 || aryCol==3 || aryCol==5) { //1,3,5
                         aryCol += 1 ;
                         aryRow =13-aryRow-dieResult;     //如果是基数 col+1 横变成 -spillNum
-                    } else if(aryCol == 0){
-                        aryCol = dieResult + aryRow - 7;
+                    } else if(aryCol == 0){ //0
+                        aryCol =aryRow + dieResult -7;
                         aryRow =6;
                     }
                 } else {
@@ -482,7 +485,6 @@ public class Marrakech {
                 }
                 break;
         }
-        System.out.println("A" + aryRow + aryCol + direction);
         return "A" + aryRow + aryCol + direction;
 
     }

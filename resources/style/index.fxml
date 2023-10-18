@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.text.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<AnchorPane prefHeight="600.0" prefWidth="800.0" xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="controller.IndexController">
+    <children>
+        <ImageView fitHeight="256.0" fitWidth="256.0" layoutX="64.0" layoutY="184.0" pickOnBounds="true"
+                   preserveRatio="true">
+            <image>
+                <Image url="/image/Assam/N.png"/>
+            </image>
+        </ImageView>
+        <Label layoutX="64.0" layoutY="64.0" prefHeight="47.0" prefWidth="736.0"
+               style="-fx-background-color: rgba(0,0,0,0.5);" text="Marrakech Game" textFill="#329bf0">
+            <font>
+                <Font name="System Bold" size="36.0"/>
+            </font>
+        </Label>
+        <Button onAction="#newGameAction" layoutX="556.0" layoutY="184.0" mnemonicParsing="false" prefHeight="50.0" prefWidth="180.0"
+                text="新游戏"/>
+        <Button layoutX="556.0" layoutY="287.0" mnemonicParsing="false" prefHeight="50.0" prefWidth="180.0"
+                text="继续游戏"/>
+
+        <Button onAction="#createAction" layoutX="556.0" layoutY="390.0" mnemonicParsing="false" prefHeight="50.0" prefWidth="180.0"
+                text="创建游戏"/>
+
+    </children>
+</AnchorPane>
