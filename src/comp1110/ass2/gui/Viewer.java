@@ -1,10 +1,7 @@
 package comp1110.ass2.gui;
 
 import comp1110.ass2.discard.Assam;
-import comp1110.ass2.discard.Board;
-import comp1110.ass2.discard.Player;
 import comp1110.ass2.manager.SceneManager;
-import comp1110.ass2.util.Constants;
 import javafx.application.Application;
 import javafx.scene.Group;
 import javafx.scene.Scene;
@@ -13,10 +10,8 @@ import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
-import javafx.scene.layout.GridPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.paint.Color;
-import javafx.scene.shape.Polygon;
 import javafx.scene.text.Font;
 import javafx.scene.text.Text;
 import javafx.stage.Stage;
@@ -25,19 +20,10 @@ public class Viewer extends Application {
 
     private static final int VIEWER_WIDTH = 1200;
     private static final int VIEWER_HEIGHT = 700;
-    private static final double SIDE_LENGTH = 70.0;
-    private static final double GAP_LENGTH = SIDE_LENGTH/20;
-
 
     private final Group root = new Group();
     private final Group controls = new Group();
     private TextField boardTextField;//refresh中输入的字符串
-    private Square[][] squares = new Square[7][7];  //Added this 2D array to store Square objects
-    private Assam self= new Assam();
-    private GridPane gridPane = new GridPane();//
-    private void handleSquareClick(Square square) {
-        square.setFill(Color.BLUE); //每个方框点击一下方块会变色
-    }
 
     private ImageView createCharacterImage(String imagePng,int imageYPosition){
         ImageView imageView = new ImageView(new Image(imagePng));
@@ -49,41 +35,6 @@ public class Viewer extends Application {
     }
     public void displayState(String state) {
         // FIXME Task 5: implement the simple state viewer
-//        ImageView imageBackground = new ImageView(new Image("comp1110/ass2/Image/Background.png"));
-/***
- * Fill each grid with colors in order
- */
-        for (int i = 0; i < 7; i++) {
-            for (int j = 0; j < 7; j++) {
-                String s;
-                Board board = new Board();
-                board.squareString(new Assam().getGameString());//gamestring in the assam class, get that data and break it down into squarestring
-                s = board.getValuesList().get(i * 7 + j);
-                char c = s.charAt(0);
-                Color color = getColorByRugChar(c);
-                squares[j][i].setFill(color);//Color each grid in order
-            }
-        }
-        //防止四个角色图片
-        root.getChildren().add(createCharacterImage("cyanCharacter.png",40));
-        root.getChildren().add(createCharacterImage("purpleCharacter.png",190));
-        root.getChildren().add(createCharacterImage("redCharacter.png",340));
-        root.getChildren().add(createCharacterImage("yellowCharacter.png",490));
-
-        ImageView imageAssam = new ImageView(new Image("Assam/Assam_S.png"));
-        imageAssam.setFitWidth(70);  // Set desired width按比例缩小放大
-        imageAssam.setFitHeight(70); // Set desired height
-        imageAssam.setTranslateX(new Assam().getPosition().getX() * (SIDE_LENGTH+GAP_LENGTH)+65); // Position it to the right
-        imageAssam.setTranslateY(new Assam().getPosition().getY() * (SIDE_LENGTH+GAP_LENGTH)+65);
-        //坐标调节有问题，初始位置是(sidelength-gaplength)后续要修改
-//        imageAssam.setTranslateX(100 + new Assam().getPosition().getX() * (SIDE_LENGTH + GAP_LENGTH)); // Position it based on grid
-//        imageAssam.setTranslateY(100 + new Assam().getPosition().getY() * (SIDE_LENGTH + GAP_LENGTH));
-        root.getChildren().add(imageAssam); // Adding it to root
-
-        for (int i = 1; i <5; i++) {
-            PlayerText playerText = new PlayerText();
-            playerText.playerInfo(i);
-        }
 
     }
 
@@ -113,60 +64,16 @@ public class Viewer extends Application {
         primaryStage.setTitle("Marrakech Viewer");
         Scene scene = new Scene(root, VIEWER_WIDTH, VIEWER_HEIGHT);
         root.getChildren().add(controls);
-
         makeControls();
-
-        //绘制棋盘7x7的正方形
-        Square square;
-        for (int i = 0; i < 7; i++) {//列循环
-            for (int j = 0; j <7; j++) {//行内循环
-                square = new Square(100+SIDE_LENGTH*i+GAP_LENGTH*i,100+SIDE_LENGTH*j+GAP_LENGTH*j,SIDE_LENGTH);
-                squares[i][j] = square;
-                root.getChildren().add(square);
-            }
-        }
-        //结束
-//        primaryStage.setScene(scene);
-//        primaryStage.show();
+        primaryStage.setScene(scene);
+        primaryStage.show();
         SceneManager.getInstance().init(primaryStage);
-    }
-
-    public Color getColorByRugChar(char c) {
-        switch (c) {
-            case 'y':
-                return Color.YELLOW;
-            case 'r':
-                return Color.MEDIUMVIOLETRED;
-            case 'p':
-                return Color.MEDIUMPURPLE;
-            case 'c':
-                return Color.CYAN;
-            default:
-                return Color.LIGHTGRAY; // 默认颜色或者可以返回null
-        }
     }
 
     public static void main(String[] args) {
         launch(args);
     }
-    class Square extends Polygon{
-        private double side_length;
-        private double half_side_length;
-        public Square(double x,double y,double side){
-            this.side_length = side;
-            this.half_side_length =side/2;
-            this.setLayoutX(x);
-            this.setLayoutY(y);
-            //正方形中心点在原点时的四个顶点的位置
-            this.getPoints().addAll(new Double[]{-this.half_side_length,-this.half_side_length,//左上
-                    this.half_side_length,-this.half_side_length,//右上
-                    this.half_side_length,this.half_side_length,// 右下
-                    -this.half_side_length,this.half_side_length,});//左下
-            this.setFill(Color.LIGHTGRAY);
-            this.setOnMouseClicked(e -> handleSquareClick(this));//每个格子设置点击事件
-        }
-    }
-    //获取player在游戏中的信息
+
     class PlayerText extends Text{
         public Text createText( String contents, double yPosition,int playerIndex) {
         Text text = new Text();
@@ -176,34 +83,6 @@ public class Viewer extends Application {
         text.setFont(Font.font("Verdana", 15));
         text.setFill(Color.BLACK);
         return text;  //有写设定是不变的
-        }
-        public void playerInfo(int playernumber){
-            Player p = new Player(Constants.gameString);//通过接口Constants获取gameString
-            int playerIndex = playernumber-1;//获取arraylist中的index
-
-
-            String uname = null;
-            switch (p.playColors().get(playerIndex)) {//判断player使用的颜色，用颜色作为其用户名
-                case 'y':
-                    uname = "Yellow";
-                    break;
-                case 'r':
-                    uname = "Red";
-                    break;
-                case 'p':
-                    uname = "Purple";
-                    break;
-                case 'c':
-                    uname = "Cyan";
-                    break;
-            }
-
-            Text I1 = createText("*Username: " + uname, 60,playerIndex);
-            Text I2 = createText("*UserId: " + playernumber, 80,playerIndex);
-            Text I3 = createText("*Residual Rugs: " + p.playRugs().get(playerIndex), 100,playerIndex);
-            Text I4 = createText("*Residual Dirhams: " + p.playDirhams().get(playerIndex), 120,playerIndex);
-            Text I5 = createText("*State: " + p.playInGames().get(playerIndex), 140,playerIndex);
-            root.getChildren().addAll(I1, I2, I3, I4, I5);
         }
     }
 }

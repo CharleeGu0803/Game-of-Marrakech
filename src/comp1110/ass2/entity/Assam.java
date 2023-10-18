@@ -2,6 +2,7 @@ package comp1110.ass2.entity;
 
 import comp1110.ass2.constant.Element;
 import comp1110.ass2.constant.LoadStaticRes;
+import comp1110.ass2.manager.GameManager;
 import javafx.scene.image.Image;
 
 public class Assam implements Element {
@@ -163,6 +164,25 @@ public class Assam implements Element {
         }
         return false;
     }
+
+    //根据绝对坐标修该阿萨姆数组坐标
+//    public void setAsmAryXY(double layoutX, double layoutY) {
+//
+//        Board[][] boardArray = GameManager.getBoardArray();
+//
+//        for (Board[] boards : boardArray) {//遍历每一行
+//            for (Board board : boards) {//遍历每一行中的每个数组
+//                if (layoutX == board.getLayoutX() + ASSAM_GAP && layoutY == board.getLayoutY() + ASSAM_GAP) {
+//                    aryRow = board.getAryRow();
+//                    aryCol = board.getAryCol();//将Assam坐标和棋盘坐标对应
+//                    isAsmBorder();
+//                    setAssamStr();
+//                    return;
+//                }
+//            }
+//        }
+//
+//    }
 
     //判断阿萨姆是否处于边界线
     private void isAsmBorder() {

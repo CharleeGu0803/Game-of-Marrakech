@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import java.lang.*?>
+<?import javafx.scene.canvas.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.effect.*?>
+<?import javafx.scene.layout.*?>
+
+<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="700.0"
+            prefWidth="1200.0" style="-fx-border-color: rgba(50,155,240,0.8); -fx-border-width: 6;"
+            xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="controller.GameController">
+    <children>
+
+        <BorderPane prefHeight="700.0" prefWidth="700.0" style="-fx-background-color: rgba(0,0,0,0.8);">
+            <effect>
+                <InnerShadow choke="0.25" color="WHITE" height="112.0" radius="64.0" width="112.0"/>
+            </effect>
+            <center>
+                <StackPane BorderPane.alignment="CENTER">
+                    <children>
+                        <Canvas fx:id="board_area" height="628.0" width="628.0"/>
+                        <Canvas fx:id="assam_area" height="628.0" width="628.0"/>
+                        <Canvas fx:id="click_area" height="628.0" onMouseClicked="#boardClick" width="628.0"/>
+                    </children>
+                </StackPane>
+            </center>
+        </BorderPane>
+
+        <Pane layoutX="700.0" prefHeight="700.0" prefWidth="500.0" style="-fx-background-color: rgba(0,0,0,0.8);">
+            <children>
+
+                <MenuBar prefHeight="32.0" prefWidth="500.0" style="-fx-background-color: rgb(50,155,240);">
+                    <menus>
+                        <Menu mnemonicParsing="false" text="开始">
+                            <items>
+                                <MenuItem mnemonicParsing="false" text="暂停游戏"/>
+                                <MenuItem mnemonicParsing="false" text="退出游戏"/>
+                            </items>
+                        </Menu>
+                        <Menu mnemonicParsing="false" text="编辑">
+                            <items>
+                                <MenuItem mnemonicParsing="false" text="保存游戏"/>
+                                <MenuItem mnemonicParsing="false" text="读取游戏"/>
+                                <MenuItem mnemonicParsing="false" text="暂停音乐"/>
+                            </items>
+                        </Menu>
+                        <Menu mnemonicParsing="false" text="帮助">
+                            <items>
+                                <MenuItem mnemonicParsing="false" onAction="#showGameState" text="游戏状态"/>
+                                <MenuItem mnemonicParsing="false" text="游戏规则"/>
+                            </items>
+                        </Menu>
+                    </menus>
+                    <effect>
+                        <InnerShadow color="WHITE"/>
+                    </effect>
+                </MenuBar>
+
+                <BorderPane layoutX="16.0" layoutY="48.0" prefHeight="234.0" prefWidth="468.0"
+                            style="-fx-border-color: rgb(50,155,240); -fx-border-radius: 6; -fx-border-width: 2;">
+                    <center>
+                        <Canvas fx:id="dice_area" height="200.0" width="200.0" BorderPane.alignment="CENTER"/>
+                    </center>
+                    <bottom>
+                        <TextField fx:id="hint" BorderPane.alignment="CENTER"/>
+                    </bottom>
+                </BorderPane>
+
+
+                <!--玩家头像-->
+                <Canvas fx:id="player1" height="114.0" layoutX="16.0" layoutY="301.0" width="114.0"/>
+                <Canvas fx:id="player2" height="114.0" layoutX="133.0" layoutY="301.0" width="114.0"/>
+                <Canvas fx:id="player3" height="114.0" layoutX="251.0" layoutY="301.0" width="114.0"/>
+                <Canvas fx:id="player4" height="114.0" layoutX="368.0" layoutY="301.0" width="114.0"/>
+
+                <!--玩家详情-->
+                <Label fx:id="player1Name" alignment="CENTER" layoutX="16.0" layoutY="430.0" prefHeight="20.0"
+                       prefWidth="114.0" style="-fx-background-color: rgb(50,155,240);" text="Label123"
+                       textFill="WHITE"/>
+                <Label fx:id="player1Dirham" alignment="CENTER" layoutX="16.0" layoutY="470.0" prefHeight="20.0"
+                       prefWidth="114.0" style="-fx-background-color: rgb(50,155,240);" text="Label" textFill="WHITE"/>
+                <Label fx:id="player1RugCount" alignment="CENTER" layoutX="16.0" layoutY="510.0" prefHeight="20.0"
+                       prefWidth="114.0" style="-fx-background-color: rgb(50,155,240);" text="Label" textFill="WHITE"/>
+
+                <Label fx:id="player2Name" alignment="CENTER" layoutX="133.0" layoutY="430.0" prefHeight="20.0"
+                       prefWidth="114.0" style="-fx-background-color: rgb(50,155,240);" text="Label123"
+                       textFill="WHITE"/>
+                <Label fx:id="player2Dirham" alignment="CENTER" layoutX="133.0" layoutY="470.0" prefHeight="20.0"
+                       prefWidth="114.0" style="-fx-background-color: rgb(50,155,240);" text="Label" textFill="WHITE"/>
+                <Label fx:id="player2RugCount" alignment="CENTER" layoutX="133.0" layoutY="510.0" prefHeight="20.0"
+                       prefWidth="114.0" style="-fx-background-color: rgb(50,155,240);" text="Label" textFill="WHITE"/>
+
+                <Label fx:id="player3Name" alignment="CENTER" layoutX="251.0" layoutY="430.0" prefHeight="20.0"
+                       prefWidth="114.0" style="-fx-background-color: rgb(50,155,240);" text="Label123"
+                       textFill="WHITE"/>
+                <Label fx:id="player3Dirham" alignment="CENTER" layoutX="251.0" layoutY="470.0" prefHeight="20.0"
+                       prefWidth="114.0" style="-fx-background-color: rgb(50,155,240);" text="Label" textFill="WHITE"/>
+                <Label fx:id="player3RugCount" alignment="CENTER" layoutX="251.0" layoutY="510.0" prefHeight="20.0"
+                       prefWidth="114.0" style="-fx-background-color: rgb(50,155,240);" text="Label" textFill="WHITE"/>
+
+
+                <Label fx:id="player4Name" alignment="CENTER" layoutX="368.0" layoutY="430.0" prefHeight="20.0"
+                       prefWidth="114.0" style="-fx-background-color: rgb(50,155,240);" text="Label123"
+                       textFill="WHITE"/>
+                <Label fx:id="player4Dirham" alignment="CENTER" layoutX="368.0" layoutY="470.0" prefHeight="20.0"
+                       prefWidth="114.0" style="-fx-background-color: rgb(50,155,240);" text="Label" textFill="WHITE"/>
+                <Label fx:id="player4RugCount" alignment="CENTER" layoutX="368.0" layoutY="510.0" prefHeight="20.0"
+                       prefWidth="114.0" style="-fx-background-color: rgb(50,155,240);" text="Label" textFill="WHITE"/>
+
+                <!--投掷骰子按钮-->
+                <Button fx:id="diceBtn" layoutX="14.0" layoutY="652.0" mnemonicParsing="false"
+                        onMouseClicked="#diceClick" prefHeight="32.0" prefWidth="468.0" text="投 掷 骰 子"/>
+                <Button fx:id="leftBtn" onAction="#turnLeft" layoutX="16.0" layoutY="595.0" mnemonicParsing="false" prefHeight="30.0" prefWidth="210.0"
+                        text="向左转向"/>
+                <Button fx:id="rightBtn" onAction="#turnRight" layoutX="272.0" layoutY="595.0" mnemonicParsing="false" prefHeight="30.0" prefWidth="210.0"
+                        text="向右转向"/>
+            </children>
+            <effect>
+                <InnerShadow color="WHITE" height="30.0" radius="14.5" width="30.0"/>
+            </effect>
+
+        </Pane>
+
+    </children>
+
+</AnchorPane>
+
