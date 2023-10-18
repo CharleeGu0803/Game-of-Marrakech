@@ -250,6 +250,21 @@ public class GameManager {
                             //判断地毯剩余量是否满足放置
                             if (currPlayer.getRugCount() <= 0) {
                                 gameStart();
+                            }else {
+                                //判断当前玩家是否为人机
+                                if (currPlayer.isRobot()) {
+                                    //获取最佳地毯放置
+                                    String rugPlaceStr = AutoRobot.autoPlaceRug(assam, String.valueOf(gameState)).substring(3, 7);
+                                    int beginRow = Integer.parseInt(rugPlaceStr.substring(0, 1));
+                                    int beginCol = Integer.parseInt(rugPlaceStr.substring(1, 2));
+                                    int endRow = Integer.parseInt(rugPlaceStr.substring(2, 3));
+                                    int endCol = Integer.parseInt(rugPlaceStr.substring(3, 4));
+                                    addCacheBoardList(boardArray[beginRow][beginCol]);
+                                    addCacheBoardList(boardArray[endRow][endCol]);
+                                } else {
+                                    controller.setHint("请" + currPlayer.getName() + "开始放置地毯...");
+                                    controller.switchClickArea(false);
+                                }
                             }
                         }
 

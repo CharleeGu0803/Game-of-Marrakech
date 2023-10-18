@@ -44,6 +44,7 @@ public class LoadStaticRes {
 
 
         boardImg = new Image("image/Board/board.png");
+        robotImg = new Image("/image/logo.png");
     }
 
 
