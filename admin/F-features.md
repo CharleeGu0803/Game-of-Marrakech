@@ -9,4 +9,5 @@ of our project implements the following features:
  - Option to play against a computer opponent (Task 16)
  - Option to play against an intelligent computer opponent (Task 17)
 
+
 additional features...
