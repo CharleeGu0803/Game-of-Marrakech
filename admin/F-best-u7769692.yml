@@ -43,9 +43,8 @@ declaration: >-
 # I wish to submit the following methods as entirely my own (remove this if
 # you want to just submit classes):
 method:
-   - https://gitlab.cecs.anu.edu.au/u7769692/comp1110-ass2/-/blob/main/src/comp1110/ass2/entity/Assam.java#L74-131
-   - https://gitlab.cecs.anu.edu.au/u7769692/comp1110-ass2/-/blob/main/src/comp1110/ass2/entity/Assam.java#L135-165
+   - https://gitlab.cecs.anu.edu.au/u7769692/comp1110-ass2/-/blob/main/src/comp1110/ass2/Marrakech.java#L420-526
 
 # sign *your* name and uid here
-name: Jing Gu
-uid: u7777749
+name: Jiaxin Xiao
+uid: u7769692
