@@ -16,10 +16,7 @@ import javafx.fxml.FXML;
 import javafx.geometry.VPos;
 import javafx.scene.canvas.Canvas;
 import javafx.scene.canvas.GraphicsContext;
-import javafx.scene.control.Alert;
-import javafx.scene.control.Button;
-import javafx.scene.control.Label;
-import javafx.scene.control.TextField;
+import javafx.scene.control.*;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.paint.Color;
 import javafx.scene.text.Font;
@@ -265,6 +262,10 @@ public class GameController implements Element {
      * 弹出提示框
      * */
     public void showAlert(Alert.AlertType errorType, String title, String text) {
+        if(errorType == Alert.AlertType.ERROR||errorType==Alert.AlertType.INFORMATION){
+            ButtonType buttonType = new ButtonType("Yes");
+            alert.getButtonTypes().setAll(buttonType);
+        }
         alert.setAlertType(errorType);
         alert.setTitle(title);
         alert.setHeaderText(null);

@@ -327,6 +327,10 @@ public class GameManager {
             //Create a confirmation prompt box
             // 创建一个确认提示框
             Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
+            ButtonType buttonTypeYes = new ButtonType("Yes");
+            ButtonType buttonTypeNo = new ButtonType("No");
+            alert.getButtonTypes().setAll(buttonTypeYes,buttonTypeNo);
+
             alert.setTitle("Tip：");//提示
             alert.setHeaderText(null);
             alert.setContentText("Are you sure you don't want to change Assam's direction?");//是否确认不转向？
@@ -334,7 +338,7 @@ public class GameManager {
             // Displays a confirmation prompt box and waits for user action
             // 显示确认提示框，并等待用户操作
             alert.showAndWait().ifPresent(response -> {
-                if (response == ButtonType.OK) {
+                if (response == buttonTypeYes) {
                     controller.switchTurnBtn(true);
                     // The player clicks the Confirm button
                     // 用户点击了确认按钮
