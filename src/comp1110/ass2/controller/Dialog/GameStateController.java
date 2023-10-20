@@ -1,4 +1,4 @@
-package controller.Dialog;
+package comp1110.ass2.controller.Dialog;
 /*
 *@author: Jiaxin Xiao
 */

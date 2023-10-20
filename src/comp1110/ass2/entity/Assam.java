@@ -1,7 +1,6 @@
 package comp1110.ass2.entity;
 /*
-*@author1: Jiaxin Xiao
-*@author2: Jing Gu
+*@author: Jing Gu
 */
 import comp1110.ass2.constant.Element;
 import comp1110.ass2.constant.LoadStaticRes;

@@ -225,6 +225,9 @@ public class Marrakech {
         //Carpet Location Coordinate Intercept
         //地毯位置坐标截取
         String rugPosition = rug.substring(3, 7);    //y085455
+        String rug1Position = rug.substring(3, 5);    //y085455
+        //地毯第二个格子的位置
+        String rug2PutPosition = rug.substring(5, 7);
         //Determine if the board does not have a color, if it does, store the color and the coordinates of the board in the set.
         // 判断板是否不存在颜色,如存在则将颜色和该板所在坐标存入集合
         for (int i = 0; i < boardStrings.size(); i++) { //在boardsize中遍历
@@ -246,7 +249,10 @@ public class Marrakech {
         //1, determine whether the carpet is completely covered with other carpet
         //1、判断地毯是否完全覆盖其他地毯
         for (String s : surfaceRug) {
-            if (rugPosition.equals(s.substring(3, 7)) || rugPosition.equals(s.substring(5))) {
+            if (rug1Position.equals(s.substring(3, 5)) && rug2PutPosition.equals(s.substring(5,7))) {
+                return false;
+            }
+            else if (rug2PutPosition.equals(s.substring(3, 5)) && rug1Position.equals(s.substring(5,7))) {
                 return false;
             }
         }

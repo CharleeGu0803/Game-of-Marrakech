@@ -6,7 +6,7 @@
 <?import javafx.scene.layout.*?>
 
 <AnchorPane prefHeight="600.0" prefWidth="800.0" xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1"
-            fx:controller="controller.IndexController">
+            fx:controller="comp1110.ass2.controller.IndexController">
     <children>
         <ImageView fitHeight="256.0" fitWidth="256.0" layoutX="64.0" layoutY="184.0" pickOnBounds="true"
                    preserveRatio="true">

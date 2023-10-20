@@ -1,4 +1,4 @@
-package controller;
+package comp1110.ass2.controller;
 /*
 *@author1: Jiaxin Xiao
 *@author2: Jing Gu

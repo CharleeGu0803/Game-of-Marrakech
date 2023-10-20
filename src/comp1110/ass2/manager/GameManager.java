@@ -4,7 +4,7 @@ package comp1110.ass2.manager;
 *@author2: Jing Gu
 */
 import comp1110.ass2.util.AutoRobot;
-import controller.GameController;
+import comp1110.ass2.controller.GameController;
 import comp1110.ass2.Marrakech;
 import comp1110.ass2.constant.Element;
 import comp1110.ass2.constant.InitPlayer;
