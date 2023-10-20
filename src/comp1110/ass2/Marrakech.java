@@ -540,65 +540,59 @@ public class Marrakech {
      */
     public static String makePlacement(String currentGame, String rug) {
 
-        //Get an abbreviated version of the carpet character
-        // 得到缩写版的地毯字符  r000302
-        String rugSplit = rug.substring(0, 3); //->r00
-        //Get the first and last characters of the carpet
-        // 得到地毯首尾位置字符
-        String rugPlace = rug.substring(3, 7); //->0302
-
-        //Get the coordinates of the head and tail of the carpet
-        // 获取地毯首尾坐标
-        String beginRug = rugPlace.substring(0, 2); //->03
-        String endRug = rugPlace.substring(2, 4);  //->02
-
-        //Get the intercepted board characters
-        // 得到截取后的板字符
-        List<String> boardStrings = StringUtil.splitBoardStrings(currentGame);
-
-        //Assigning Position Markers to Board Characters
-        // 为板字符赋予位置标记
-        List<String> boardPlaceString = new ArrayList<>();
-
-        for (int i = 0; i < boardStrings.size(); i++) {
-            int x;
-            int y;
-            x = i / 7;
-            if (x == 0) {
-                y = i;
-            } else {
-                y = i - (x * 7);
-            }
-            boardPlaceString.add(boardStrings.get(i) + x + "" + y + "");
+   // FIXME: Task 14
+   //if the placement is invalid, return the existing game unchanged.
+        if (!isPlacementValid(currentGame, rug)) {
+            return currentGame;
         }
 
-        //Final version of the board string collection
-        // 最终版的板字符串集合
-        StringBuilder endBoardStrings = new StringBuilder();
+        int rugX1=Integer.parseInt(rug.substring(3,4));
+        int rugY1=Integer.parseInt(rug.substring(4,5));
+        int rugX2=Integer.parseInt(rug.substring(5,6));
+        int rugY2=Integer.parseInt(rug.substring(6)); //now we have x1,y1,x2,y2 of the rug
 
-        for (String boardPlaceStr : boardPlaceString) {
-
-            //Intercept to board coordinates
-            // 截取到板坐标
-            String boardPlace = boardPlaceStr.substring(3, 5);
-
-            if (boardPlace.equals(beginRug) || boardPlace.equals(endRug)) {
-                endBoardStrings.append(rugSplit);  // Replace rug with rugSplit
-                // 用rugSplit代替rug
-            } else {
-                endBoardStrings.append(boardPlaceStr,0,3);
-            }
-
-
+    //if 2 squares of rug aren't connected, invalid
+        if (!((  (rugY1==rugY2+1 || rugY1==rugY2-1)&& rugX1==rugX2)||
+                ( (rugX1==rugX2+1 || rugX1==rugX2-1))&& rugY1==rugY2)){
+            return currentGame;
         }
-        //Replace the original character with the final version of the character
-        // 将最终的版字符替换原字符
-        int bIndex = currentGame.indexOf("B");
 
-        String gameString = currentGame.substring(0, bIndex + 1);
 
-        return gameString + endBoardStrings;
+        String subStringRug=rug.substring(0,3);
+        int index1=currentGame.indexOf('B'); //find B where boardString starts
+        for (int i=index1+1;i<index1+148;i=i+3){
+            String ss = currentGame.substring(i,i+3);
+            if (subStringRug.equals(ss)) {
+                return currentGame;
+            }
+        }
 
+        char rugColor=rug.charAt(0); //得到毯子颜色get rug color
+        int indexPlayer=currentGame.indexOf(rugColor);
+
+        String rugRemaining=currentGame.substring(indexPlayer+4,indexPlayer+6); //locate rug remaining in player string
+        int rugR=Integer.parseInt(rugRemaining); //change it to int
+        rugR=rugR-1;
+        String newNumberString = String.format("%02d", rugR); //change it back to string
+
+        StringBuilder new_Game= new StringBuilder(currentGame);
+        new_Game.replace(indexPlayer+4,indexPlayer+6,newNumberString); //replace the old number(string) to new
+
+
+        String rugID=rug.substring(1,3); //now we have rugID, we should replace something in boardString
+        String rugReplace=rugColor+rugID;
+        int indexBoard=currentGame.indexOf('B'); //locate boardString
+
+
+        int boardIndex1=indexBoard+(rugX1*7+rugY1)*3+1; //index to find where to replace in boardString
+        int boardIndex2=indexBoard+(rugX2*7+rugY2)*3+1;
+
+        new_Game=new_Game.replace(boardIndex1,boardIndex1+3,rugReplace);
+        new_Game=new_Game.replace(boardIndex2,boardIndex2+3,rugReplace);
+
+        String newGameString=new_Game.toString();
+
+        return newGameString;
     }
 
 }
