@@ -8,19 +8,19 @@ declaration: >-
 # be 100 or 99 (33/33/33 is fine).  (Remove entries if you have fewer than three
 # members).  
 contributions:
-  - uid: 
-    contribution: 
-  - uid:
-    contribution:
-  - uid:
-    contribution:
+  - uid: u7777749
+    contribution: 50
+  - uid: u7769692
+    contribution: 50
+  - uid: u7663014
+    contribution: 0
 
 # Sign *your* name and uids here. (Remove entries if you have fewer
 # than three members)
 signatures:
-  - name:
-    uid:
-  - name:
-    uid:
-  - name:
-    uid:
+  - name: Jing Gu
+    uid: u7777749
+  - name: Jiaxin Xiao
+    uid: u7769692
+#  - name: This member has been inactive and has not contributed to the project since September 12th.
+#    uid:
